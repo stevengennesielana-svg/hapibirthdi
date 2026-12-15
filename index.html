@@ -65,9 +65,6 @@
         radial-gradient(circle at 24% 52%, rgba(122, 52, 235, 0.28) 0%, rgba(4, 2, 8, 0) 58%),
         #040208;
       background-attachment: fixed;
-    }
-
-    body.gifts-mode {
       overflow: hidden;
     }
 
@@ -961,15 +958,15 @@
     }
 
     /* =========================================
-       MUSIC PLAYER PAGE (PAGE 4)
+       MUSIC PLAYER PAGE (PAGE 4 — NO SCROLL, WITH RESTORED PNGs)
        ========================================= */
     .music-page {
       display: none;
       position: relative;
       width: 100%;
-      min-height: 100vh;
+      height: 100vh;
       overflow: hidden;
-      padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 72px) 92px;
+      padding: 16px clamp(20px, 4vw, 60px) 68px;
       align-items: center;
       justify-content: center;
       z-index: 4;
@@ -1077,34 +1074,149 @@
       position: relative;
       z-index: 3;
       width: 100%;
-      max-width: 1220px;
+      max-width: 1180px;
       display: grid;
-      grid-template-columns: minmax(300px, 460px) 1fr;
+      grid-template-columns: minmax(310px, 450px) 1fr;
       align-items: center;
-      gap: clamp(32px, 5vw, 72px);
+      gap: clamp(24px, 4.5vw, 64px);
+    }
+
+    .music-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .music-left {
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      background: rgba(18, 9, 34, 0.72);
+      gap: 11px;
+      background: rgba(18, 9, 34, 0.76);
       border: 1.5px solid rgba(184, 130, 255, 0.42);
-      border-radius: 22px;
-      padding: 24px 22px;
+      border-radius: 20px;
+      padding: 14px 16px;
       backdrop-filter: blur(12px);
       box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65), 0 0 28px rgba(145, 72, 245, 0.25);
+    }
+
+    /* Dedicated Separate Section: A Song That Reminds Me of You */
+    .dedication-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: linear-gradient(145deg, rgba(44, 20, 82, 0.85) 0%, rgba(22, 10, 44, 0.92) 100%);
+      border: 1.5px solid rgba(212, 166, 255, 0.55);
+      border-radius: 18px;
+      padding: 12px 15px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(168, 96, 255, 0.28);
+      text-align: left;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .dedication-card.active-song {
+      border-color: #e2b8ff;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.7), 0 0 30px rgba(188, 122, 255, 0.5);
+    }
+
+    .dedication-badge {
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #e6c6ff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dedication-desc {
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: 0.84rem;
+      line-height: 1.35;
+      color: #f3e6ff;
+    }
+
+    .dedication-track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(16, 7, 32, 0.65);
+      border: 1px solid rgba(194, 142, 255, 0.35);
+      border-radius: 12px;
+      padding: 7px 10px;
+    }
+
+    .dedication-track-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dedication-cover {
+      width: 40px;
+      height: 40px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(212, 174, 255, 0.6);
+      background: #231040;
+    }
+
+    .dedication-meta {
+      min-width: 0;
+    }
+
+    .dedication-meta h4 {
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dedication-meta span {
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: 0.78rem;
+      color: #cfaeff;
+      display: block;
+    }
+
+    .dedication-play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(232, 204, 255, 0.7);
+      background: linear-gradient(135deg, #9d56ff 0%, #6324c7 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(164, 92, 255, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .dedication-play-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 24px rgba(190, 128, 255, 0.85);
     }
 
     .now-playing-header {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
     }
 
     .album-cover {
-      width: 96px;
-      height: 96px;
+      width: 68px;
+      height: 68px;
       border-radius: 10px;
       object-fit: cover;
       flex-shrink: 0;
@@ -1120,18 +1232,18 @@
 
     .track-meta h2 {
       font-family: 'Pixelify Sans', 'Courier New', monospace;
-      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      font-size: clamp(1.2rem, 1.9vw, 1.45rem);
       font-weight: 700;
       color: #ffffff;
       text-shadow: 0 0 12px rgba(186, 128, 255, 0.6);
-      line-height: 1.2;
-      margin-bottom: 6px;
+      line-height: 1.15;
+      margin-bottom: 4px;
       word-break: break-word;
     }
 
     .track-meta p {
       font-family: 'Pixelify Sans', 'Courier New', monospace;
-      font-size: 1.05rem;
+      font-size: 0.92rem;
       color: #cfaeff;
       font-weight: 500;
     }
@@ -1139,7 +1251,7 @@
     .progress-wrap {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .progress-slider {
@@ -1156,8 +1268,8 @@
     .progress-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: #c78aff;
       border: 2px solid #ffffff;
@@ -1166,8 +1278,8 @@
     }
 
     .progress-slider::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: #c78aff;
       border: 2px solid #ffffff;
@@ -1178,7 +1290,7 @@
       display: flex;
       justify-content: space-between;
       font-family: 'Pixelify Sans', monospace;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: #bfa0eb;
     }
 
@@ -1186,7 +1298,7 @@
       display: flex;
       align-items: center;
       justify-content: space-around;
-      padding: 4px 6px;
+      padding: 2px 6px;
     }
 
     .ctrl-icon-btn {
@@ -1194,8 +1306,8 @@
       border: none;
       color: #e6d4ff;
       cursor: pointer;
-      width: 40px;
-      height: 40px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -1216,8 +1328,8 @@
     }
 
     .play-pause-btn {
-      width: 58px;
-      height: 58px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 2px solid rgba(232, 204, 255, 0.65);
       background: linear-gradient(135deg, #8e44ff 0%, #5c22b8 100%);
@@ -1237,30 +1349,22 @@
 
     .play-pause-btn:active { transform: scale(0.96); }
 
+    /* Non-scrollable playlist that fits all songs cleanly */
     .playlist-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      max-height: 310px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .playlist-list::-webkit-scrollbar { width: 5px; }
-
-    .playlist-list::-webkit-scrollbar-thumb {
-      background: rgba(178, 122, 255, 0.45);
-      border-radius: 999px;
+      gap: 4px;
+      overflow: visible;
     }
 
     .playlist-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
+      gap: 10px;
+      padding: 6px 11px;
+      border-radius: 9px;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.15s ease;
       text-align: left;
@@ -1282,7 +1386,7 @@
 
     .pl-title {
       font-family: 'Pixelify Sans', 'Courier New', monospace;
-      font-size: 1rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: #ffffff;
       white-space: nowrap;
@@ -1292,27 +1396,27 @@
 
     .pl-artist {
       font-family: 'Pixelify Sans', 'Courier New', monospace;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       color: #c8a6f7;
     }
 
     .pl-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
     .pl-duration {
       font-family: 'Pixelify Sans', monospace;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: #d9c2fa;
     }
 
     .heart-btn {
       background: none;
       border: none;
-      font-size: 1.1rem;
+      font-size: 1rem;
       color: #d8bfff;
       cursor: pointer;
       line-height: 1;
@@ -1326,27 +1430,17 @@
       text-shadow: 0 0 10px rgba(255, 102, 184, 0.7);
     }
 
-    .audio-hint {
-      font-family: 'Pixelify Sans', monospace;
-      font-size: 0.82rem;
-      color: #d7b8ff;
-      text-align: center;
-      min-height: 18px;
-      line-height: 1.4;
-    }
-
     .music-right {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 440px;
     }
 
     .vinyl-stage {
       position: relative;
-      width: clamp(290px, 37vw, 470px);
-      height: clamp(290px, 37vw, 470px);
+      width: clamp(270px, 34vw, 430px);
+      height: clamp(270px, 34vw, 430px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1413,8 +1507,8 @@
     .snoopy-music-corner {
       position: absolute;
       right: clamp(-14px, -1vw, 10px);
-      bottom: clamp(-36px, -3vh, -10px);
-      width: clamp(148px, 16.5vw, 220px);
+      bottom: clamp(-30px, -2.5vh, -8px);
+      width: clamp(138px, 15vw, 200px);
       height: auto;
       z-index: 3;
       pointer-events: none;
@@ -1433,17 +1527,17 @@
 
     .music-ok-btn {
       position: fixed;
-      bottom: 24px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      min-width: 158px;
-      padding: 9px 28px;
+      min-width: 150px;
+      padding: 8px 26px;
       background: #cfcfcf;
       border: 3px solid #181320;
       box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #8a8a8a, 0 0 18px rgba(164, 96, 255, 0.45);
       color: #16121c;
       font-family: 'Pixelify Sans', 'Courier New', monospace;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 600;
       cursor: pointer;
       z-index: 12;
@@ -1496,73 +1590,89 @@
       z-index: 1;
     }
 
-    /* Floating outside the letter box border on wider viewports */
+    /* Default (Desktop / Wide): floating in the open background space (green circles) */
     .l5-decor {
       position: fixed;
+      height: auto;
+      object-fit: contain;
       pointer-events: none;
       user-select: none;
-      z-index: 6;
+      z-index: 7;
     }
 
+    /* Top Row */
     .l5-starcloud-top {
-      top: clamp(16px, 3.5vh, 42px);
-      left: clamp(12px, 2.5vw, 44px);
-      width: clamp(110px, 13vw, 175px);
-      height: auto;
-      filter: drop-shadow(0 0 22px rgba(194, 134, 255, 0.68));
+      top: 5vh;
+      left: clamp(28px, 6vw, 125px);
+      width: clamp(120px, 12vw, 168px);
+      filter: drop-shadow(0 0 22px rgba(194, 134, 255, 0.72));
       animation: floatSnoopy 5.4s ease-in-out infinite;
     }
 
     .l5-pachon-top-right {
-      top: clamp(18px, 4vh, 46px);
-      right: clamp(12px, 2.5vw, 44px);
-      width: clamp(105px, 12vw, 165px);
-      height: auto;
-      filter: drop-shadow(0 0 22px rgba(206, 156, 255, 0.72));
+      top: 5vh;
+      right: clamp(28px, 6vw, 125px);
+      width: clamp(120px, 12vw, 168px);
+      filter: drop-shadow(0 0 22px rgba(206, 156, 255, 0.76));
       animation: floatSnoopy 4.6s ease-in-out infinite 0.7s;
     }
 
+    /* Below Cloud (Left) & Opposite It (Right) */
+    .l5-nsnubal-below-cloud {
+      top: 26vh;
+      left: clamp(28px, 6.5vw, 135px);
+      width: clamp(114px, 11.5vw, 158px);
+      filter: drop-shadow(0 0 22px rgba(204, 152, 255, 0.78));
+      animation: floatSnoopy 4.9s ease-in-out infinite 0.3s;
+    }
+
+    .l5-nsnupistar-opposite {
+      top: 26vh;
+      right: clamp(28px, 6.5vw, 135px);
+      width: clamp(114px, 11.5vw, 158px);
+      filter: drop-shadow(0 0 22px rgba(204, 152, 255, 0.78));
+      animation: starBob 4.7s ease-in-out infinite 0.6s;
+    }
+
+    /* Middle Row */
     .l5-butflow-left {
-      top: 46%;
-      left: clamp(10px, 2vw, 38px);
-      width: clamp(95px, 11vw, 150px);
-      height: auto;
-      filter: drop-shadow(0 0 20px rgba(196, 136, 255, 0.68));
+      top: 49vh;
+      left: clamp(32px, 7vw, 145px);
+      width: clamp(108px, 11vw, 150px);
+      filter: drop-shadow(0 0 20px rgba(196, 136, 255, 0.72));
       animation: cherrySway 5.8s ease-in-out infinite;
     }
 
     .l5-pirl-right {
-      top: 48%;
-      right: clamp(10px, 2vw, 38px);
-      width: clamp(95px, 11vw, 150px);
-      height: auto;
-      filter: drop-shadow(0 0 22px rgba(196, 136, 255, 0.72));
+      top: 49vh;
+      right: clamp(32px, 7vw, 145px);
+      width: clamp(108px, 11vw, 150px);
+      filter: drop-shadow(0 0 22px rgba(196, 136, 255, 0.76));
       animation: floatSnoopy 5.2s ease-in-out infinite 1.1s;
     }
 
+    /* Bottom Row */
     .l5-purflo-bottom-left {
-      bottom: clamp(72px, 10vh, 118px);
-      left: clamp(14px, 2.5vw, 46px);
-      width: clamp(90px, 10.5vw, 145px);
-      height: auto;
-      filter: drop-shadow(0 0 18px rgba(190, 128, 255, 0.68));
+      bottom: 10vh;
+      left: clamp(28px, 6vw, 125px);
+      width: clamp(108px, 11vw, 150px);
+      filter: drop-shadow(0 0 18px rgba(190, 128, 255, 0.72));
       animation: starBob 4.9s ease-in-out infinite 0.4s;
     }
 
     .l5-balldog-bottom-right {
-      bottom: clamp(72px, 10vh, 118px);
-      right: clamp(14px, 2.5vw, 46px);
-      width: clamp(95px, 11vw, 152px);
-      height: auto;
-      filter: drop-shadow(0 0 20px rgba(194, 134, 255, 0.72));
+      bottom: 10vh;
+      right: clamp(28px, 6vw, 125px);
+      width: clamp(108px, 11vw, 150px);
+      filter: drop-shadow(0 0 20px rgba(194, 134, 255, 0.76));
       animation: whaleSwim 5.6s ease-in-out infinite 0.9s;
     }
 
     .letter-upper {
       position: relative;
       flex: 1;
-      width: 100%;
-      max-width: 780px;
+      width: calc(100% - 32px);
+      max-width: 740px;
       margin: clamp(24px, 4vh, 44px) auto clamp(28px, 4vh, 44px);
       padding: clamp(32px, 5vh, 52px) clamp(24px, 4vw, 44px);
       display: flex;
@@ -1577,7 +1687,7 @@
     }
 
     .chibi-illustration {
-      width: clamp(210px, 26vw, 275px);
+      width: clamp(200px, 25vw, 270px);
       height: auto;
       display: block;
       object-fit: contain;
@@ -1607,7 +1717,7 @@
       width: 100%;
       background: linear-gradient(180deg, rgba(44, 20, 86, 0.88) 0%, rgba(22, 9, 46, 0.96) 100%);
       border-top: 1.5px solid rgba(194, 142, 255, 0.38);
-      padding: 36px 24px 52px;
+      padding: 36px 24px 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1896,67 +2006,77 @@
     .gift-modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(8, 3, 18, 0.72);
-      backdrop-filter: blur(5px);
+      background: rgba(8, 3, 18, 0.78);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
       z-index: 28;
+      overflow-y: auto;
     }
 
     .gift-modal-overlay.active { display: flex; }
 
-    /* Only visible when secret envelope modal is open, positioned outside the popup box */
+    /* Default (Desktop / Wide): floating outside in the open background space */
     .secret-outside-charm {
       position: fixed;
       height: auto;
       object-fit: contain;
       pointer-events: none;
       user-select: none;
-      z-index: 29;
+      z-index: 31;
     }
 
-    /* Top-Left Red Circle */
+    /* Top-Left: Koromi */
     .secret-outside-tl {
-      top: clamp(70px, 13vh, 145px);
-      left: clamp(70px, 13vw, 210px);
-      width: clamp(92px, 10.5vw, 132px);
-      filter: drop-shadow(0 0 18px rgba(196, 134, 255, 0.78));
+      top: 10vh;
+      left: clamp(32px, 7.5vw, 150px);
+      width: clamp(135px, 14vw, 195px);
+      filter: drop-shadow(0 0 22px rgba(196, 134, 255, 0.85));
       animation: floatSnoopy 3.8s ease-in-out infinite;
     }
 
-    /* Bottom-Left Red Circle */
+    /* Bottom-Left: Bells */
     .secret-outside-bl {
-      bottom: clamp(95px, 18vh, 195px);
-      left: clamp(95px, 16vw, 255px);
-      width: clamp(78px, 9vw, 112px);
-      filter: drop-shadow(0 0 16px rgba(212, 162, 255, 0.74));
+      bottom: 12vh;
+      left: clamp(42px, 8.5vw, 175px);
+      width: clamp(120px, 12.5vw, 175px);
+      filter: drop-shadow(0 0 20px rgba(212, 162, 255, 0.82));
       animation: starBob 4.3s ease-in-out infinite 0.3s;
     }
 
-    /* Top-Right Red Circle */
+    /* Top-Right: Flower 9 */
     .secret-outside-tr {
-      top: clamp(90px, 16vh, 175px);
-      right: clamp(75px, 14vw, 225px);
-      width: clamp(88px, 10vw, 126px);
-      filter: drop-shadow(0 0 18px rgba(206, 148, 255, 0.78));
+      top: 7vh;
+      right: clamp(32px, 7.5vw, 150px);
+      width: clamp(130px, 13.5vw, 185px);
+      filter: drop-shadow(0 0 22px rgba(206, 148, 255, 0.85));
       animation: floatSnoopy 4.1s ease-in-out infinite 0.5s;
     }
 
-    /* Bottom-Right Red Circle */
+    /* Middle-Right (Directly Below Flower 9): Hirono */
+    .secret-outside-mr {
+      top: 38vh;
+      right: clamp(28px, 7vw, 140px);
+      width: clamp(135px, 14vw, 195px);
+      filter: drop-shadow(0 0 24px rgba(204, 152, 255, 0.88));
+      animation: floatSnoopy 4.4s ease-in-out infinite 0.2s;
+    }
+
+    /* Bottom-Right (Below Hirono): Purple Flower 2 */
     .secret-outside-br {
-      bottom: clamp(85px, 16vh, 180px);
-      right: clamp(85px, 15vw, 240px);
-      width: clamp(82px, 9.5vw, 116px);
-      filter: drop-shadow(0 0 16px rgba(192, 132, 255, 0.74));
-      animation: cherrySway 4.6s ease-in-out infinite 0.2s;
+      bottom: 7vh;
+      right: clamp(42px, 8.5vw, 175px);
+      width: clamp(118px, 12vw, 165px);
+      filter: drop-shadow(0 0 20px rgba(192, 132, 255, 0.82));
+      animation: cherrySway 4.6s ease-in-out infinite 0.4s;
     }
 
     .gift-modal-window {
       position: relative;
       z-index: 30;
-      width: min(540px, 94vw);
+      width: min(520px, 94vw);
       background: linear-gradient(145deg, #6538a8 0%, #3d1c6e 100%);
       padding: 6px 10px 10px 10px;
       border-top: 2px solid #b584ff;
@@ -1986,7 +2106,7 @@
       border-left: 2px solid #140729;
       border-right: 2px solid #8a56d6;
       border-bottom: 2px solid #8a56d6;
-      padding: 32px 26px 26px;
+      padding: 30px 26px 26px;
       text-align: center;
       color: #f3e8ff;
     }
@@ -2017,125 +2137,573 @@
       z-index: 32;
     }
 
-    /* Hide floating side ornaments on narrow screens so they never crowd cards */
+    /* =========================================
+       WHEN SIDE SPACE DOES NOT FIT (<= 1120px):
+       Snap PNGs onto the outer border of the letter card & secret envelope box
+       ========================================= */
     @media (max-width: 1120px) {
-      .l5-decor,
+      /* Letter Box Outer Border Fallback */
+      .letter-upper {
+        width: calc(100% - 56px);
+        overflow: visible;
+        margin-top: 56px;
+        margin-bottom: 56px;
+        padding: 46px 34px 44px;
+      }
+
+      .l5-decor {
+        position: absolute;
+        bottom: auto;
+        width: clamp(58px, 11vw, 82px);
+        z-index: 7;
+      }
+
+      .l5-starcloud-top {
+        top: -34px;
+        left: -12px;
+      }
+
+      .l5-pachon-top-right {
+        top: -34px;
+        right: -12px;
+      }
+
+      .l5-nsnubal-below-cloud {
+        top: 22%;
+        left: -32px;
+      }
+
+      .l5-nsnupistar-opposite {
+        top: 22%;
+        right: -32px;
+      }
+
+      .l5-butflow-left {
+        top: 54%;
+        left: -32px;
+      }
+
+      .l5-pirl-right {
+        top: 54%;
+        right: -32px;
+      }
+
+      .l5-purflo-bottom-left {
+        top: auto;
+        bottom: -30px;
+        left: -10px;
+      }
+
+      .l5-balldog-bottom-right {
+        top: auto;
+        bottom: -30px;
+        right: -10px;
+      }
+
+      /* Secret Envelope Box Outer Border Fallback */
+      .gift-modal-window {
+        width: min(500px, calc(100vw - 56px));
+        margin: 46px auto;
+        overflow: visible;
+      }
+
+      .gift-modal-body {
+        padding: 32px 30px 28px;
+      }
+
       .secret-outside-charm {
-        display: none;
+        position: absolute;
+        bottom: auto;
+        width: clamp(58px, 12vw, 82px);
+        z-index: 31;
+      }
+
+      .secret-outside-tl {
+        top: -36px;
+        left: -14px;
+      }
+
+      .secret-outside-bl {
+        top: auto;
+        bottom: -30px;
+        left: -14px;
+      }
+
+      .secret-outside-tr {
+        top: -36px;
+        right: -14px;
+      }
+
+      .secret-outside-mr {
+        top: 38%;
+        right: -30px;
+      }
+
+      .secret-outside-br {
+        top: auto;
+        bottom: -30px;
+        right: -14px;
       }
     }
 
     /* =========================================
-       RESPONSIVE BREAKPOINTS
+       MOBILE / CP RESPONSIVE BREAKPOINTS
        ========================================= */
-    @media (max-width: 900px) {
+    @media (max-width: 768px) {
+      /* Page 1: Home on CP */
       .home-container {
         flex-direction: column-reverse;
+        justify-content: center;
         text-align: center;
-        padding: 32px 20px;
-        gap: 18px;
+        padding: 24px 18px 36px;
+        gap: 14px;
+        min-height: 100vh;
       }
 
-      .left-section { align-items: center; }
-      .title-wrapper { margin-bottom: 32px; }
+      .left-section {
+        align-items: center;
+        width: 100%;
+      }
+
+      .title-wrapper {
+        margin-bottom: 26px;
+      }
+
+      .line-one {
+        justify-content: center;
+      }
+
+      .serif-word {
+        font-size: clamp(2.8rem, 13vw, 4.2rem);
+      }
+
+      .script-words {
+        font-size: clamp(2.2rem, 10vw, 3.2rem);
+        margin-left: -6px;
+      }
+
+      .snoopy-wrapper {
+        width: clamp(210px, 62vw, 290px);
+      }
 
       .button-group {
         justify-content: center;
-        gap: 18px;
+        gap: 14px;
         padding-left: 0;
+        width: 100%;
       }
 
-      .retro-content { gap: 14px; }
-      .warning-icon { width: 62px; height: 58px; }
-      .retro-actions { gap: 14px; }
-      .retro-btn { min-width: 104px; }
-      .gifts-row { gap: 20px; }
+      .pill-btn {
+        min-width: 138px;
+        padding: 12px 24px;
+        font-size: 0.95rem;
+      }
 
-      .g3-whale { width: 145px; bottom: 64px; left: 8px; opacity: 0.78; }
-      .g3-heart { width: 85px; top: 12px; right: 12px; }
-      .g3-3stars-left { width: 76px; top: 14px; left: 12px; }
-      .g3-3stars-right { width: 74px; bottom: 58px; right: 12px; }
-      .cat-topper { width: 115px; margin-bottom: -14px; }
+      /* Retro Error Popups on CP */
+      .retro-window {
+        width: min(350px, 90vw);
+      }
+
+      .retro-body {
+        padding: 20px 16px 18px;
+        min-height: 175px;
+        gap: 18px;
+      }
+
+      .retro-content {
+        gap: 12px;
+      }
+
+      .warning-icon {
+        width: 52px;
+        height: 48px;
+      }
+
+      .retro-actions {
+        gap: 12px;
+      }
+
+      .retro-btn {
+        min-width: 98px;
+        padding: 7px 14px;
+        font-size: 0.9rem;
+      }
+
+      /* Page 2: Cake on CP */
+      body.cake-mode {
+        padding: 24px 16px 88px;
+      }
+
+      .wish-heading {
+        font-size: clamp(2.4rem, 10.5vw, 3.4rem);
+        margin-bottom: 8px;
+      }
+
+      .wish-subnote {
+        font-size: 0.92rem;
+        padding: 7px 16px;
+        margin-bottom: 18px;
+      }
+
+      .cake-stage {
+        width: clamp(215px, 64vw, 280px);
+        margin-bottom: 20px;
+      }
+
+      .wish-btn {
+        font-size: 1rem;
+        padding: 12px 22px;
+      }
+
+      .to-gifts-btn {
+        font-size: 0.9rem;
+        padding: 11px 24px;
+      }
 
       .home-back-btn {
-        bottom: 16px;
-        left: 16px;
-        right: auto;
-        top: auto;
-        padding: 8px 16px;
-        font-size: 0.82rem;
+        bottom: 14px;
+        left: 14px;
+        padding: 8px 15px;
+        font-size: 0.8rem;
       }
 
       .cake-tape-btn {
-        bottom: 14px;
-        right: 14px;
+        bottom: 12px;
+        right: 12px;
       }
 
       .cake-tape-img {
-        width: 96px;
+        width: 86px;
       }
 
+      /* Page 3: Gifts Selection on CP */
+      body.gifts-mode {
+        overflow-y: auto;
+      }
+
+      .gifts-page {
+        padding: 36px 16px 84px;
+        justify-content: flex-start;
+      }
+
+      .g3-whale {
+        width: 118px;
+        bottom: 58px;
+        left: 6px;
+        opacity: 0.65;
+      }
+
+      .g3-heart {
+        width: 72px;
+        top: 10px;
+        right: 10px;
+        opacity: 0.78;
+      }
+
+      .g3-3stars-left {
+        width: 66px;
+        top: 12px;
+        left: 10px;
+        opacity: 0.78;
+      }
+
+      .g3-3stars-right {
+        width: 64px;
+        bottom: 54px;
+        right: 10px;
+        opacity: 0.72;
+      }
+
+      .gifts-header-3d {
+        margin-top: 18px;
+        margin-bottom: 24px;
+      }
+
+      .cat-topper {
+        width: 102px;
+        margin-bottom: -12px;
+      }
+
+      .gifts-title {
+        font-size: clamp(2.3rem, 9.8vw, 3.2rem);
+      }
+
+      .title-purple-star {
+        width: 34px;
+      }
+
+      .gifts-subtitle {
+        font-size: 0.88rem;
+        padding: 5px 16px;
+      }
+
+      .gifts-row {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .gift-item {
+        padding: 4px;
+      }
+
+      .gift-icon {
+        width: 142px;
+        height: 142px;
+      }
+
+      /* Page 4: Music Player on CP — fits viewport cleanly */
+      .music-page {
+        height: 100dvh;
+        padding: 12px 14px 58px;
+        align-items: center;
+      }
+
+      .music-layout {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .music-right {
+        order: -1;
+      }
+
+      .vinyl-stage {
+        width: 132px;
+        height: 132px;
+      }
+
+      .snoopy-music-corner {
+        width: 70px;
+        right: -6px;
+        bottom: -8px;
+      }
+
+      .music-left-col {
+        gap: 8px;
+      }
+
+      .music-left {
+        padding: 11px 12px;
+        gap: 8px;
+        border-radius: 16px;
+      }
+
+      .dedication-card {
+        padding: 10px 12px;
+        gap: 6px;
+        border-radius: 14px;
+      }
+
+      .dedication-desc {
+        font-size: 0.78rem;
+      }
+
+      .dedication-cover {
+        width: 34px;
+        height: 34px;
+      }
+
+      .now-playing-header {
+        gap: 10px;
+      }
+
+      .album-cover {
+        width: 52px;
+        height: 52px;
+      }
+
+      .track-meta h2 {
+        font-size: 1.08rem;
+      }
+
+      .track-meta p {
+        font-size: 0.84rem;
+      }
+
+      .play-pause-btn {
+        width: 40px;
+        height: 40px;
+      }
+
+      .playlist-row {
+        padding: 4px 8px;
+      }
+
+      .pl-title {
+        font-size: 0.84rem;
+      }
+
+      .music-ok-btn {
+        bottom: 10px;
+        min-width: 124px;
+        padding: 6px 20px;
+        font-size: 0.95rem;
+      }
+
+      .decor-butterflies { width: 70px; top: 8px; right: 8px; opacity: 0.72; }
+      .decor-single-star { width: 48px; top: 8px; left: 8px; opacity: 0.72; }
+      .decor-cherries { width: 58px; bottom: 52px; right: 8px; opacity: 0.7; }
+      .decor-many-stars { width: 62px; top: 14%; left: 6%; opacity: 0.55; }
+      .bg-jellyfish { width: 200px; opacity: 0.32; }
+
+      /* Page 5: Birthday Letter & Secret Envelope on CP */
+      .letter-upper {
+        width: calc(100% - 48px);
+        padding: 40px 26px 38px;
+        margin: 46px auto 46px;
+        border-radius: 20px;
+      }
+
+      .l5-decor {
+        width: clamp(46px, 11.5vw, 62px);
+      }
+
+      .l5-starcloud-top {
+        top: -26px;
+        left: -10px;
+      }
+
+      .l5-pachon-top-right {
+        top: -26px;
+        right: -10px;
+      }
+
+      .l5-nsnubal-below-cloud {
+        top: 21%;
+        left: -26px;
+      }
+
+      .l5-nsnupistar-opposite {
+        top: 21%;
+        right: -26px;
+      }
+
+      .l5-butflow-left {
+        top: 54%;
+        left: -26px;
+      }
+
+      .l5-pirl-right {
+        top: 54%;
+        right: -26px;
+      }
+
+      .l5-purflo-bottom-left {
+        bottom: -24px;
+        left: -8px;
+      }
+
+      .l5-balldog-bottom-right {
+        bottom: -24px;
+        right: -8px;
+      }
+
+      .chibi-illustration {
+        width: 170px;
+        margin-bottom: 20px;
+      }
+
+      .letter-paragraphs {
+        gap: 18px;
+        font-size: 0.95rem;
+        line-height: 1.62;
+      }
+
+      .letter-footer-band {
+        padding: 28px 16px 76px;
+      }
+
+      .envelope-teaser {
+        font-size: 0.92rem;
+        margin-bottom: 16px;
+      }
+
+      .lettersec-img {
+        width: 138px;
+      }
+
+      .gift-modal-window {
+        width: calc(100vw - 48px);
+      }
+
+      .secret-outside-charm {
+        width: clamp(48px, 12vw, 64px);
+      }
+
+      .secret-outside-tl {
+        top: -28px;
+        left: -10px;
+      }
+
+      .secret-outside-bl {
+        bottom: -24px;
+        left: -10px;
+      }
+
+      .secret-outside-tr {
+        top: -28px;
+        right: -10px;
+      }
+
+      .secret-outside-mr {
+        top: 38%;
+        right: -24px;
+      }
+
+      .secret-outside-br {
+        bottom: -24px;
+        right: -10px;
+      }
+
+      .gift-modal-body {
+        padding: 28px 22px 26px;
+      }
+
+      .gift-modal-body h3 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+
+      .gift-modal-body p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+
+      /* Bouquet Modal on CP */
       .bouquet-overlay {
-        padding: 24px 16px 40px;
+        padding: 20px 12px 44px;
         align-items: flex-start;
       }
 
       .bouquet-window {
-        padding: 10px 14px 20px;
+        padding: 8px 12px 18px;
         margin: auto 0;
       }
 
       .bouquet-inner {
         grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 20px 16px 32px;
+        gap: 16px;
+        padding: 18px 14px 30px;
       }
 
-      .bouquet-main-img { width: 185px; }
-      .solo-flower-icon { width: 38px; height: 38px; }
+      .bouquet-main-img { width: 160px; }
+      .solo-flower-icon { width: 34px; height: 34px; }
+      .bouquet-note-text { font-size: 0.9rem; }
 
       .snoopy-stand {
-        left: -12px;
-        bottom: -24px;
-        width: 92px;
+        left: -6px;
+        bottom: -20px;
+        width: 78px;
       }
 
       .bouquet-ok-btn {
-        right: 10px;
-        bottom: -18px;
-        min-width: 124px;
-        padding: 8px 20px;
-        font-size: 1.05rem;
+        right: 8px;
+        bottom: -16px;
+        min-width: 112px;
+        padding: 7px 18px;
+        font-size: 0.98rem;
       }
-
-      .music-layout {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .music-right {
-        min-height: 310px;
-        order: -1;
-      }
-
-      .vinyl-stage {
-        width: 245px;
-        height: 245px;
-      }
-
-      .snoopy-music-corner {
-        width: 120px;
-        right: 4px;
-        bottom: -12px;
-      }
-
-      .decor-butterflies { width: 95px; top: 12px; right: 12px; }
-      .decor-single-star { width: 64px; top: 10px; left: 10px; }
-      .decor-cherries { width: 78px; bottom: 66px; right: 10px; left: auto; }
-      .decor-many-stars { width: 82px; top: 22%; left: 6%; opacity: 0.72; }
-      .bg-jellyfish { width: 260px; opacity: 0.45; }
-      .letter-upper { padding: 28px 20px 32px; margin: 18px 14px 24px; }
-      .letter-footer-band { padding: 30px 18px 68px; }
     }
   </style>
 </head>
@@ -2307,6 +2875,7 @@
 
   <!-- PAGE 4: MUSIC PLAYER -->
   <section class="music-page" id="musicView">
+    <!-- Restored Decorative PNGs -->
     <img src="jilipis.png" alt="" class="bg-jellyfish" aria-hidden="true" />
     <img src="butfly.png" alt="" class="decor-butterflies" aria-hidden="true" />
     <img src="1stars.png" alt="" class="decor-single-star" aria-hidden="true" />
@@ -2314,67 +2883,94 @@
     <img src="manystars.png" alt="" class="decor-many-stars" aria-hidden="true" />
 
     <div class="music-layout">
-      <div class="music-left">
-        <div class="now-playing-header">
-          <img id="currentCover" src="" alt="Album Cover" class="album-cover" />
-          <div class="track-meta">
-            <h2 id="currentTitle">Cold Feet</h2>
-            <p id="currentArtist">Ridleys</p>
+      <div class="music-left-col">
+        <!-- Main Playlist Player -->
+        <div class="music-left">
+          <div class="now-playing-header">
+            <img id="currentCover" src="" alt="Album Cover" class="album-cover" />
+            <div class="track-meta">
+              <h2 id="currentTitle">Araw-araw</h2>
+              <p id="currentArtist">Ben & Ben</p>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <input type="range" id="progressSlider" class="progress-slider" min="0" max="100" value="0" />
+            <div class="time-row">
+              <span id="currentTimeEl">0:00</span>
+              <span id="durationTimeEl">4:57</span>
+            </div>
+          </div>
+
+          <div class="player-controls">
+            <button class="ctrl-icon-btn" id="shuffleBtn" aria-label="Shuffle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+            </button>
+
+            <button class="ctrl-icon-btn" id="prevBtn" aria-label="Previous song">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+              </svg>
+            </button>
+
+            <button class="play-pause-btn" id="playPauseBtn" aria-label="Play or pause">
+              <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg id="pauseIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+              </svg>
+            </button>
+
+            <button class="ctrl-icon-btn" id="nextBtn" aria-label="Next song">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+              </svg>
+            </button>
+
+            <button class="ctrl-icon-btn" id="repeatBtn" aria-label="Repeat">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </button>
+          </div>
+
+          <ul class="playlist-list" id="playlistEl"></ul>
+        </div>
+
+        <!-- Separate Special Section: A Song That Reminds Me of You -->
+        <div class="dedication-card" id="dedicationCard">
+          <div class="dedication-badge">💜 a song that reminds me of you</div>
+          <p class="dedication-desc">
+            Whenever this plays, it instantly makes me think of you and all our little conversations.
+          </p>
+          <div class="dedication-track-row">
+            <div class="dedication-track-left">
+              <img id="dedicationCover" src="" alt="Dedicated Song Cover" class="dedication-cover" />
+              <div class="dedication-meta">
+                <h4 id="dedicationTitle">Your Special Song</h4>
+                <span id="dedicationArtist">Artist Name</span>
+              </div>
+            </div>
+            <button class="dedication-play-btn" id="dedicationPlayBtn" aria-label="Play song that reminds me of you">
+              <svg id="dedPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg id="dedPauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+              </svg>
+            </button>
           </div>
         </div>
-
-        <div class="progress-wrap">
-          <input type="range" id="progressSlider" class="progress-slider" min="0" max="100" value="0" />
-          <div class="time-row">
-            <span id="currentTimeEl">0:00</span>
-            <span id="durationTimeEl">4:57</span>
-          </div>
-        </div>
-
-        <div class="player-controls">
-          <button class="ctrl-icon-btn" id="shuffleBtn" aria-label="Shuffle">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 3 21 3 21 8"></polyline>
-              <line x1="4" y1="20" x2="21" y2="3"></line>
-              <polyline points="21 16 21 21 16 21"></polyline>
-              <line x1="15" y1="15" x2="21" y2="21"></line>
-              <line x1="4" y1="4" x2="9" y2="9"></line>
-            </svg>
-          </button>
-
-          <button class="ctrl-icon-btn" id="prevBtn" aria-label="Previous song">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
-            </svg>
-          </button>
-
-          <button class="play-pause-btn" id="playPauseBtn" aria-label="Play or pause">
-            <svg id="playIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
-            <svg id="pauseIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-              <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
-            </svg>
-          </button>
-
-          <button class="ctrl-icon-btn" id="nextBtn" aria-label="Next song">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
-            </svg>
-          </button>
-
-          <button class="ctrl-icon-btn" id="repeatBtn" aria-label="Repeat">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="17 1 21 5 17 9"></polyline>
-              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-              <polyline points="7 23 3 19 7 15"></polyline>
-              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
-            </svg>
-          </button>
-        </div>
-
-        <ul class="playlist-list" id="playlistEl"></ul>
-        <p class="audio-hint" id="audioHint"></p>
       </div>
 
       <div class="music-right">
@@ -2407,17 +3003,19 @@
     <canvas class="l5-star-canvas" id="letterStarCanvas" aria-hidden="true"></canvas>
     <div class="l5-glow-ring" aria-hidden="true"></div>
 
-    <!-- Floating outside the letter box border -->
+    <button class="home-back-btn" id="backFromLetterBtn">← Back</button>
+
+    <!-- Floating outside in the open background space (green circles); snaps to outer border on <= 1120px -->
     <img src="starcloud.png" alt="" class="l5-decor l5-starcloud-top" aria-hidden="true" />
     <img src="pachon.png" alt="" class="l5-decor l5-pachon-top-right" id="pachonDecorImg" aria-hidden="true" />
+    <img src="nsnubal.png" alt="" class="l5-decor l5-nsnubal-below-cloud" aria-hidden="true" />
+    <img src="nsnupistar.png" alt="" class="l5-decor l5-nsnupistar-opposite" id="nsnupistarDecorImg" aria-hidden="true" />
     <img src="butflow.png" alt="" class="l5-decor l5-butflow-left" aria-hidden="true" />
     <img src="pirl.png" alt="" class="l5-decor l5-pirl-right" aria-hidden="true" />
     <img src="balldog.png" alt="" class="l5-decor l5-purflo-bottom-left" aria-hidden="true" />
     <img src="purflo.png" alt="" class="l5-decor l5-balldog-bottom-right" aria-hidden="true" />
 
-    <button class="home-back-btn" id="backFromLetterBtn">← Back</button>
-
-    <div class="letter-upper">
+    <div class="letter-upper" id="letterUpperCard">
       <img src="cakeholder.png" alt="Birthday illustration" class="chibi-illustration" />
       <div class="letter-paragraphs">
         <p>Happy Birthday!! Today is all about celebrating you—your warmth, your kindness, and the effortless way you make everything around you feel a little brighter. Even with the distance between us, you always find a way into my thoughts and bring a smile to my day.</p>
@@ -2491,13 +3089,14 @@
 
   <!-- ENVELOPE SECRET MODAL -->
   <div class="gift-modal-overlay" id="giftModalOverlay">
-    <!-- Floating outside the popup window (only appears when secret envelope is open) -->
-    <img src="koromi.png" alt="" class="secret-outside-charm secret-outside-tl" aria-hidden="true" />
-    <img src="2bell.png" alt="" class="secret-outside-charm secret-outside-bl" aria-hidden="true" />
-    <img src="flower9.png" alt="" class="secret-outside-charm secret-outside-tr" id="secretFlower9Img" aria-hidden="true" />
-    <img src="purflo_2.png" alt="" class="secret-outside-charm secret-outside-br" aria-hidden="true" />
-
     <div class="gift-modal-window">
+      <!-- Floating outside the popup window by default; snaps onto box border only when screen is narrow -->
+      <img src="koromi.png" alt="" class="secret-outside-charm secret-outside-tl" aria-hidden="true" />
+      <img src="2bell.png" alt="" class="secret-outside-charm secret-outside-bl" aria-hidden="true" />
+      <img src="flower9.png" alt="" class="secret-outside-charm secret-outside-tr" id="secretFlower9Img" aria-hidden="true" />
+      <img src="hirono.png" alt="" class="secret-outside-charm secret-outside-mr" aria-hidden="true" />
+      <img src="purflo_2.png" alt="" class="secret-outside-charm secret-outside-br" aria-hidden="true" />
+
       <div class="gift-modal-titlebar">
         <span id="giftModalBarTitle">SECRET_NOTE.EXE</span>
         <button class="win-ctrl-btn" id="closeGiftModal" aria-label="Close">×</button>
@@ -2601,9 +3200,9 @@
     });
 
     /* =========================================
-       REMOVE BLACK BACKGROUND FROM DARK IMAGES
+       REMOVE BLACK OR WHITE SOLID BACKGROUNDS
        ========================================= */
-    function stripDarkBackgroundFromElement(img) {
+    function stripSolidBackgroundFromElement(img, mode = 'dark') {
       if (!img) return;
       const process = () => {
         try {
@@ -2615,19 +3214,54 @@
           ctx.drawImage(img, 0, 0);
           const imgData = ctx.getImageData(0, 0, c.width, c.height);
           const data = imgData.data;
-          for (let i = 0; i < data.length; i += 4) {
-            const r = data[i], g = data[i + 1], b = data[i + 2];
-            const brightness = Math.max(r, g, b);
-            if (brightness < 18) {
-              data[i + 3] = 0;
-            } else if (brightness < 34) {
-              data[i + 3] = Math.round(((brightness - 18) / 16) * 255);
+
+          if (mode === 'dark') {
+            for (let i = 0; i < data.length; i += 4) {
+              const r = data[i], g = data[i + 1], b = data[i + 2];
+              const brightness = Math.max(r, g, b);
+              if (brightness < 18) {
+                data[i + 3] = 0;
+              } else if (brightness < 34) {
+                data[i + 3] = Math.round(((brightness - 18) / 16) * 255);
+              }
+            }
+          } else if (mode === 'light-edges') {
+            const w = c.width, h = c.height;
+            const visited = new Uint8Array(w * h);
+            const queue = new Int32Array(w * h);
+            let head = 0, tail = 0;
+
+            const isNearWhite = (idx) => {
+              const o = idx * 4;
+              return data[o] > 240 && data[o + 1] > 240 && data[o + 2] > 240;
+            };
+
+            for (let x = 0; x < w; x++) {
+              const top = x, bot = (h - 1) * w + x;
+              if (!visited[top] && isNearWhite(top)) { visited[top] = 1; queue[tail++] = top; }
+              if (!visited[bot] && isNearWhite(bot)) { visited[bot] = 1; queue[tail++] = bot; }
+            }
+            for (let y = 0; y < h; y++) {
+              const left = y * w, right = y * w + (w - 1);
+              if (!visited[left] && isNearWhite(left)) { visited[left] = 1; queue[tail++] = left; }
+              if (!visited[right] && isNearWhite(right)) { visited[right] = 1; queue[tail++] = right; }
+            }
+
+            while (head < tail) {
+              const curr = queue[head++];
+              data[curr * 4 + 3] = 0;
+              const cx = curr % w, cy = (curr / w) | 0;
+              if (cx > 0 && !visited[curr - 1] && isNearWhite(curr - 1)) { visited[curr - 1] = 1; queue[tail++] = curr - 1; }
+              if (cx < w - 1 && !visited[curr + 1] && isNearWhite(curr + 1)) { visited[curr + 1] = 1; queue[tail++] = curr + 1; }
+              if (cy > 0 && !visited[curr - w] && isNearWhite(curr - w)) { visited[curr - w] = 1; queue[tail++] = curr - w; }
+              if (cy < h - 1 && !visited[curr + w] && isNearWhite(curr + w)) { visited[curr + w] = 1; queue[tail++] = curr + w; }
             }
           }
+
           ctx.putImageData(imgData, 0, 0);
           img.src = c.toDataURL('image/png');
         } catch (e) {
-          img.style.mixBlendMode = 'lighten';
+          if (mode === 'dark') img.style.mixBlendMode = 'lighten';
         }
       };
       if (img.complete && img.naturalWidth > 0) process();
@@ -2635,13 +3269,14 @@
     }
 
     function stripDarkBackground(imgId) {
-      stripDarkBackgroundFromElement(document.getElementById(imgId));
+      stripSolidBackgroundFromElement(document.getElementById(imgId), 'dark');
     }
 
     stripDarkBackground('catTopperImg');
     stripDarkBackground('pachonDecorImg');
     stripDarkBackground('letterSecImg');
     stripDarkBackground('secretFlower9Img');
+    stripSolidBackgroundFromElement(document.getElementById('nsnupistarDecorImg'), 'light-edges');
 
     /* =========================================
        RENDER SPARKLER CANDLES ON CAKE
@@ -2784,17 +3419,26 @@
     });
 
     /* =========================================
-       MUSIC PLAYER ENGINE
+       MUSIC PLAYER ENGINE (PLAYLIST + DEDICATED SONG)
        ========================================= */
     const defaultCover = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236c3ec7'/%3E%3Cstop offset='100%25' stop-color='%23c496ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23g)'/%3E%3Ccircle cx='60' cy='60' r='34' fill='%23251242' opacity='0.85'/%3E%3Ccircle cx='60' cy='60' r='11' fill='%23d8b8ff'/%3E%3Ccircle cx='60' cy='60' r='4' fill='%23251242'/%3E%3C/svg%3E";
 
     const playlist = [
-      { title: "Cold Feet", artist: "Ridleys", src: "ColdFeet.mp3", cover: defaultCover, duration: "4:57", liked: true },
-      { title: "Your Song 2", artist: "Artist 2", src: "song2.mp3", cover: defaultCover, duration: "4:12", liked: false },
-      { title: "Your Song 3", artist: "Artist 3", src: "song3.mp3", cover: defaultCover, duration: "3:28", liked: false },
-      { title: "Your Song 4", artist: "Artist 4", src: "song4.mp3", cover: defaultCover, duration: "4:05", liked: false },
-      { title: "Your Song 5", artist: "Artist 5", src: "song5.mp3", cover: defaultCover, duration: "3:50", liked: false }
+      { title: "Araw-araw", artist: "Ben & Ben", src: "Araw-araw.mp3", cover: 'arawarawcover.jpg', duration: "4:57", liked: true },
+      { title: "sa bawat sandali", artist: "Amiel Sol", src: "Sa Bawat Sandali.mp3", cover: 'bawatsandalicover.jpg', duration: "4:12", liked: false },
+      { title: "Aphrodite", artist: "The Ridleys", src: "Aphrodite.mp3", cover: 'ridleyscover.jpg', duration: "3:28", liked: false },
+      { title: "Purple", artist: "Olivia Rodrigo", src: "Purple.mp3", cover: 'npurplecover.jpg', duration: "4:05", liked: false },
+      { title: "You!", artist: "Lany", src: "You!.mp3", cover: 'nyoucover.jpg', duration: "3:50", liked: false }
     ];
+
+    // Separate Song That Reminds Me of You
+    const specialSong = {
+      title: "Song That Reminds Me of You",
+      artist: "Your Artist",
+      src: "reminds_me_of_you.mp3",
+      cover: defaultCover,
+      duration: "3:45"
+    };
 
     const audioPlayer = document.getElementById('audioPlayer');
     const currentCover = document.getElementById('currentCover');
@@ -2813,9 +3457,26 @@
     const playlistEl = document.getElementById('playlistEl');
     const vinylDisc = document.getElementById('vinylDisc');
     const snoopyMusic = document.getElementById('snoopyMusic');
-    const audioHint = document.getElementById('audioHint');
 
-    let currentTrackIndex = 0, isPlaying = false, isShuffle = false, isRepeat = false;
+    // Separate Dedication Elements
+    const dedicationCard = document.getElementById('dedicationCard');
+    const dedicationCover = document.getElementById('dedicationCover');
+    const dedicationTitle = document.getElementById('dedicationTitle');
+    const dedicationArtist = document.getElementById('dedicationArtist');
+    const dedicationPlayBtn = document.getElementById('dedicationPlayBtn');
+    const dedPlayIcon = document.getElementById('dedPlayIcon');
+    const dedPauseIcon = document.getElementById('dedPauseIcon');
+
+    dedicationCover.src = specialSong.cover || defaultCover;
+    dedicationCover.onerror = () => { dedicationCover.src = defaultCover; };
+    dedicationTitle.textContent = specialSong.title;
+    dedicationArtist.textContent = specialSong.artist;
+
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+    let isShuffle = false;
+    let isRepeat = false;
+    let isSpecialTrackActive = false;
 
     function formatTime(sec) {
       if (!isFinite(sec)) return "0:00";
@@ -2828,7 +3489,7 @@
       playlistEl.innerHTML = '';
       playlist.forEach((track, idx) => {
         const li = document.createElement('li');
-        li.className = 'playlist-row' + (idx === currentTrackIndex ? ' active' : '');
+        li.className = 'playlist-row' + (!isSpecialTrackActive && idx === currentTrackIndex ? ' active' : '');
         li.innerHTML = `
           <div class="pl-info">
             <span class="pl-title">${track.title}</span>
@@ -2855,22 +3516,31 @@
 
     function setPlayingVisuals(playing) {
       isPlaying = playing;
-      playIcon.style.display = playing ? 'none' : 'block';
-      pauseIcon.style.display = playing ? 'block' : 'none';
+      const mainPlaying = playing && !isSpecialTrackActive;
+      const specialPlaying = playing && isSpecialTrackActive;
+
+      playIcon.style.display = mainPlaying ? 'none' : 'block';
+      pauseIcon.style.display = mainPlaying ? 'block' : 'none';
+
+      dedPlayIcon.style.display = specialPlaying ? 'none' : 'block';
+      dedPauseIcon.style.display = specialPlaying ? 'block' : 'none';
+      dedicationCard.classList.toggle('active-song', isSpecialTrackActive);
+
       vinylDisc.classList.toggle('spinning', playing);
       snoopyMusic.classList.toggle('vibing', playing);
     }
 
     function loadTrack(index, autoPlay = false) {
+      isSpecialTrackActive = false;
       currentTrackIndex = index;
       const track = playlist[index];
       currentTitle.textContent = track.title;
       currentArtist.textContent = track.artist;
       currentCover.src = track.cover || defaultCover;
+      currentCover.onerror = () => { currentCover.src = defaultCover; };
       durationTimeEl.textContent = track.duration;
       currentTimeEl.textContent = "0:00";
       progressSlider.value = 0;
-      audioHint.innerHTML = "";
 
       audioPlayer.src = encodeURI(track.src);
       audioPlayer.load();
@@ -2879,35 +3549,27 @@
       else setPlayingVisuals(false);
     }
 
-    function playTrack() {
-      audioHint.innerHTML = "";
-      audioPlayer.play()
-        .then(() => setPlayingVisuals(true))
-        .catch((err) => {
-          const fileName = playlist[currentTrackIndex].src;
-          const mediaErr = audioPlayer.error;
-          let reason = err ? err.name : "Playback error";
-          if (mediaErr?.code === 4) reason = `File "${fileName}" was not found in the folder or its audio format is unsupported`;
-          else if (mediaErr?.code === 3) reason = `File "${fileName}" is corrupted or 0 KB`;
+    function loadSpecialSong(autoPlay = true) {
+      isSpecialTrackActive = true;
+      currentTitle.textContent = specialSong.title;
+      currentArtist.textContent = specialSong.artist;
+      currentCover.src = specialSong.cover || defaultCover;
+      currentCover.onerror = () => { currentCover.src = defaultCover; };
+      durationTimeEl.textContent = specialSong.duration;
+      currentTimeEl.textContent = "0:00";
+      progressSlider.value = 0;
 
-          audioHint.innerHTML = `
-            ${reason} 🎵<br>
-            <label style="display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;background:rgba(158,86,255,0.45);color:#fff;cursor:pointer;border:1px solid rgba(212,174,255,0.6);">
-              Select MP3 from PC
-              <input type="file" accept="audio/*" style="display:none" onchange="playLocalFile(event)">
-            </label>
-          `;
-          setPlayingVisuals(false);
-        });
+      audioPlayer.src = encodeURI(specialSong.src);
+      audioPlayer.load();
+      renderPlaylist();
+      if (autoPlay) playTrack();
+      else setPlayingVisuals(false);
     }
 
-    function playLocalFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      audioPlayer.src = URL.createObjectURL(file);
-      currentTitle.textContent = file.name.replace(/\.[^/.]+$/, "");
-      audioHint.innerHTML = "";
-      audioPlayer.play().then(() => setPlayingVisuals(true));
+    function playTrack() {
+      audioPlayer.play()
+        .then(() => setPlayingVisuals(true))
+        .catch(() => setPlayingVisuals(false));
     }
 
     function pauseTrack() {
@@ -2915,7 +3577,23 @@
       setPlayingVisuals(false);
     }
 
-    playPauseBtn.addEventListener('click', () => (isPlaying ? pauseTrack() : playTrack()));
+    playPauseBtn.addEventListener('click', () => {
+      if (isSpecialTrackActive) {
+        loadTrack(currentTrackIndex, true);
+      } else {
+        isPlaying ? pauseTrack() : playTrack();
+      }
+    });
+
+    dedicationPlayBtn.addEventListener('click', () => {
+      if (isSpecialTrackActive && isPlaying) {
+        pauseTrack();
+      } else if (isSpecialTrackActive && !isPlaying) {
+        playTrack();
+      } else {
+        loadSpecialSong(true);
+      }
+    });
 
     prevBtn.addEventListener('click', () => {
       loadTrack((currentTrackIndex - 1 + playlist.length) % playlist.length, true);
@@ -2944,8 +3622,12 @@
     audioPlayer.addEventListener('loadedmetadata', () => {
       const formatted = formatTime(audioPlayer.duration);
       durationTimeEl.textContent = formatted;
-      playlist[currentTrackIndex].duration = formatted;
-      renderPlaylist();
+      if (isSpecialTrackActive) {
+        specialSong.duration = formatted;
+      } else {
+        playlist[currentTrackIndex].duration = formatted;
+        renderPlaylist();
+      }
     });
 
     audioPlayer.addEventListener('timeupdate', () => {
@@ -2963,6 +3645,8 @@
       if (isRepeat) {
         audioPlayer.currentTime = 0;
         playTrack();
+      } else if (isSpecialTrackActive) {
+        setPlayingVisuals(false);
       } else {
         nextBtn.click();
       }
@@ -3030,16 +3714,16 @@
       errorOverlay.innerHTML = '';
       errorOverlay.classList.add('active');
       popupCount = 0;
-      errorOverlay.appendChild(createRetroWindow(-22, -26, true));
-      errorOverlay.appendChild(createRetroWindow(12, 12, false, 0));
+      errorOverlay.appendChild(createRetroWindow(-16, -20, true));
+      errorOverlay.appendChild(createRetroWindow(10, 10, false, 0));
     }
 
     function spawnNextPopup() {
       popupCount++;
-      const maxSpreadX = Math.min(window.innerWidth * 0.18, 120);
-      const maxSpreadY = Math.min(window.innerHeight * 0.16, 95);
-      const offsetX = popupCount <= 3 ? 12 + popupCount * 22 : (Math.random() * 2 - 1) * maxSpreadX;
-      const offsetY = popupCount <= 3 ? 12 + popupCount * 22 : (Math.random() * 2 - 1) * maxSpreadY;
+      const maxSpreadX = Math.min(window.innerWidth * 0.12, 95);
+      const maxSpreadY = Math.min(window.innerHeight * 0.12, 80);
+      const offsetX = popupCount <= 3 ? 10 + popupCount * 14 : (Math.random() * 2 - 1) * maxSpreadX;
+      const offsetY = popupCount <= 3 ? 10 + popupCount * 14 : (Math.random() * 2 - 1) * maxSpreadY;
       errorOverlay.appendChild(createRetroWindow(offsetX, offsetY, false, popupCount));
     }
 
