@@ -29,8 +29,8 @@
       --win-purple: #7d5b8e;
       --win-purple-dark: #5c406b;
       --win-purple-light: #9b79ad;
-      --bouquet-frame: #a473e8;
-      --bouquet-frame-border: #4a2a75;
+      --bouquet-frame: #5e349e;
+      --bouquet-frame-border: #230f42;
     }
 
     body {
@@ -58,17 +58,17 @@
       padding: 36px 20px 84px;
     }
 
-    body.gifts-mode {
-      background: radial-gradient(ellipse at 50% 46%, #1e1138 0%, #150b2b 55%, #0d061c 100%);
-      overflow: hidden;
-    }
-
+    body.gifts-mode,
     body.music-mode {
       background:
         radial-gradient(circle at 72% 48%, rgba(142, 68, 255, 0.36) 0%, rgba(74, 24, 148, 0.14) 36%, rgba(4, 2, 8, 0) 65%),
         radial-gradient(circle at 24% 52%, rgba(122, 52, 235, 0.28) 0%, rgba(4, 2, 8, 0) 58%),
         #040208;
       background-attachment: fixed;
+    }
+
+    body.gifts-mode {
+      overflow: hidden;
     }
 
     body.letter-mode {
@@ -131,10 +131,12 @@
       position: fixed;
       bottom: 22px;
       left: 22px;
+      right: auto;
+      top: auto;
       padding: 9px 20px;
       border-radius: 999px;
       border: 1.5px solid rgba(255, 255, 255, 0.35);
-      background: rgba(45, 34, 72, 0.84);
+      background: rgba(45, 34, 72, 0.88);
       color: #ffffff;
       font-family: 'Montserrat', sans-serif;
       font-size: 0.88rem;
@@ -143,7 +145,7 @@
       backdrop-filter: blur(8px);
       box-shadow: 0 6px 18px rgba(8, 3, 20, 0.52);
       transition: transform 0.2s ease, background 0.2s ease;
-      z-index: 22;
+      z-index: 25;
     }
 
     .home-back-btn:hover {
@@ -287,8 +289,8 @@
     }
 
     .win-ctrl-btn {
-      width: 20px;
-      height: 19px;
+      width: 22px;
+      height: 20px;
       background: #c8c8c8;
       border-top: 2px solid #ffffff;
       border-left: 2px solid #ffffff;
@@ -447,6 +449,7 @@
       display: block;
     }
 
+    /* Note: No transform/animation on .cake-page itself so position:fixed children stay locked to viewport corners */
     .cake-page {
       display: none;
       flex-direction: column;
@@ -457,9 +460,6 @@
       max-width: 820px;
       margin: auto;
       z-index: 4;
-      perspective: 1000px;
-      transform-style: preserve-3d;
-      animation: fadeUp 0.5s ease-out;
     }
 
     .cake-page.active { display: flex; }
@@ -472,6 +472,7 @@
       text-shadow: 0 2px 14px rgba(255, 255, 255, 0.45), 0 6px 24px rgba(14, 5, 32, 0.95);
       margin-bottom: 10px;
       line-height: 1.12;
+      animation: fadeUp 0.5s ease-out;
     }
 
     .wish-subnote {
@@ -485,6 +486,7 @@
       margin-bottom: 22px;
       border: 1px solid rgba(206, 166, 255, 0.45);
       box-shadow: 0 6px 18px rgba(10, 4, 24, 0.45);
+      animation: fadeUp 0.5s ease-out;
     }
 
     .cake-stage {
@@ -573,6 +575,7 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
+      animation: fadeUp 0.5s ease-out;
     }
 
     .wish-btn {
@@ -626,198 +629,74 @@
       background: rgba(126, 74, 224, 0.88);
     }
 
+    /* Bottom-right cassette tape button on Page 2 */
+    .cake-tape-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 22px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .cake-tape-btn:hover {
+      transform: translateY(-4px) scale(1.06) rotate(-2deg);
+      filter: drop-shadow(0 0 18px rgba(196, 134, 255, 0.85));
+    }
+
+    .cake-tape-btn:active {
+      transform: scale(0.96);
+    }
+
+    .cake-tape-img {
+      width: clamp(115px, 14vw, 165px);
+      height: auto;
+      display: block;
+      mix-blend-mode: screen;
+      user-select: none;
+      -webkit-user-drag: none;
+      filter: drop-shadow(0 6px 16px rgba(145, 72, 245, 0.55));
+      transition: transform 0.3s ease;
+    }
+
+    .cake-tape-btn.playing .cake-tape-img {
+      animation: tapePulse 1.1s ease-in-out infinite;
+      filter: drop-shadow(0 0 22px rgba(212, 162, 255, 0.95));
+    }
+
+    @keyframes tapePulse {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.06) rotate(2deg); }
+    }
+
     /* =========================================
-       GIFTS PAGE: 3D CELESTIAL WORLD & GIFTS
+       SHARED COSMIC BACKDROP (GIFTS & MUSIC)
        ========================================= */
-    .celestial-3d-stage {
+    .cosmic-backdrop {
       position: fixed;
       inset: 0;
-      perspective: 1100px;
-      transform-style: preserve-3d;
-      overflow: hidden;
       pointer-events: none;
+      overflow: hidden;
       z-index: 1;
       display: none;
     }
 
-    body.gifts-mode .celestial-3d-stage { display: block; }
-
-    .celestial-world {
-      position: absolute;
-      inset: -4%;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .layer-3d {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .scene-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+    body.gifts-mode .cosmic-backdrop,
+    body.music-mode .cosmic-backdrop {
       display: block;
     }
 
-    .mid-clouds-float { animation: midCloudDrift 11s ease-in-out infinite; }
-    .stars-layer-float { animation: starsFloat 7.5s ease-in-out infinite; }
-    .fore-clouds-float { animation: foreCloudDrift 9.5s ease-in-out infinite; }
-
-    @keyframes midCloudDrift {
-      0%, 100% { transform: scale(1.02) translateY(0px); }
-      50% { transform: scale(1.035) translateY(-5px); }
-    }
-
-    @keyframes starsFloat {
-      0%, 100% { transform: scale(1.02) translateY(0px); }
-      50% { transform: scale(1.03) translateY(-7px); }
-    }
-
-    @keyframes foreCloudDrift {
-      0%, 100% { transform: scale(1.025) translateY(0px); }
-      50% { transform: scale(1.038) translateY(4px); }
-    }
-
-    .gifts-page {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      width: 100%;
-      max-width: 1080px;
-      min-height: 100vh;
-      padding: 48px 24px 64px;
-      z-index: 3;
-      perspective: 1000px;
-      transform-style: preserve-3d;
-      animation: fadeUp 0.55s ease-out;
-    }
-
-    .gifts-page.active { display: flex; }
-
-    .gifts-header-3d {
-      position: relative;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 42px;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .title-star-cluster {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gifts-title {
-      font-family: 'Alex Brush', 'Great Vibes', cursive;
-      font-size: clamp(3.1rem, 7.2vw, 5.5rem);
-      font-weight: 400;
-      color: #ffffff;
-      line-height: 1.15;
-      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.45), 0 4px 22px rgba(13, 6, 30, 0.95);
-      margin-bottom: 6px;
-    }
-
-    .title-gold-star {
-      width: clamp(44px, 4.6vw, 62px);
-      height: auto;
-      margin-left: 4px;
-      margin-top: 6px;
-      filter: drop-shadow(0 4px 12px rgba(248, 206, 110, 0.65));
-      animation: starTilt3D 4.2s ease-in-out infinite;
-    }
-
-    @keyframes starTilt3D {
-      0%, 100% { transform: rotate(-10deg) scale(1); }
-      50% { transform: rotate(8deg) scale(1.08); }
-    }
-
-    .gifts-subtitle {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.95rem, 1.9vw, 1.12rem);
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 0.02em;
-      text-shadow: 0 2px 10px rgba(10, 4, 24, 0.95);
-    }
-
-    .gifts-row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(34px, 7.5vw, 96px);
-      flex-wrap: wrap;
-      transform-style: preserve-3d;
-    }
-
-    .gift-item {
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transform-style: preserve-3d;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
-    }
-
-    .gift-item:hover {
-      transform: translateY(-14px) translateZ(35px) rotateY(-8deg) rotateX(6deg) scale(1.1);
-      filter: drop-shadow(0 18px 24px rgba(246, 204, 114, 0.45));
-    }
-
-    .gift-item:active { transform: translateY(-4px) scale(0.98); }
-
-    .gift-icon {
-      width: clamp(165px, 20vw, 220px);
-      height: clamp(165px, 20vw, 220px);
-      object-fit: contain;
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
-      image-rendering: pixelated;
-      filter: drop-shadow(0 12px 18px rgba(8, 3, 20, 0.65));
-    }
-
-    /* =========================================
-       MUSIC PLAYER PAGE
-       ========================================= */
-    .music-page {
-      display: none;
-      position: relative;
-      width: 100%;
-      min-height: 100vh;
-      overflow: hidden;
-      padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 72px) 92px;
-      align-items: center;
-      justify-content: center;
-      z-index: 4;
-      animation: fadeUp 0.45s ease-out;
-    }
-
-    .music-page.active { display: flex; }
-
-    #musicStarCanvas {
-      position: fixed;
+    #cosmicStarCanvas {
+      position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
-      z-index: 0;
     }
 
     .soft-star-aura {
@@ -867,6 +746,234 @@
       0%, 100% { transform: scale(1) rotate(-6deg); opacity: 0.45; }
       50% { transform: scale(1.08) rotate(5deg); opacity: 0.75; }
     }
+
+    /* =========================================
+       GIFTS PAGE (PAGE 3)
+       ========================================= */
+    .gifts-page {
+      display: none;
+      position: relative;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      min-height: 100vh;
+      padding: 40px 24px 76px;
+      z-index: 3;
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      animation: fadeUp 0.55s ease-out;
+    }
+
+    .gifts-page.active { display: flex; }
+
+    .g3-whale {
+      position: fixed;
+      bottom: clamp(58px, 8vh, 92px);
+      left: clamp(10px, 3vw, 52px);
+      width: clamp(180px, 22vw, 300px);
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      opacity: 0.92;
+      filter: drop-shadow(0 0 22px rgba(164, 96, 255, 0.62));
+      animation: whaleSwim 6.2s ease-in-out infinite;
+    }
+
+    @keyframes whaleSwim {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+
+    .g3-heart {
+      position: fixed;
+      top: clamp(18px, 4.5vh, 48px);
+      right: clamp(18px, 4vw, 56px);
+      width: clamp(105px, 12.5vw, 168px);
+      height: auto;
+      mix-blend-mode: screen;
+      opacity: 0.94;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      filter: drop-shadow(0 0 20px rgba(188, 122, 255, 0.75));
+      animation: heartFloat 4.6s ease-in-out infinite;
+    }
+
+    @keyframes heartFloat {
+      0%, 100% { transform: translateY(0px) rotate(5deg) scale(1); }
+      50% { transform: translateY(-11px) rotate(-4deg) scale(1.06); }
+    }
+
+    .g3-3stars-left {
+      position: fixed;
+      top: clamp(22px, 5vh, 54px);
+      left: clamp(22px, 4.5vw, 64px);
+      width: clamp(95px, 11vw, 152px);
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      opacity: 0.92;
+      filter: drop-shadow(0 0 18px rgba(190, 128, 255, 0.72));
+      animation: starBob 5s ease-in-out infinite;
+    }
+
+    .g3-3stars-right {
+      position: fixed;
+      bottom: clamp(22px, 5vh, 52px);
+      right: clamp(22px, 4.5vw, 64px);
+      width: clamp(92px, 10.5vw, 142px);
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      opacity: 0.88;
+      transform: scaleX(-1);
+      filter: drop-shadow(0 0 18px rgba(190, 128, 255, 0.72));
+      animation: starBobMirror 5.6s ease-in-out infinite 0.8s;
+    }
+
+    @keyframes starBobMirror {
+      0%, 100% { transform: scaleX(-1) translateY(0) rotate(-6deg); }
+      50% { transform: scaleX(-1) translateY(-10px) rotate(6deg); }
+    }
+
+    .gifts-header-3d {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 42px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      z-index: 4;
+    }
+
+    .cat-topper {
+      width: clamp(135px, 16vw, 195px);
+      height: auto;
+      display: block;
+      margin-bottom: -18px;
+      position: relative;
+      z-index: 5;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 6px 18px rgba(178, 116, 255, 0.65));
+      animation: catLounge 4.4s ease-in-out infinite;
+    }
+
+    @keyframes catLounge {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-5px) rotate(1deg); }
+    }
+
+    .title-star-cluster {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gifts-title {
+      font-family: 'Alex Brush', 'Great Vibes', cursive;
+      font-size: clamp(3.1rem, 7.2vw, 5.5rem);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.15;
+      text-shadow: 0 0 18px rgba(186, 128, 255, 0.72), 0 4px 22px rgba(13, 6, 30, 0.95);
+      margin-bottom: 8px;
+    }
+
+    .title-purple-star {
+      width: clamp(42px, 4.4vw, 58px);
+      height: auto;
+      margin-left: 6px;
+      margin-top: 4px;
+      filter: drop-shadow(0 0 14px rgba(190, 128, 255, 0.85));
+      animation: starTilt3D 4.2s ease-in-out infinite;
+    }
+
+    @keyframes starTilt3D {
+      0%, 100% { transform: rotate(-10deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.08); }
+    }
+
+    .gifts-subtitle {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(0.95rem, 1.9vw, 1.15rem);
+      font-weight: 600;
+      color: #e4ceff;
+      letter-spacing: 0.04em;
+      background: rgba(24, 12, 48, 0.72);
+      border: 1px solid rgba(188, 134, 255, 0.42);
+      padding: 6px 22px;
+      border-radius: 999px;
+      box-shadow: 0 0 18px rgba(146, 74, 248, 0.35);
+    }
+
+    .gifts-row {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(28px, 6.5vw, 84px);
+      flex-wrap: wrap;
+      transform-style: preserve-3d;
+    }
+
+    .gift-item {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+    }
+
+    .gift-item:hover {
+      transform: translateY(-14px) translateZ(35px) rotateY(-8deg) rotateX(6deg) scale(1.1);
+      filter: drop-shadow(0 14px 24px rgba(176, 102, 255, 0.65));
+    }
+
+    .gift-item:active { transform: translateY(-4px) scale(0.98); }
+
+    .gift-icon {
+      width: clamp(155px, 19vw, 210px);
+      height: clamp(155px, 19vw, 210px);
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 12px 18px rgba(8, 3, 20, 0.75));
+    }
+
+    /* =========================================
+       MUSIC PLAYER PAGE (PAGE 4)
+       ========================================= */
+    .music-page {
+      display: none;
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+      padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 72px) 92px;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      animation: fadeUp 0.45s ease-out;
+    }
+
+    .music-page.active { display: flex; }
 
     .bg-jellyfish {
       position: absolute;
@@ -1454,13 +1561,13 @@
     }
 
     /* =========================================
-       BOUQUET & ENVELOPE MODALS
+       BOUQUET MODAL (COSMIC PURPLE THEME)
        ========================================= */
     .bouquet-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(46, 26, 74, 0.42);
-      backdrop-filter: blur(3px);
+      background: rgba(8, 3, 18, 0.72);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1473,98 +1580,167 @@
 
     .bouquet-window {
       position: relative;
-      width: min(920px, 92vw);
-      background: var(--bouquet-frame);
-      padding: 12px 26px 26px 26px;
-      border-top: 3px solid #cca9ff;
-      border-left: 3px solid #cca9ff;
-      border-right: 4px solid var(--bouquet-frame-border);
-      border-bottom: 4px solid var(--bouquet-frame-border);
-      box-shadow: 0 22px 48px rgba(30, 12, 54, 0.48);
+      width: min(940px, 92vw);
+      background: linear-gradient(145deg, #6538a8 0%, #3d1c6e 100%);
+      padding: 10px 24px 24px 24px;
+      border-top: 3px solid #b584ff;
+      border-left: 3px solid #b584ff;
+      border-right: 4px solid #1b0a36;
+      border-bottom: 4px solid #1b0a36;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.78), 0 0 36px rgba(154, 78, 255, 0.45);
       animation: popupSnap 0.22s ease-out;
     }
 
     .bouquet-titlebar {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
+      justify-content: space-between;
       height: 36px;
       margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .bouquet-bar-title {
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f3e6ff;
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 10px rgba(210, 168, 255, 0.65);
+    }
+
+    .bouquet-bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .bouquet-ctrl-sq {
       width: 28px;
       height: 26px;
-      background: #c4c4c4;
-      border: 2px solid #2d1b44;
-      box-shadow: inset 2px 2px 0 #ededed, inset -2px -2px 0 #8a8a8a;
+      background: #3a1f66;
+      border-top: 2px solid #9d6be8;
+      border-left: 2px solid #9d6be8;
+      border-right: 2px solid #17092e;
+      border-bottom: 2px solid #17092e;
+      color: #f4e8ff;
+      font-family: 'Courier New', monospace;
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .bouquet-ctrl-sq:hover {
+      background: #532d91;
+      color: #ffffff;
     }
 
     .bouquet-ctrl-sq:active {
-      box-shadow: inset 2px 2px 0 #8a8a8a, inset -2px -2px 0 #ededed;
+      border-top: 2px solid #17092e;
+      border-left: 2px solid #17092e;
+      border-right: 2px solid #9d6be8;
+      border-bottom: 2px solid #9d6be8;
+      transform: translate(1px, 1px);
     }
 
     .bouquet-inner {
-      background: #ffffff;
-      border-top: 3px solid #2b1a40;
-      border-left: 3px solid #2b1a40;
-      border-right: 2px solid #d9c2fa;
-      border-bottom: 2px solid #d9c2fa;
-      padding: clamp(24px, 3.6vw, 40px) clamp(20px, 3.5vw, 44px);
+      background: radial-gradient(circle at 25% 30%, #27134a 0%, #16092e 65%, #0f0521 100%);
+      border-top: 3px solid #140729;
+      border-left: 3px solid #140729;
+      border-right: 2px solid #8a56d6;
+      border-bottom: 2px solid #8a56d6;
+      padding: clamp(22px, 3.4vw, 38px) clamp(20px, 3.4vw, 42px);
       display: grid;
-      grid-template-columns: 0.9fr 1.15fr;
+      grid-template-columns: 0.88fr 1.18fr;
       align-items: center;
       gap: clamp(20px, 3.5vw, 42px);
     }
 
     .bouquet-left {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 12px;
     }
 
     .bouquet-main-img {
-      width: clamp(210px, 27vw, 310px);
+      width: clamp(205px, 26vw, 300px);
       max-width: 100%;
       height: auto;
       display: block;
       object-fit: contain;
       image-rendering: pixelated;
-      border-radius: 12px;
+      border-radius: 14px;
+      filter: drop-shadow(0 0 22px rgba(176, 108, 255, 0.55));
       user-select: none;
       -webkit-user-drag: none;
+    }
+
+    .bouquet-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .bouquet-desc-header {
+      border-bottom: 1px solid rgba(188, 134, 255, 0.28);
+      padding-bottom: 12px;
+      margin-bottom: 2px;
+    }
+
+    .bouquet-desc-title {
+      font-family: 'Alex Brush', 'Great Vibes', cursive;
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.05;
+      text-shadow: 0 0 14px rgba(190, 128, 255, 0.75);
+      margin-bottom: 4px;
+    }
+
+    .bouquet-desc-sub {
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: clamp(0.88rem, 1.35vw, 1.02rem);
+      color: #cfaeff;
+      line-height: 1.45;
     }
 
     .bouquet-notes-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
       text-align: left;
     }
 
     .bouquet-note-item {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
     .solo-flower-icon {
-      width: 52px;
-      height: 52px;
+      width: 46px;
+      height: 46px;
       object-fit: contain;
       flex-shrink: 0;
       image-rendering: pixelated;
+      filter: drop-shadow(0 0 10px rgba(184, 120, 255, 0.55));
       user-select: none;
     }
 
     .bouquet-note-text {
       font-family: 'Pixelify Sans', 'Courier New', monospace;
-      font-size: clamp(0.98rem, 1.55vw, 1.18rem);
-      line-height: 1.45;
-      color: #181320;
+      font-size: clamp(0.95rem, 1.48vw, 1.12rem);
+      line-height: 1.42;
+      color: #f2e6ff;
       font-weight: 500;
     }
 
@@ -1577,35 +1753,44 @@
       image-rendering: pixelated;
       pointer-events: none;
       user-select: none;
-      filter: drop-shadow(0 8px 14px rgba(24, 10, 46, 0.35));
+      filter: drop-shadow(0 8px 18px rgba(140, 72, 245, 0.5));
       z-index: 4;
     }
 
     .bouquet-ok-btn {
       position: absolute;
-      right: -24px;
+      right: -22px;
       bottom: -16px;
-      min-width: 162px;
+      min-width: 156px;
       padding: 10px 28px;
-      background: #cfcfcf;
-      border: 4px solid #14101a;
-      box-shadow: inset 3px 3px 0 #ffffff, inset -3px -3px 0 #8a8a8a, 0 6px 14px rgba(20, 8, 38, 0.35);
-      color: #16121c;
+      background: linear-gradient(135deg, #8e44ff 0%, #5b21b6 100%);
+      border-top: 3px solid #cba3ff;
+      border-left: 3px solid #cba3ff;
+      border-right: 4px solid #190836;
+      border-bottom: 4px solid #190836;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6), 0 0 18px rgba(164, 92, 255, 0.6);
+      color: #ffffff;
       font-family: 'Pixelify Sans', 'Courier New', monospace;
-      font-size: 1.2rem;
-      font-weight: 600;
+      font-size: 1.18rem;
+      font-weight: 700;
       cursor: pointer;
       z-index: 5;
-      transition: transform 0.1s ease, background 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    .bouquet-ok-btn:hover { background: #dcdcdc; }
+    .bouquet-ok-btn:hover { filter: brightness(1.12); }
 
     .bouquet-ok-btn:active {
-      box-shadow: inset 3px 3px 0 #8a8a8a, inset -3px -3px 0 #ffffff;
+      border-top: 3px solid #190836;
+      border-left: 3px solid #190836;
+      border-right: 3px solid #cba3ff;
+      border-bottom: 3px solid #cba3ff;
       transform: translate(2px, 2px);
     }
 
+    /* =========================================
+       ENVELOPE SECRET MODAL
+       ========================================= */
     .gift-modal-overlay {
       position: fixed;
       inset: 0;
@@ -1705,13 +1890,30 @@
       .warning-icon { width: 62px; height: 58px; }
       .retro-actions { gap: 14px; }
       .retro-btn { min-width: 104px; }
-      .gifts-row { gap: 24px; }
+      .gifts-row { gap: 20px; }
+
+      .g3-whale { width: 145px; bottom: 64px; left: 8px; opacity: 0.78; }
+      .g3-heart { width: 85px; top: 12px; right: 12px; }
+      .g3-3stars-left { width: 76px; top: 14px; left: 12px; }
+      .g3-3stars-right { width: 74px; bottom: 58px; right: 12px; }
+      .cat-topper { width: 115px; margin-bottom: -14px; }
 
       .home-back-btn {
         bottom: 16px;
         left: 16px;
+        right: auto;
+        top: auto;
         padding: 8px 16px;
         font-size: 0.82rem;
+      }
+
+      .cake-tape-btn {
+        bottom: 14px;
+        right: 14px;
+      }
+
+      .cake-tape-img {
+        width: 96px;
       }
 
       .bouquet-overlay {
@@ -1726,12 +1928,12 @@
 
       .bouquet-inner {
         grid-template-columns: 1fr;
-        gap: 22px;
+        gap: 20px;
         padding: 20px 16px 32px;
       }
 
-      .bouquet-main-img { width: 190px; }
-      .solo-flower-icon { width: 40px; height: 40px; }
+      .bouquet-main-img { width: 185px; }
+      .solo-flower-icon { width: 38px; height: 38px; }
 
       .snoopy-stand {
         left: -12px;
@@ -1782,7 +1984,7 @@
 
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- 3D BACKGROUND FOR CAKE PAGE -->
+  <!-- 3D BACKGROUND FOR CAKE PAGE (PAGE 2) -->
   <div class="cake-3d-stage" id="cake3dStage" aria-hidden="true">
     <div class="cake-3d-world" id="cake3dWorld">
       <div class="cake-layer-3d" data-depth="0.2">
@@ -1808,258 +2010,29 @@
     </div>
   </div>
 
-  <!-- 3D CELESTIAL BACKGROUND FOR GIFTS PAGE -->
-  <div class="celestial-3d-stage" id="celestialStage" aria-hidden="true">
-    <div class="celestial-world" id="celestialWorld">
-      <div class="layer-3d" data-depth="0.18">
-        <canvas id="celestialCanvas" class="full-canvas"></canvas>
-      </div>
+  <!-- SHARED COSMIC STARFIELD & AURA BACKDROP (FOR PAGE 3 & PAGE 4) -->
+  <div class="cosmic-backdrop" id="cosmicBackdrop" aria-hidden="true">
+    <canvas id="cosmicStarCanvas"></canvas>
 
-      <div class="layer-3d" data-depth="0.42">
-        <svg class="scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="goldStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fff4cc"/>
-              <stop offset="50%" stop-color="#e3b659"/>
-              <stop offset="100%" stop-color="#9e6f22"/>
-            </linearGradient>
-            <radialGradient id="topDomeGrad" cx="45%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#28164d"/>
-              <stop offset="70%" stop-color="#140a2b"/>
-              <stop offset="100%" stop-color="#0b051a"/>
-            </radialGradient>
-            <radialGradient id="coinGrad" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#fff0c2"/>
-              <stop offset="55%" stop-color="#e5b85c"/>
-              <stop offset="100%" stop-color="#9c6c1e"/>
-            </radialGradient>
-          </defs>
+    <svg class="soft-star-aura aura-main" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="softStarBlurA" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="15" /></filter></defs>
+      <polygon points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104" fill="#9864e8" filter="url(#softStarBlurA)" />
+    </svg>
 
-          <g>
-            <circle cx="585" cy="-12" r="158" fill="url(#topDomeGrad)" stroke="url(#goldStrokeGrad)" stroke-width="2.5"/>
-            <circle cx="585" cy="-12" r="147" fill="none" stroke="#f5d588" stroke-width="1.2" opacity="0.75"/>
-            <path d="M 466 64 A 136 136 0 0 0 704 64" fill="none" stroke="#fff4d6" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 10"/>
-            <path d="M 495 15 C 525 45, 560 5, 585 32 C 610 5, 645 45, 675 15" fill="none" stroke="#f7e4b5" stroke-width="1.6" opacity="0.8"/>
-            <path d="M 525 -10 C 545 20, 565 -15, 585 10 C 605 -15, 625 20, 645 -10" fill="none" stroke="#e5be6b" stroke-width="1.3" opacity="0.7"/>
-            <circle cx="542" cy="44" r="3" fill="#fff0c4"/>
-            <circle cx="628" cy="44" r="3" fill="#fff0c4"/>
-            <circle cx="585" cy="56" r="2.5" fill="#fff0c4"/>
-            <path d="M 738 -15 A 68 68 0 0 1 688 98" fill="none" stroke="url(#goldStrokeGrad)" stroke-width="2.5"/>
-            <path d="M 712 45 C 735 35, 748 55, 728 72 C 745 78, 738 98, 716 90" fill="none" stroke="#f5d482" stroke-width="2"/>
-            <path d="M 602 132 L 605 143 L 616 146 L 605 149 L 602 160 L 599 149 L 588 146 L 599 143 Z" fill="#fae29e"/>
-          </g>
+    <svg class="soft-star-aura aura-left" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="softStarBlurB" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="16" /></filter></defs>
+      <polygon points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104" fill="#884be0" filter="url(#softStarBlurB)" />
+    </svg>
 
-          <g>
-            <circle cx="118" cy="316" r="22" fill="none" stroke="#d9b25f" stroke-width="1.4" opacity="0.7"/>
-            <circle cx="118" cy="316" r="10" fill="none" stroke="#f5d482" stroke-width="1.2" opacity="0.85"/>
-            <circle cx="160" cy="458" r="23" fill="url(#coinGrad)" stroke="#fff2c6" stroke-width="1.5"/>
-            <circle cx="160" cy="458" r="18" fill="none" stroke="#6e4712" stroke-width="1.4"/>
-            <path d="M 151 449 A 12 12 0 1 0 169 467 A 9.5 9.5 0 1 1 151 449 Z" fill="#6e4712"/>
-            <path d="M 148 456 C 155 452, 163 460, 171 456" fill="none" stroke="#6e4712" stroke-width="1.3"/>
-            <path d="M 62 560 A 52 52 0 0 0 62 642" fill="none" stroke="#dfb866" stroke-width="1.4" opacity="0.75"/>
-            <path d="M 282 575 A 48 48 0 0 1 282 655" fill="none" stroke="#dfb866" stroke-width="1.4" opacity="0.75"/>
-            <circle cx="322" cy="686" r="46" fill="none" stroke="#d6ae5c" stroke-width="1.6" opacity="0.75"/>
-            <circle cx="322" cy="686" r="36" fill="none" stroke="#f5d482" stroke-width="1.1" opacity="0.65"/>
-            <path d="M 225 715 C 245 695, 265 725, 285 705" fill="none" stroke="#e8c370" stroke-width="1.5"/>
-          </g>
+    <svg class="soft-star-aura aura-right" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="softStarBlurC" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="16" /></filter></defs>
+      <polygon points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104" fill="#9c68eb" filter="url(#softStarBlurC)" />
+    </svg>
 
-          <g>
-            <circle cx="1325" cy="395" r="74" fill="none" stroke="#e2b960" stroke-width="1.7" opacity="0.8"/>
-            <circle cx="1325" cy="395" r="56" fill="none" stroke="#f7dd96" stroke-width="1.2" stroke-dasharray="5 7" opacity="0.8"/>
-            <circle cx="1296" cy="378" r="28" fill="none" stroke="#e2b960" stroke-width="1.4"/>
-            <path d="M 1345 342 C 1372 365, 1372 425, 1345 448" fill="none" stroke="#f5d482" stroke-width="1.8"/>
-            <path d="M 1272 422 C 1295 452, 1345 458, 1378 432" fill="none" stroke="#d6ae5c" stroke-width="1.4"/>
-            <path d="M 1372 382 L 1376 398 L 1392 402 L 1376 406 L 1372 422 L 1368 406 L 1352 402 L 1368 398 Z" fill="#fae29c"/>
-            <path d="M 1352 548 A 34 34 0 1 1 1388 578" fill="none" stroke="#dfb866" stroke-width="1.4" opacity="0.75"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="layer-3d" data-depth="0.68">
-        <svg class="scene-svg mid-clouds-float" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="plumCloudBody" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#452c73"/>
-              <stop offset="52%" stop-color="#2c1a4f"/>
-              <stop offset="100%" stop-color="#190d33"/>
-            </linearGradient>
-            <linearGradient id="softPlumPuff" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#533787"/>
-              <stop offset="100%" stop-color="#271647"/>
-            </linearGradient>
-          </defs>
-
-          <path d="M -30,-20 L 445,-20 C 432,26 392,48 345,42 C 325,84 268,98 225,74 C 195,116 128,124 88,92 C 52,126 -10,126 -30,98 Z"
-                fill="url(#plumCloudBody)" stroke="#e5c170" stroke-width="1.8"/>
-          <path d="M 735,-20 L 1470,-20 L 1470,138 C 1425,158 1368,144 1338,108 C 1288,136 1222,120 1196,76 C 1142,96 1078,84 1052,44 C 1002,68 935,58 905,22 C 858,48 792,38 765,4 C 752,0 742,-10 735,-20 Z"
-                fill="url(#plumCloudBody)" stroke="#e5c170" stroke-width="1.8"/>
-          <path d="M 168,265 C 168,234 198,216 228,226 C 248,195 298,192 322,220 C 354,212 384,234 382,265 C 408,274 422,298 408,318 C 392,334 358,332 342,322 C 312,336 268,334 242,320 C 208,334 166,326 156,304 C 146,288 154,272 168,265 Z"
-                fill="url(#softPlumPuff)" stroke="#ddb666" stroke-width="1.5" opacity="0.92"/>
-          <path d="M 118 292 C 138 278, 158 298, 178 286" fill="none" stroke="#e5c170" stroke-width="1.5"/>
-          <path d="M -30,495 C 22,475 78,488 112,526 C 156,496 222,506 254,548 C 296,536 336,562 336,598 C 368,614 374,654 348,678 C 318,704 268,698 242,682 L -30,720 Z"
-                fill="url(#plumCloudBody)" stroke="#e5c170" stroke-width="1.7"/>
-          <path d="M 1470,485 C 1418,468 1362,482 1328,522 C 1284,492 1218,504 1186,546 C 1142,534 1102,562 1102,598 C 1068,616 1062,658 1090,682 L 1470,725 Z"
-                fill="url(#plumCloudBody)" stroke="#e5c170" stroke-width="1.7"/>
-          <path d="M -40,685 C 35,648 122,662 175,712 C 232,656 328,654 385,710 C 442,672 518,686 555,742 C 608,714 676,732 706,784 C 756,756 822,768 854,812 C 902,758 986,754 1042,798 C 1098,738 1196,734 1255,790 C 1312,736 1408,738 1485,786 L 1485,925 L -40,925 Z"
-                fill="url(#plumCloudBody)" stroke="#e8c678" stroke-width="2"/>
-        </svg>
-      </div>
-
-      <div class="layer-3d" data-depth="0.98">
-        <svg class="scene-svg stars-layer-float" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="goldStarGlow" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#090314" flood-opacity="0.75"/>
-            </filter>
-          </defs>
-
-          <g transform="translate(295, 172) rotate(-14)" filter="url(#goldStarGlow)">
-            <polygon points="0,0 0,-28 8,-9" fill="#fff6d1"/>
-            <polygon points="0,0 8,-9 28,-7" fill="#d9a13b"/>
-            <polygon points="0,0 28,-7 13,7" fill="#fae094"/>
-            <polygon points="0,0 13,7 17,27" fill="#b87e22"/>
-            <polygon points="0,0 17,27 0,16" fill="#f5ca64"/>
-            <polygon points="0,0 0,16 -17,27" fill="#a87019"/>
-            <polygon points="0,0 -17,27 -13,7" fill="#f7d274"/>
-            <polygon points="0,0 -13,7 -28,-7" fill="#c78d2c"/>
-            <polygon points="0,0 -28,-7 -8,-9" fill="#fff2c2"/>
-            <polygon points="0,0 -8,-9 0,-28" fill="#dba43e"/>
-          </g>
-
-          <g transform="translate(168, 594) rotate(12)" filter="url(#goldStarGlow)">
-            <polygon points="0,0 0,-34 10,-11" fill="#fff6d1"/>
-            <polygon points="0,0 10,-11 34,-8" fill="#d9a13b"/>
-            <polygon points="0,0 34,-8 16,8" fill="#fae094"/>
-            <polygon points="0,0 16,8 21,32" fill="#b87e22"/>
-            <polygon points="0,0 21,32 0,19" fill="#f5ca64"/>
-            <polygon points="0,0 0,19 -21,32" fill="#a87019"/>
-            <polygon points="0,0 -21,32 -16,8" fill="#f7d274"/>
-            <polygon points="0,0 -16,8 -34,-8" fill="#c78d2c"/>
-            <polygon points="0,0 -34,-8 -10,-11" fill="#fff2c2"/>
-            <polygon points="0,0 -10,-11 0,-34" fill="#dba43e"/>
-          </g>
-
-          <g transform="translate(1208, 304) rotate(11)" filter="url(#goldStarGlow)">
-            <polygon points="0,0 0,-30 9,-9" fill="#fff6d1"/>
-            <polygon points="0,0 9,-9 30,-7" fill="#d9a13b"/>
-            <polygon points="0,0 30,-7 14,7" fill="#fae094"/>
-            <polygon points="0,0 14,7 18,28" fill="#b87e22"/>
-            <polygon points="0,0 18,28 0,17" fill="#f5ca64"/>
-            <polygon points="0,0 0,17 -18,28" fill="#a87019"/>
-            <polygon points="0,0 -18,28 -14,7" fill="#f7d274"/>
-            <polygon points="0,0 -14,7 -30,-7" fill="#c78d2c"/>
-            <polygon points="0,0 -30,-7 -9,-9" fill="#fff2c2"/>
-            <polygon points="0,0 -9,-9 0,-30" fill="#dba43e"/>
-          </g>
-
-          <g transform="translate(1188, 255) rotate(-16)">
-            <polygon points="0,-16 4.5,-5 16,-4 7.5,4 10,15 0,9 -10,15 -7.5,4 -16,-4 -4.5,-5" fill="#f7d074" stroke="#fff3c4" stroke-width="1"/>
-          </g>
-          <g transform="translate(1235, 355) rotate(22)">
-            <polygon points="0,-12 3.5,-4 12,-3 5.5,3 7.5,11 0,6.5 -7.5,11 -5.5,3 -12,-3 -3.5,-4" fill="#e8b854"/>
-          </g>
-          <g transform="translate(390, 742) rotate(-15)">
-            <polygon points="0,-18 5,-5.5 18,-4.5 8.5,4.5 11,17 0,10 -11,17 -8.5,4.5 -18,-4.5 -5,-5.5" fill="#e6b652"/>
-          </g>
-          <g transform="translate(1208, 712) rotate(14)">
-            <polygon points="0,-19 5.5,-6 19,-4.5 9,4.5 11.5,18 0,10.5 -11.5,18 -9,4.5 -19,-4.5 -5.5,-6" fill="#ebbd5b"/>
-          </g>
-
-          <path d="M 230 336 Q 230 362 254 362 Q 230 362 230 388 Q 230 362 206 362 Q 230 362 230 336 Z" fill="#fff3c9"/>
-          <path d="M 246 420 Q 246 432 256 432 Q 246 432 246 444 Q 246 432 236 432 Q 246 432 246 420 Z" fill="#fae096"/>
-          <path d="M 205 520 Q 205 538 221 538 Q 205 538 205 556 Q 205 538 189 538 Q 205 538 205 520 Z" fill="#fff0be"/>
-          <path d="M 980 218 Q 980 236 996 236 Q 980 236 980 254 Q 980 236 964 236 Q 980 236 980 218 Z" fill="#fae29c"/>
-          <path d="M 1152 320 Q 1152 344 1174 344 Q 1152 344 1152 368 Q 1152 344 1130 344 Q 1152 344 1152 320 Z" fill="#fff6d4"/>
-          <path d="M 1126 460 Q 1126 478 1142 478 Q 1126 478 1126 496 Q 1126 478 1110 478 Q 1126 478 1126 460 Z" fill="#fae096"/>
-          <path d="M 1312 604 Q 1312 622 1328 622 Q 1312 622 1312 640 Q 1312 622 1296 622 Q 1312 622 1312 604 Z" fill="#fae096"/>
-        </svg>
-      </div>
-
-      <div class="layer-3d" data-depth="1.28">
-        <svg class="scene-svg fore-clouds-float" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="topCreamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fff8e8"/>
-              <stop offset="48%" stop-color="#ebd5b7"/>
-              <stop offset="85%" stop-color="#8b71ab"/>
-              <stop offset="100%" stop-color="#3c2663"/>
-            </linearGradient>
-            <linearGradient id="bottomCreamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fff9eb"/>
-              <stop offset="45%" stop-color="#edd7ba"/>
-              <stop offset="80%" stop-color="#9b81ba"/>
-              <stop offset="100%" stop-color="#4c3375"/>
-            </linearGradient>
-            <filter id="foreCloudDepth" x="-10%" y="-10%" width="120%" height="125%">
-              <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#080312" flood-opacity="0.72"/>
-            </filter>
-          </defs>
-
-          <g filter="url(#foreCloudDepth)">
-            <path d="M -30,-20 L 340,-20 C 325,20 282,38 242,28 C 222,72 165,86 122,60 C 92,102 25,108 -30,78 Z"
-                  fill="url(#topCreamGrad)" stroke="#f5d482" stroke-width="2.2"/>
-            <path d="M -20,52 C 25,68 65,42 88,18 C 118,45 162,38 182,8 C 215,32 262,22 282,-15"
-                  fill="none" stroke="#22123d" stroke-width="14" stroke-linecap="round"/>
-            <path d="M -20,52 C 25,68 65,42 88,18 C 118,45 162,38 182,8 C 215,32 262,22 282,-15"
-                  fill="none" stroke="#f5d482" stroke-width="2.2" stroke-linecap="round"/>
-            <polygon points="122,12 130,22 122,32 114,22" fill="none" stroke="#fff0c2" stroke-width="2"/>
-            <circle cx="122" cy="22" r="2.2" fill="#fff0c2"/>
-          </g>
-
-          <g filter="url(#foreCloudDepth)">
-            <path d="M 760,-20 L 1470,-20 L 1470,96 C 1425,118 1368,104 1340,66 C 1295,94 1232,78 1208,36 C 1162,56 1102,44 1076,6 C 1028,36 958,28 928,-8 C 882,22 812,18 760,-20 Z"
-                  fill="url(#topCreamGrad)" stroke="#f5d482" stroke-width="2.2"/>
-            <path d="M 1145,-12 C 1175,26 1228,22 1252,-8 C 1282,34 1342,38 1372,8 C 1402,42 1442,46 1468,26"
-                  fill="none" stroke="#22123d" stroke-width="13" stroke-linecap="round"/>
-            <path d="M 1145,-12 C 1175,26 1228,22 1252,-8 C 1282,34 1342,38 1372,8 C 1402,42 1442,46 1468,26"
-                  fill="none" stroke="#f5d482" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
-
-          <g filter="url(#foreCloudDepth)">
-            <path d="M -40,668 C 28,632 108,652 152,714 C 212,672 296,684 342,744 C 402,708 482,728 518,792 C 564,772 612,794 636,848 L 636,925 L -40,925 Z"
-                  fill="url(#bottomCreamGrad)" stroke="#f7d888" stroke-width="2.4"/>
-            <path d="M -20,825 C 38,805 88,835 128,878 C 175,842 238,852 278,895 C 325,862 385,868 425,905"
-                  fill="none" stroke="#22123d" stroke-width="16" stroke-linecap="round"/>
-            <path d="M -20,825 C 38,805 88,835 128,878 C 175,842 238,852 278,895 C 325,862 385,868 425,905"
-                  fill="none" stroke="#f5d482" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
-
-          <g filter="url(#foreCloudDepth)">
-            <path d="M 804,848 C 828,794 876,772 922,792 C 958,728 1038,708 1098,744 C 1144,684 1228,672 1288,714 C 1332,652 1412,632 1480,668 L 1480,925 L 804,925 Z"
-                  fill="url(#bottomCreamGrad)" stroke="#f7d888" stroke-width="2.4"/>
-            <path d="M 1015,905 C 1055,868 1115,862 1162,895 C 1202,852 1265,842 1312,878 C 1352,835 1402,805 1460,825"
-                  fill="none" stroke="#22123d" stroke-width="16" stroke-linecap="round"/>
-            <path d="M 1015,905 C 1055,868 1115,862 1162,895 C 1202,852 1265,842 1312,878 C 1352,835 1402,805 1460,825"
-                  fill="none" stroke="#f5d482" stroke-width="2.2" stroke-linecap="round"/>
-            <polygon points="1418,866 1426,876 1418,886 1410,876" fill="none" stroke="#fff0c2" stroke-width="2"/>
-          </g>
-
-          <g filter="url(#foreCloudDepth)">
-            <path d="M 592,915 C 602,832 658,786 720,786 C 782,786 838,832 848,915 Z"
-                  fill="#fff4db" stroke="#f5d482" stroke-width="2.2"/>
-            <path d="M 624,915 C 630,848 672,814 720,814 C 768,814 810,848 816,915 Z"
-                  fill="#180d30" stroke="#f5d482" stroke-width="2.4"/>
-            <path d="M 692,814 C 698,798 712,794 720,784 C 728,794 742,798 748,814 Z"
-                  fill="#22123d" stroke="#f5d482" stroke-width="2"/>
-            <circle cx="720" cy="799" r="3.2" fill="#fff2c6"/>
-            <circle cx="707" cy="806" r="2.2" fill="#f5d482"/>
-            <circle cx="733" cy="806" r="2.2" fill="#f5d482"/>
-            <ellipse cx="720" cy="842" rx="4" ry="8" fill="#fff2cf"/>
-            <ellipse cx="702" cy="850" rx="3.5" ry="7" transform="rotate(-18 702 850)" fill="#f7dfa0"/>
-            <ellipse cx="738" cy="850" rx="3.5" ry="7" transform="rotate(18 738 850)" fill="#f7dfa0"/>
-            <ellipse cx="686" cy="866" rx="3" ry="6" transform="rotate(-32 686 866)" fill="#e8c370"/>
-            <ellipse cx="754" cy="866" rx="3" ry="6" transform="rotate(32 754 866)" fill="#e8c370"/>
-            <circle cx="720" cy="864" r="2.5" fill="#fff2cf"/>
-            <circle cx="720" cy="878" r="2.5" fill="#fff2cf"/>
-            <circle cx="720" cy="892" r="2.5" fill="#fff2cf"/>
-            <path d="M 694 895 L 704 872 L 710 895" fill="none" stroke="#fff2cf" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M 746 895 L 736 872 L 730 895" fill="none" stroke="#fff2cf" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="678" cy="886" r="2.2" fill="#f5d482"/>
-            <circle cx="762" cy="886" r="2.2" fill="#f5d482"/>
-          </g>
-        </svg>
-      </div>
-    </div>
+    <svg class="soft-star-aura aura-center-low" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="softStarBlurD" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="14" /></filter></defs>
+      <polygon points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104" fill="#7f43d6" filter="url(#softStarBlurD)" />
+    </svg>
   </div>
 
   <!-- PAGE 1: HOME -->
@@ -2093,6 +2066,11 @@
   <!-- PAGE 2: CAKE & MAKE A WISH -->
   <section class="cake-page" id="cakeView">
     <button class="home-back-btn" id="backFromCakeBtn">← Back</button>
+
+    <button class="cake-tape-btn" id="cakeTapeBtn" aria-label="Play or stop Happy Birthday song">
+      <img src="tape.png" alt="Happy Birthday cassette tape" class="cake-tape-img" />
+    </button>
+    <audio id="birthdaySongAudio" src="happybirthday.mp3" preload="auto"></audio>
 
     <h1 class="wish-heading">Happy birthday, make a wish</h1>
     <p class="wish-subnote" id="wishPromptNote">Close your eyes, make a birthday wish, and tap the button below ✨</p>
@@ -2129,20 +2107,27 @@
   <section class="gifts-page" id="giftsView">
     <button class="home-back-btn" id="backHomeBtn">← Back</button>
 
+    <img src="3stars.png" alt="" class="g3-3stars-left" aria-hidden="true" />
+    <img src="rihart.png" alt="" class="g3-heart" aria-hidden="true" />
+    <img src="whales.png" alt="" class="g3-whale" aria-hidden="true" />
+    <img src="3stars.png" alt="" class="g3-3stars-right" aria-hidden="true" />
+
     <div class="gifts-header-3d" id="giftsHeader3D">
+      <img src="1cat.png" alt="Cosmic purple cat" class="cat-topper" id="catTopperImg" />
+
       <div class="title-star-cluster">
         <h1 class="gifts-title">A little something, just for you.</h1>
-        <svg class="title-gold-star" viewBox="-35 -35 70 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <polygon points="0,0 0,-28 8,-9" fill="#fff6d1"/>
-          <polygon points="0,0 8,-9 28,-7" fill="#d9a13b"/>
-          <polygon points="0,0 28,-7 13,7" fill="#fae094"/>
-          <polygon points="0,0 13,7 17,27" fill="#b87e22"/>
-          <polygon points="0,0 17,27 0,16" fill="#f5ca64"/>
-          <polygon points="0,0 0,16 -17,27" fill="#a87019"/>
-          <polygon points="0,0 -17,27 -13,7" fill="#f7d274"/>
-          <polygon points="0,0 -13,7 -28,-7" fill="#c78d2c"/>
-          <polygon points="0,0 -28,-7 -8,-9" fill="#fff2c2"/>
-          <polygon points="0,0 -8,-9 0,-28" fill="#dba43e"/>
+        <svg class="title-purple-star" viewBox="-35 -35 70 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="0,0 0,-28 8,-9" fill="#ffffff"/>
+          <polygon points="0,0 8,-9 28,-7" fill="#a864ff"/>
+          <polygon points="0,0 28,-7 13,7" fill="#e2c2ff"/>
+          <polygon points="0,0 13,7 17,27" fill="#7c38db"/>
+          <polygon points="0,0 17,27 0,16" fill="#c78aff"/>
+          <polygon points="0,0 0,16 -17,27" fill="#6928c4"/>
+          <polygon points="0,0 -17,27 -13,7" fill="#d29eff"/>
+          <polygon points="0,0 -13,7 -28,-7" fill="#8c47e8"/>
+          <polygon points="0,0 -28,-7 -8,-9" fill="#f3e3ff"/>
+          <polygon points="0,0 -8,-9 0,-28" fill="#b474ff"/>
         </svg>
       </div>
       <p class="gifts-subtitle">click any of these gifts</p>
@@ -2163,28 +2148,6 @@
 
   <!-- PAGE 4: MUSIC PLAYER -->
   <section class="music-page" id="musicView">
-    <canvas id="musicStarCanvas" aria-hidden="true"></canvas>
-
-    <svg class="soft-star-aura aura-main" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs><filter id="softStarBlurA" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="15" /></filter></defs>
-      <polygon points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104" fill="#9864e8" filter="url(#softStarBlurA)" />
-    </svg>
-
-    <svg class="soft-star-aura aura-left" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs><filter id="softStarBlurB" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="16" /></filter></defs>
-      <polygon points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104" fill="#884be0" filter="url(#softStarBlurB)" />
-    </svg>
-
-    <svg class="soft-star-aura aura-right" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs><filter id="softStarBlurC" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="16" /></filter></defs>
-      <polygon points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104" fill="#9c68eb" filter="url(#softStarBlurC)" />
-    </svg>
-
-    <svg class="soft-star-aura aura-center-low" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs><filter id="softStarBlurD" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="14" /></filter></defs>
-      <polygon points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104" fill="#7f43d6" filter="url(#softStarBlurD)" />
-    </svg>
-
     <img src="jilipis.png" alt="" class="bg-jellyfish" aria-hidden="true" />
     <img src="butfly.png" alt="" class="decor-butterflies" aria-hidden="true" />
     <img src="1stars.png" alt="" class="decor-single-star" aria-hidden="true" />
@@ -2324,8 +2287,11 @@
   <div class="bouquet-overlay" id="bouquetOverlay">
     <div class="bouquet-window">
       <div class="bouquet-titlebar">
-        <button class="bouquet-ctrl-sq" id="bouquetMinBtn" aria-label="Minimize"></button>
-        <button class="bouquet-ctrl-sq" id="bouquetCloseBtn" aria-label="Close"></button>
+        <span class="bouquet-bar-title">BOUQUET_FOR_YOU.EXE 💜</span>
+        <div class="bouquet-bar-controls">
+          <button class="bouquet-ctrl-sq" id="bouquetMinBtn" aria-label="Minimize">_</button>
+          <button class="bouquet-ctrl-sq" id="bouquetCloseBtn" aria-label="Close">×</button>
+        </div>
       </div>
 
       <div class="bouquet-inner">
@@ -2333,28 +2299,35 @@
           <img src="insideflower.png" alt="Pixel flower bouquet" class="bouquet-main-img" />
         </div>
 
-        <ul class="bouquet-notes-list">
-          <li class="bouquet-note-item">
-            <img src="soloflower.png" alt="" class="solo-flower-icon" />
-            <span class="bouquet-note-text">Even from afar, you still find a way into my thoughts</span>
-          </li>
-          <li class="bouquet-note-item">
-            <img src="soloflower.png" alt="" class="solo-flower-icon" />
-            <span class="bouquet-note-text">Every little conversation makes me want to know you more</span>
-          </li>
-          <li class="bouquet-note-item">
-            <img src="soloflower.png" alt="" class="solo-flower-icon" />
-            <span class="bouquet-note-text">I want to appreciate you, even in the smallest ways</span>
-          </li>
-          <li class="bouquet-note-item">
-            <img src="soloflower.png" alt="" class="solo-flower-icon" />
-            <span class="bouquet-note-text">I hope I can become someone who brings happiness to your days</span>
-          </li>
-          <li class="bouquet-note-item">
-            <img src="soloflower.png" alt="" class="solo-flower-icon" />
-            <span class="bouquet-note-text">No matter the distance, I hope you feel how sincere my intentions are</span>
-          </li>
-        </ul>
+        <div class="bouquet-right">
+          <div class="bouquet-desc-header">
+            <h2 class="bouquet-desc-title">A Bouquet of Little Reminders</h2>
+            <p class="bouquet-desc-sub">Every bloom here carries a quiet wish I wanted to send your way today:</p>
+          </div>
+
+          <ul class="bouquet-notes-list">
+            <li class="bouquet-note-item">
+              <img src="soloflower.png" alt="" class="solo-flower-icon" />
+              <span class="bouquet-note-text">Even from afar, you still find a way into my thoughts</span>
+            </li>
+            <li class="bouquet-note-item">
+              <img src="soloflower.png" alt="" class="solo-flower-icon" />
+              <span class="bouquet-note-text">Every little conversation makes me want to know you more</span>
+            </li>
+            <li class="bouquet-note-item">
+              <img src="soloflower.png" alt="" class="solo-flower-icon" />
+              <span class="bouquet-note-text">I want to appreciate you, even in the smallest ways</span>
+            </li>
+            <li class="bouquet-note-item">
+              <img src="soloflower.png" alt="" class="solo-flower-icon" />
+              <span class="bouquet-note-text">I hope I can become someone who brings happiness to your days</span>
+            </li>
+            <li class="bouquet-note-item">
+              <img src="soloflower.png" alt="" class="solo-flower-icon" />
+              <span class="bouquet-note-text">No matter the distance, I hope you feel how sincere my intentions are</span>
+            </li>
+          </ul>
+        </div>
       </div>
 
       <img src="stand.png" alt="Pixel Snoopy" class="snoopy-stand" />
@@ -2367,7 +2340,7 @@
     <div class="gift-modal-window">
       <div class="gift-modal-titlebar">
         <span id="giftModalBarTitle">SECRET_NOTE.EXE</span>
-        <button class="win-ctrl-btn" id="closeGiftModal" aria-label="Close">x</button>
+        <button class="win-ctrl-btn" id="closeGiftModal" aria-label="Close">×</button>
       </div>
       <div class="gift-modal-body" id="giftModalBody"></div>
     </div>
@@ -2389,6 +2362,8 @@
     const openBtn = document.getElementById('openBtn');
     const ignoreBtn = document.getElementById('ignoreBtn');
     const backFromCakeBtn = document.getElementById('backFromCakeBtn');
+    const cakeTapeBtn = document.getElementById('cakeTapeBtn');
+    const birthdaySongAudio = document.getElementById('birthdaySongAudio');
     const makeWishBtn = document.getElementById('makeWishBtn');
     const toGiftsBtn = document.getElementById('toGiftsBtn');
     const sparklersRow = document.getElementById('sparklersRow');
@@ -2412,6 +2387,64 @@
     let currentX = 0, currentY = 0;
 
     /* =========================================
+       PAGE 2 CASSETTE TAPE (HAPPYBIRTHDAY SONG)
+       ========================================= */
+    function stopBirthdaySong() {
+      birthdaySongAudio.pause();
+      birthdaySongAudio.currentTime = 0;
+      cakeTapeBtn.classList.remove('playing');
+    }
+
+    cakeTapeBtn.addEventListener('click', () => {
+      if (!birthdaySongAudio.paused) {
+        stopBirthdaySong();
+      } else {
+        birthdaySongAudio.play()
+          .then(() => cakeTapeBtn.classList.add('playing'))
+          .catch(() => cakeTapeBtn.classList.remove('playing'));
+      }
+    });
+
+    birthdaySongAudio.addEventListener('ended', () => {
+      cakeTapeBtn.classList.remove('playing');
+    });
+
+    /* =========================================
+       REMOVE BLACK BACKGROUND FROM 1cat.jpg
+       ========================================= */
+    (function makeCatTransparent() {
+      const catImg = document.getElementById('catTopperImg');
+      if (!catImg) return;
+      const process = () => {
+        try {
+          const c = document.createElement('canvas');
+          c.width = catImg.naturalWidth;
+          c.height = catImg.naturalHeight;
+          if (!c.width || !c.height) return;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(catImg, 0, 0);
+          const imgData = ctx.getImageData(0, 0, c.width, c.height);
+          const data = imgData.data;
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i], g = data[i + 1], b = data[i + 2];
+            const brightness = Math.max(r, g, b);
+            if (brightness < 18) {
+              data[i + 3] = 0;
+            } else if (brightness < 34) {
+              data[i + 3] = Math.round(((brightness - 18) / 16) * 255);
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+          catImg.src = c.toDataURL('image/png');
+        } catch (e) {
+          catImg.style.mixBlendMode = 'lighten';
+        }
+      };
+      if (catImg.complete) process();
+      else catImg.addEventListener('load', process, { once: true });
+    })();
+
+    /* =========================================
        RENDER SPARKLER CANDLES ON CAKE
        ========================================= */
     function renderSparklerCandles(count = 4) {
@@ -2433,15 +2466,18 @@
     /* =========================================
        REUSABLE STARFIELD CONTROLLER
        ========================================= */
-    function createStarfield(canvasId, { count, colorRgb, allowSparkles = false, modeClass }) {
+    function createStarfield(canvasId, { count, colorRgb, allowSparkles = false, modeClasses }) {
       const canvas = document.getElementById(canvasId);
       const ctx = canvas.getContext('2d');
       let stars = [];
       let rafId = null;
 
+      const isActive = () => modeClasses.some((cls) => document.body.classList.contains(cls));
+
       function resize() {
-        canvas.width = window.innerWidth * (modeClass === 'cake-mode' ? 1.1 : 1);
-        canvas.height = window.innerHeight * (modeClass === 'cake-mode' ? 1.1 : 1);
+        const scale = modeClasses.includes('cake-mode') ? 1.1 : 1;
+        canvas.width = window.innerWidth * scale;
+        canvas.height = window.innerHeight * scale;
         stars = Array.from({ length: count }, () => ({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
@@ -2467,7 +2503,7 @@
       }
 
       function frame() {
-        if (!document.body.classList.contains(modeClass)) {
+        if (!isActive()) {
           rafId = null;
           return;
         }
@@ -2493,7 +2529,7 @@
       }
 
       window.addEventListener('resize', () => {
-        if (document.body.classList.contains(modeClass)) resize();
+        if (isActive()) resize();
       });
 
       return { start };
@@ -2502,126 +2538,43 @@
     const cakeStars = createStarfield('cakeStarCanvas', {
       count: 95,
       colorRgb: '245, 224, 255',
-      modeClass: 'cake-mode'
+      modeClasses: ['cake-mode']
     });
 
-    const musicStars = createStarfield('musicStarCanvas', {
-      count: 120,
+    const cosmicStars = createStarfield('cosmicStarCanvas', {
+      count: 130,
       colorRgb: '218, 176, 255',
       allowSparkles: true,
-      modeClass: 'music-mode'
+      modeClasses: ['gifts-mode', 'music-mode']
     });
 
     /* =========================================
-       3D PARALLAX (CAKE & GIFTS PAGES)
+       3D TILT PARALLAX ON PAGE 3 HEADER
        ========================================= */
-    const cake3dWorld = document.getElementById('cake3dWorld');
-    const cakeLayers3d = document.querySelectorAll('.cake-layer-3d');
-    const celestialCanvas = document.getElementById('celestialCanvas');
-    const cCtx = celestialCanvas.getContext('2d');
-    const celestialWorld = document.getElementById('celestialWorld');
-    const parallaxLayers = document.querySelectorAll('.layer-3d');
     const giftsHeader3D = document.getElementById('giftsHeader3D');
+    let tiltRafId = null;
 
-    let cStars = [], cDust = [], celestialAnimId = null;
-
-    function initCelestialCanvas() {
-      celestialCanvas.width = window.innerWidth * 1.08;
-      celestialCanvas.height = window.innerHeight * 1.08;
-      const w = celestialCanvas.width;
-      const h = celestialCanvas.height;
-
-      cStars = Array.from({ length: 110 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 1.6 + 0.5,
-        phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.03 + 0.01
-      }));
-
-      cDust = Array.from({ length: 48 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 2 + 0.8,
-        vy: -(Math.random() * 0.3 + 0.1),
-        vx: (Math.random() - 0.5) * 0.2,
-        alpha: Math.random() * 0.65 + 0.25
-      }));
-    }
-
-    function renderCelestialLoop() {
+    function animateGiftsParallax() {
       if (!document.body.classList.contains('gifts-mode')) {
-        celestialAnimId = null;
+        tiltRafId = null;
         return;
       }
-
-      const w = celestialCanvas.width;
-      const h = celestialCanvas.height;
-      cCtx.clearRect(0, 0, w, h);
-
-      for (const s of cStars) {
-        s.phase += s.speed;
-        const alpha = 0.35 + 0.65 * Math.abs(Math.sin(s.phase));
-        cCtx.fillStyle = `rgba(255, 236, 179, ${alpha})`;
-        cCtx.beginPath();
-        cCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        cCtx.fill();
-      }
-
-      for (const d of cDust) {
-        d.x += d.vx;
-        d.y += d.vy;
-        if (d.y < -10) {
-          d.y = h + 10;
-          d.x = Math.random() * w;
-        }
-        cCtx.fillStyle = `rgba(250, 218, 138, ${d.alpha})`;
-        cCtx.beginPath();
-        cCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        cCtx.fill();
-      }
-
       currentX += (targetX - currentX) * 0.06;
       currentY += (targetY - currentY) * 0.06;
-
-      celestialWorld.style.transform = `rotateX(${-currentY * 3}deg) rotateY(${currentX * 4}deg)`;
-
-      parallaxLayers.forEach((layer) => {
-        const depth = parseFloat(layer.dataset.depth || '0.5');
-        const moveX = -currentX * 34 * depth;
-        const moveY = -currentY * 24 * depth;
-        const zOffset = (depth - 0.65) * 95;
-        layer.style.transform = `translate3d(${moveX}px, ${moveY}px, ${zOffset}px)`;
-      });
-
       if (giftsHeader3D) {
-        giftsHeader3D.style.transform = `translate3d(${currentX * 14}px, ${currentY * 10}px, 28px)`;
+        giftsHeader3D.style.transform = `translate3d(${currentX * 14}px, ${currentY * 10}px, 24px)`;
       }
-
-      celestialAnimId = requestAnimationFrame(renderCelestialLoop);
+      tiltRafId = requestAnimationFrame(animateGiftsParallax);
     }
 
-    function startCelestialScene() {
-      initCelestialCanvas();
-      if (!celestialAnimId) celestialAnimId = requestAnimationFrame(renderCelestialLoop);
+    function startGiftsParallax() {
+      if (!tiltRafId) tiltRafId = requestAnimationFrame(animateGiftsParallax);
     }
 
     window.addEventListener('mousemove', (e) => {
-      if (!document.body.classList.contains('gifts-mode') && !document.body.classList.contains('cake-mode')) return;
+      if (!document.body.classList.contains('gifts-mode')) return;
       targetX = (e.clientX / window.innerWidth - 0.5) * 2;
       targetY = (e.clientY / window.innerHeight - 0.5) * 2;
-    });
-
-    window.addEventListener('deviceorientation', (e) => {
-      if (!document.body.classList.contains('gifts-mode') && !document.body.classList.contains('cake-mode')) return;
-      if (e.gamma !== null && e.beta !== null) {
-        targetX = Math.max(-1, Math.min(1, e.gamma / 30));
-        targetY = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
-      }
-    });
-
-    window.addEventListener('resize', () => {
-      if (document.body.classList.contains('gifts-mode')) initCelestialCanvas();
     });
 
     /* =========================================
@@ -2654,7 +2607,6 @@
     const playlistEl = document.getElementById('playlistEl');
     const vinylDisc = document.getElementById('vinylDisc');
     const snoopyMusic = document.getElementById('snoopyMusic');
-    const musicOkBtn = document.getElementById('musicOkBtn');
     const audioHint = document.getElementById('audioHint');
 
     let currentTrackIndex = 0, isPlaying = false, isShuffle = false, isRepeat = false;
@@ -2891,6 +2843,7 @@
     const modeClasses = ['cake-mode', 'gifts-mode', 'music-mode', 'letter-mode'];
 
     function showPage(pageKey, bodyModeClass = null, scrollTop = false) {
+      if (pageKey !== 'cake') stopBirthdaySong();
       errorOverlay.classList.remove('active');
       errorOverlay.innerHTML = '';
       pages.home.classList.add('hidden');
@@ -2928,13 +2881,14 @@
         return;
       }
       showPage('gifts', 'gifts-mode');
-      startCelestialScene();
+      cosmicStars.start();
+      startGiftsParallax();
       launchConfetti();
     }
 
     function goToMusicPage() {
       showPage('music', 'music-mode');
-      musicStars.start();
+      cosmicStars.start();
     }
 
     function goToLetterPage() {
@@ -2942,6 +2896,7 @@
     }
 
     function goBackHome() {
+      stopBirthdaySong();
       pauseTrack();
       closeModal();
       closeBouquetModal();
@@ -2966,13 +2921,15 @@
     document.getElementById('musicOkBtn').addEventListener('click', () => {
       pauseTrack();
       showPage('gifts', 'gifts-mode');
-      startCelestialScene();
+      cosmicStars.start();
+      startGiftsParallax();
     });
     document.getElementById('giftBox').addEventListener('click', goToLetterPage);
     backFromLetterBtn.addEventListener('click', () => {
       closeModal();
       showPage('gifts', 'gifts-mode');
-      startCelestialScene();
+      cosmicStars.start();
+      startGiftsParallax();
     });
 
     function openBouquetModal() { bouquetOverlay.classList.add('active'); }
