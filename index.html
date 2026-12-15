@@ -1577,94 +1577,88 @@
       z-index: 1;
     }
 
+    /* Border-hugging PNGs anchored directly to the letter card's outer edges */
     .l5-decor {
-      position: fixed;
+      position: absolute;
       height: auto;
       object-fit: contain;
       pointer-events: none;
       user-select: none;
       z-index: 7;
+      width: clamp(68px, 8.5vw, 108px);
     }
 
     .l5-starcloud-top {
-      top: 5vh;
-      left: clamp(28px, 6vw, 125px);
-      width: clamp(120px, 12vw, 168px);
-      filter: drop-shadow(0 0 22px rgba(194, 134, 255, 0.72));
+      top: -36px;
+      left: -26px;
+      filter: drop-shadow(0 0 18px rgba(194, 134, 255, 0.72));
       animation: floatSnoopy 5.4s ease-in-out infinite;
     }
 
     .l5-pachon-top-right {
-      top: 5vh;
-      right: clamp(28px, 6vw, 125px);
-      width: clamp(120px, 12vw, 168px);
-      filter: drop-shadow(0 0 22px rgba(206, 156, 255, 0.76));
+      top: -36px;
+      right: -26px;
+      filter: drop-shadow(0 0 18px rgba(206, 156, 255, 0.76));
       animation: floatSnoopy 4.6s ease-in-out infinite 0.7s;
     }
 
     .l5-nsnubal-below-cloud {
-      top: 26vh;
-      left: clamp(28px, 6.5vw, 135px);
-      width: clamp(114px, 11.5vw, 158px);
-      filter: drop-shadow(0 0 22px rgba(204, 152, 255, 0.78));
+      top: 23%;
+      left: -38px;
+      filter: drop-shadow(0 0 18px rgba(204, 152, 255, 0.78));
       animation: floatSnoopy 4.9s ease-in-out infinite 0.3s;
     }
 
     .l5-nsnupistar-opposite {
-      top: 26vh;
-      right: clamp(28px, 6.5vw, 135px);
-      width: clamp(114px, 11.5vw, 158px);
-      filter: drop-shadow(0 0 22px rgba(204, 152, 255, 0.78));
+      top: 23%;
+      right: -38px;
+      filter: drop-shadow(0 0 18px rgba(204, 152, 255, 0.78));
       animation: starBob 4.7s ease-in-out infinite 0.6s;
     }
 
     .l5-butflow-left {
-      top: 49vh;
-      left: clamp(32px, 7vw, 145px);
-      width: clamp(108px, 11vw, 150px);
-      filter: drop-shadow(0 0 20px rgba(196, 136, 255, 0.72));
+      top: 58%;
+      left: -38px;
+      filter: drop-shadow(0 0 18px rgba(196, 136, 255, 0.72));
       animation: cherrySway 5.8s ease-in-out infinite;
     }
 
     .l5-pirl-right {
-      top: 49vh;
-      right: clamp(32px, 7vw, 145px);
-      width: clamp(108px, 11vw, 150px);
-      filter: drop-shadow(0 0 22px rgba(196, 136, 255, 0.76));
+      top: 58%;
+      right: -38px;
+      filter: drop-shadow(0 0 18px rgba(196, 136, 255, 0.76));
       animation: floatSnoopy 5.2s ease-in-out infinite 1.1s;
     }
 
     .l5-purflo-bottom-left {
-      bottom: 10vh;
-      left: clamp(28px, 6vw, 125px);
-      width: clamp(108px, 11vw, 150px);
+      bottom: -34px;
+      left: -24px;
       filter: drop-shadow(0 0 18px rgba(190, 128, 255, 0.72));
       animation: starBob 4.9s ease-in-out infinite 0.4s;
     }
 
     .l5-balldog-bottom-right {
-      bottom: 10vh;
-      right: clamp(28px, 6vw, 125px);
-      width: clamp(108px, 11vw, 150px);
-      filter: drop-shadow(0 0 20px rgba(194, 134, 255, 0.76));
+      bottom: -34px;
+      right: -24px;
+      filter: drop-shadow(0 0 18px rgba(194, 134, 255, 0.76));
       animation: whaleSwim 5.6s ease-in-out infinite 0.9s;
     }
 
     .letter-upper {
       position: relative;
       flex: 1;
-      width: calc(100% - 32px);
-      max-width: 740px;
-      margin: clamp(24px, 4vh, 44px) auto clamp(28px, 4vh, 44px);
+      width: min(740px, calc(100% - 64px));
+      margin: clamp(44px, 6vh, 68px) auto clamp(42px, 6vh, 64px);
       padding: clamp(32px, 5vh, 52px) clamp(24px, 4vw, 44px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: rgba(20, 10, 42, 0.76);
-      border: 1.5px solid rgba(194, 142, 255, 0.42);
+      background: rgba(20, 10, 42, 0.78);
+      border: 1.5px solid rgba(194, 142, 255, 0.45);
       border-radius: 26px;
       backdrop-filter: blur(12px);
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72), 0 0 34px rgba(148, 76, 255, 0.25);
+      overflow: visible;
       z-index: 4;
     }
 
@@ -1982,7 +1976,7 @@
       transform: translate(2px, 2px);
     }
 
-    /* Secret Envelope Modal */
+    /* Secret Envelope Modal (Desktop default: floating in outer viewport; <=1120px: hugs border) */
     .gift-modal-overlay {
       position: fixed;
       inset: 0;
@@ -2109,27 +2103,25 @@
        ========================================================================== */
     @media (max-width: 1120px) {
       .letter-upper {
-        width: calc(100% - 56px);
-        overflow: visible;
-        margin: 56px auto;
-        padding: 46px 34px 44px;
+        width: min(740px, calc(100% - 56px));
+        margin: 52px auto;
+        padding: 44px 32px 42px;
       }
 
       .l5-decor {
-        position: absolute;
-        bottom: auto;
-        width: clamp(58px, 11vw, 82px);
+        width: clamp(56px, 9.5vw, 78px);
       }
 
-      .l5-starcloud-top { top: -34px; left: -12px; }
-      .l5-pachon-top-right { top: -34px; right: -12px; }
-      .l5-nsnubal-below-cloud { top: 22%; left: -32px; }
-      .l5-nsnupistar-opposite { top: 22%; right: -32px; }
-      .l5-butflow-left { top: 54%; left: -32px; }
-      .l5-pirl-right { top: 54%; right: -32px; }
-      .l5-purflo-bottom-left { top: auto; bottom: -30px; left: -10px; }
-      .l5-balldog-bottom-right { top: auto; bottom: -30px; right: -10px; }
+      .l5-starcloud-top { top: -30px; left: -18px; }
+      .l5-pachon-top-right { top: -30px; right: -18px; }
+      .l5-nsnubal-below-cloud { top: 22%; left: -28px; }
+      .l5-nsnupistar-opposite { top: 22%; right: -28px; }
+      .l5-butflow-left { top: 56%; left: -28px; }
+      .l5-pirl-right { top: 56%; right: -28px; }
+      .l5-purflo-bottom-left { bottom: -28px; left: -16px; }
+      .l5-balldog-bottom-right { bottom: -28px; right: -16px; }
 
+      /* Secret envelope switches to border-hugging when screen is narrower */
       .gift-modal-window {
         width: min(500px, calc(100vw - 56px));
         margin: 46px auto;
@@ -2232,16 +2224,16 @@
       .bg-jellyfish { width: 200px; opacity: 0.32; }
 
       /* Page 5 */
-      .letter-upper { width: calc(100% - 48px); padding: 40px 26px 38px; margin: 46px auto; border-radius: 20px; }
-      .l5-decor { width: clamp(46px, 11.5vw, 62px); }
-      .l5-starcloud-top { top: -26px; left: -10px; }
-      .l5-pachon-top-right { top: -26px; right: -10px; }
-      .l5-nsnubal-below-cloud { top: 21%; left: -26px; }
-      .l5-nsnupistar-opposite { top: 21%; right: -26px; }
-      .l5-butflow-left { top: 54%; left: -26px; }
-      .l5-pirl-right { top: 54%; right: -26px; }
-      .l5-purflo-bottom-left { bottom: -24px; left: -8px; }
-      .l5-balldog-bottom-right { bottom: -24px; right: -8px; }
+      .letter-upper { width: calc(100% - 44px); padding: 38px 22px 36px; margin: 44px auto; border-radius: 20px; }
+      .l5-decor { width: clamp(44px, 10.5vw, 56px); }
+      .l5-starcloud-top { top: -24px; left: -14px; }
+      .l5-pachon-top-right { top: -24px; right: -14px; }
+      .l5-nsnubal-below-cloud { top: 21%; left: -20px; }
+      .l5-nsnupistar-opposite { top: 21%; right: -20px; }
+      .l5-butflow-left { top: 56%; left: -20px; }
+      .l5-pirl-right { top: 56%; right: -20px; }
+      .l5-purflo-bottom-left { bottom: -22px; left: -12px; }
+      .l5-balldog-bottom-right { bottom: -22px; right: -12px; }
       .chibi-illustration { width: 170px; margin-bottom: 20px; }
       .letter-paragraphs { gap: 18px; font-size: 0.95rem; line-height: 1.62; }
       .letter-footer-band { padding: 28px 16px 76px; }
@@ -2577,16 +2569,16 @@
 
     <button class="home-back-btn" id="backFromLetterBtn">← Back</button>
 
-    <img src="starcloud.png" alt="" class="l5-decor l5-starcloud-top" aria-hidden="true" />
-    <img src="pachon.png" alt="" class="l5-decor l5-pachon-top-right" id="pachonDecorImg" aria-hidden="true" />
-    <img src="nsnubal.png" alt="" class="l5-decor l5-nsnubal-below-cloud" aria-hidden="true" />
-    <img src="nsnupistar.png" alt="" class="l5-decor l5-nsnupistar-opposite" id="nsnupistarDecorImg" aria-hidden="true" />
-    <img src="butflow.png" alt="" class="l5-decor l5-butflow-left" aria-hidden="true" />
-    <img src="pirl.png" alt="" class="l5-decor l5-pirl-right" aria-hidden="true" />
-    <img src="balldog.png" alt="" class="l5-decor l5-purflo-bottom-left" aria-hidden="true" />
-    <img src="purflo.png" alt="" class="l5-decor l5-balldog-bottom-right" aria-hidden="true" />
-
     <div class="letter-upper" id="letterUpperCard">
+      <img src="starcloud.png" alt="" class="l5-decor l5-starcloud-top" aria-hidden="true" />
+      <img src="pachon.png" alt="" class="l5-decor l5-pachon-top-right" id="pachonDecorImg" aria-hidden="true" />
+      <img src="nsnubal.png" alt="" class="l5-decor l5-nsnubal-below-cloud" aria-hidden="true" />
+      <img src="nsnupistar.png" alt="" class="l5-decor l5-nsnupistar-opposite" id="nsnupistarDecorImg" aria-hidden="true" />
+      <img src="butflow.png" alt="" class="l5-decor l5-butflow-left" aria-hidden="true" />
+      <img src="pirl.png" alt="" class="l5-decor l5-pirl-right" aria-hidden="true" />
+      <img src="balldog.png" alt="" class="l5-decor l5-purflo-bottom-left" aria-hidden="true" />
+      <img src="purflo.png" alt="" class="l5-decor l5-balldog-bottom-right" aria-hidden="true" />
+
       <img src="cakeholder.png" alt="Birthday illustration" class="chibi-illustration" />
       <div class="letter-paragraphs">
         <p>Happy Birthday!! Today is all about celebrating you—your warmth, your kindness, and the effortless way you make everything around you feel a little brighter. Even with the distance between us, you always find a way into my thoughts and bring a smile to my day.</p>
