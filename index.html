@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!!💜</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Montserrat:wght@600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-center: #f7f2ff;
+      --bg-mid: #cdb4f9;
+      --bg-edge: #9b6ef3;
+      --text-stroke: #8c62d9;
+      --btn-bg: rgba(145, 98, 232, 0.58);
+      --btn-hover: rgba(126, 74, 224, 0.82);
+      --win-purple: #7d5b8e;
+      --win-purple-dark: #5c406b;
+      --win-purple-light: #9b79ad;
+
+      /* Bouquet Window Purple Frame */
+      --bouquet-frame: #a473e8;
+      --bouquet-frame-border: #4a2a75;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(
+        ellipse at 48% 50%,
+        var(--bg-center) 0%,
+        #e4d5fc 28%,
+        var(--bg-mid) 60%,
+        var(--bg-edge) 100%
+      );
+      font-family: 'Montserrat', sans-serif;
+      position: relative;
+      transition: background 0.5s ease;
+    }
+
+    /* =========================================
+       2ND PAGE BACKGROUND
+       ========================================= */
+    body.gifts-mode {
+      background-color: #6b5785;
+      background-image: url('bg2.jpeg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* =========================================
+       3RD PAGE (FULL-SCREEN MUSIC PLAYER) BACKGROUND
+       Deep black + soft glowing purple aura
+       ========================================= */
+    body.music-mode {
+      background:
+        radial-gradient(circle at 72% 48%, rgba(142, 68, 255, 0.36) 0%, rgba(74, 24, 148, 0.14) 36%, rgba(4, 2, 8, 0) 65%),
+        radial-gradient(circle at 24% 52%, rgba(122, 52, 235, 0.28) 0%, rgba(4, 2, 8, 0) 58%),
+        #040208;
+      background-attachment: fixed;
+    }
+
+    /* =========================================
+       PAGE 1: HOME LAYOUT
+       ========================================= */
+    .home-container {
+      width: 100%;
+      max-width: 1120px;
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      z-index: 2;
+    }
+
+    .home-container.hidden {
+      display: none;
+    }
+
+    .left-section {
+      flex: 1.1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .title-wrapper {
+      user-select: none;
+      margin-bottom: 52px;
+    }
+
+    .line-one {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: nowrap;
+      line-height: 0.9;
+    }
+
+    .serif-word {
+      font-family: 'Cormorant Garamond', 'Cinzel', serif;
+      font-weight: 600;
+      font-size: clamp(3.6rem, 7.6vw, 6.4rem);
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      -webkit-text-stroke: 1.5px var(--text-stroke);
+      text-shadow:
+        0 2px 10px rgba(124, 77, 214, 0.35),
+        0 0 22px rgba(255, 255, 255, 0.85);
+      display: inline-block;
+      transform: scaleY(1.12);
+    }
+
+    .script-words {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 5.8vw, 4.9rem);
+      font-weight: 400;
+      color: #ffffff;
+      margin-left: -10px;
+      -webkit-text-stroke: 1px var(--text-stroke);
+      text-shadow:
+        0 2px 10px rgba(124, 77, 214, 0.4),
+        0 0 18px rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+    }
+
+    .line-two {
+      margin-top: 6px;
+      line-height: 0.92;
+    }
+
+    .button-group {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      padding-left: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      min-width: 175px;
+      padding: 13px 34px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      box-shadow:
+        0 6px 18px rgba(108, 56, 204, 0.22),
+        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--btn-hover);
+      transform: translateY(-3px) scale(1.04);
+      box-shadow:
+        0 10px 24px rgba(108, 56, 204, 0.34),
+        inset 0 1px 3px rgba(255, 255, 255, 0.6);
+    }
+
+    .pill-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .right-section {
+      flex: 0.9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .snoopy-wrapper {
+      width: clamp(270px, 35vw, 420px);
+      animation: floatSnoopy 3.6s ease-in-out infinite;
+    }
+
+    .snoopy-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      filter: drop-shadow(0 16px 26px rgba(90, 42, 168, 0.22));
+    }
+
+    @keyframes floatSnoopy {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* =========================================
+       RETRO PURPLE ERROR POPUP WINDOWS
+       ========================================= */
+    .error-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(94, 58, 138, 0.22);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .error-overlay.active {
+      display: flex;
+    }
+
+    .retro-window {
+      position: absolute;
+      width: min(430px, 88vw);
+      background: var(--win-purple);
+      padding: 6px 10px 10px 10px;
+      border-top: 2px solid var(--win-purple-light);
+      border-left: 2px solid var(--win-purple-light);
+      border-right: 2px solid var(--win-purple-dark);
+      border-bottom: 2px solid var(--win-purple-dark);
+      box-shadow: 0 10px 28px rgba(42, 20, 66, 0.35);
+      animation: popupSnap 0.16s ease-out;
+      user-select: none;
+    }
+
+    @keyframes popupSnap {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .retro-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      height: 26px;
+      margin-bottom: 6px;
+    }
+
+    .win-ctrl-btn {
+      width: 20px;
+      height: 19px;
+      background: #c8c8c8;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #4a4a4a;
+      border-bottom: 2px solid #4a4a4a;
+      color: #111111;
+      font-family: 'Courier New', monospace;
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .win-ctrl-btn:active {
+      border-top: 2px solid #4a4a4a;
+      border-left: 2px solid #4a4a4a;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+    }
+
+    .retro-body {
+      background: #ffffff;
+      border-top: 2px solid #594366;
+      border-left: 2px solid #594366;
+      border-right: 2px solid #e6dcf0;
+      border-bottom: 2px solid #e6dcf0;
+      padding: 28px 24px 24px;
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .retro-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding-top: 4px;
+    }
+
+    .warning-icon {
+      width: 78px;
+      height: 72px;
+      flex-shrink: 0;
+      filter: drop-shadow(3px 3px 0px rgba(0, 0, 0, 0.28));
+    }
+
+    .retro-text {
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      color: #1a1a1a;
+      text-align: left;
+    }
+
+    .retro-text h2 {
+      font-size: clamp(1.2rem, 3vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .retro-text p {
+      font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+      font-weight: 400;
+      color: #2b2b2b;
+    }
+
+    .retro-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .retro-btn {
+      min-width: 122px;
+      padding: 7px 18px;
+      background: #c6c6c6;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+      color: #111111;
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .retro-btn:hover {
+      background: #d2d2d2;
+    }
+
+    .retro-btn:active {
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      box-shadow: none;
+      transform: translate(1px, 1px);
+    }
+
+    /* =========================================
+       PAGE 2: "A LITTLE SOMETHING, JUST FOR YOU."
+       ========================================= */
+    .gifts-page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      max-width: 1080px;
+      min-height: 100vh;
+      padding: 48px 24px 64px;
+      z-index: 3;
+      animation: fadeUp 0.55s ease-out;
+    }
+
+    .gifts-page.active {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .gifts-title {
+      font-family: 'Alex Brush', 'Great Vibes', cursive;
+      font-size: clamp(3.1rem, 7.2vw, 5.5rem);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.15;
+      text-shadow:
+        0 3px 0 #4d2c78,
+        0 6px 18px rgba(34, 14, 64, 0.78),
+        0 0 24px rgba(215, 186, 255, 0.65);
+      margin-bottom: 10px;
+    }
+
+    .gifts-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.98rem, 2vw, 1.18rem);
+      font-weight: 800;
+      color: #f9f3ff;
+      letter-spacing: 0.04em;
+      text-shadow:
+        0 2px 0 #43246b,
+        0 4px 12px rgba(28, 12, 54, 0.85);
+      margin-bottom: 44px;
+    }
+
+    .gifts-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(28px, 6.5vw, 88px);
+      flex-wrap: wrap;
+    }
+
+    .gift-item {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .gift-item:hover {
+      transform: translateY(-12px) scale(1.08);
+      filter: drop-shadow(0 16px 20px rgba(64, 28, 118, 0.45));
+    }
+
+    .gift-item:active {
+      transform: translateY(-4px) scale(0.98);
+    }
+
+    .gift-icon {
+      width: clamp(165px, 21vw, 225px);
+      height: clamp(165px, 21vw, 225px);
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 10px 16px rgba(40, 20, 74, 0.32));
+    }
+
+    .home-back-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background: rgba(74, 42, 117, 0.65);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(32, 14, 58, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+      z-index: 10;
+    }
+
+    .home-back-btn:hover {
+      background: rgba(94, 54, 148, 0.88);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       PAGE 3: FULL-SCREEN MUSIC PLAYER PAGE
+       ========================================= */
+    .music-page {
+      display: none;
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+      padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 72px) 92px;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      animation: fadeUp 0.45s ease-out;
+    }
+
+    .music-page.active {
+      display: flex;
+    }
+
+    /* Soft blurred neon purple star aura in the background */
+    .bg-neon-star {
+      position: absolute;
+      top: 8%;
+      left: 44%;
+      width: clamp(220px, 24vw, 340px);
+      height: clamp(220px, 24vw, 340px);
+      opacity: 0.42;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      animation: pulseAura 5.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { transform: scale(1) rotate(-6deg); opacity: 0.36; }
+      50% { transform: scale(1.08) rotate(4deg); opacity: 0.56; }
+    }
+
+    /* Cosmic Jellyfish glowing softly behind the left playlist */
+    .bg-jellyfish {
+      position: absolute;
+      left: clamp(-20px, 3vw, 48px);
+      top: 50%;
+      transform: translateY(-48%);
+      width: clamp(320px, 34vw, 470px);
+      height: auto;
+      opacity: 0.65;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      filter: drop-shadow(0 0 24px rgba(164, 92, 255, 0.5));
+      animation: floatJelly 6.5s ease-in-out infinite;
+    }
+
+    @keyframes floatJelly {
+      0%, 100% { transform: translateY(-48%) rotate(-2deg); }
+      50% { transform: translateY(-53%) rotate(2deg); }
+    }
+
+    /* Floating purple butterflies near the top-right */
+    .decor-butterflies {
+      position: absolute;
+      top: clamp(18px, 4vh, 42px);
+      right: clamp(20px, 4vw, 60px);
+      width: clamp(115px, 13vw, 175px);
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      z-index: 4;
+      filter: drop-shadow(0 0 18px rgba(178, 114, 255, 0.65));
+      animation: flutterFloat 4.8s ease-in-out infinite;
+    }
+
+    @keyframes flutterFloat {
+      0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+      50% { transform: translate(-8px, -12px) rotate(4deg); }
+    }
+
+    /* =========================================
+       3 MUSIC PAGE DECORATIONS
+       ========================================= */
+    /* 1. Glossy 3D purple star (1stars.png) top-left */
+    .decor-single-star {
+      position: absolute;
+      top: clamp(14px, 3vh, 34px);
+      left: clamp(16px, 3vw, 48px);
+      width: clamp(78px, 8.5vw, 120px);
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      z-index: 4;
+      filter: drop-shadow(0 0 18px rgba(186, 124, 255, 0.72));
+      animation: starBob 4.4s ease-in-out infinite;
+    }
+
+    @keyframes starBob {
+      0%, 100% { transform: translateY(0) rotate(-8deg) scale(1); }
+      50% { transform: translateY(-10px) rotate(6deg) scale(1.06); }
+    }
+
+    /* 2. Glossy purple heart cherries (1cher.png) bottom-right */
+    .decor-cherries {
+      position: absolute;
+      bottom: clamp(14px, 2.8vh, 34px);
+      right: clamp(14px, 2.5vw, 44px);
+      width: clamp(92px, 10.5vw, 148px);
+      height: auto;
+      mix-blend-mode: screen;
+      opacity: 0.92;
+      pointer-events: none;
+      user-select: none;
+      z-index: 4;
+      filter: drop-shadow(0 0 16px rgba(184, 120, 255, 0.65));
+      animation: cherrySway 5.2s ease-in-out infinite;
+    }
+
+    @keyframes cherrySway {
+      0%, 100% { transform: rotate(-7deg) translateY(0); }
+      50% { transform: rotate(5deg) translateY(-8px); }
+    }
+
+    /* 3. Cascading 4 chrome purple stars (manystars.png) center-right */
+    .decor-many-stars {
+      position: absolute;
+      top: 60%;
+      left: 44.5%;
+      width: clamp(105px, 11.5vw, 162px);
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      opacity: 0.92;
+      filter: drop-shadow(0 0 20px rgba(176, 110, 255, 0.68));
+      animation: cascadeDrift 6s ease-in-out infinite;
+    }
+
+    @keyframes cascadeDrift {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2.5deg); }
+    }
+
+    .music-layout {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1220px;
+      display: grid;
+      grid-template-columns: minmax(300px, 460px) 1fr;
+      align-items: center;
+      gap: clamp(32px, 5vw, 72px);
+    }
+
+    /* LEFT SIDE: NOW PLAYING + CONTROLS + PLAYLIST (Dark Neon Purple Glass) */
+    .music-left {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: rgba(18, 9, 34, 0.72);
+      border: 1.5px solid rgba(184, 130, 255, 0.42);
+      border-radius: 22px;
+      padding: 24px 22px;
+      backdrop-filter: blur(12px);
+      box-shadow:
+        0 16px 42px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(145, 72, 245, 0.25);
+    }
+
+    .now-playing-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .album-cover {
+      width: 96px;
+      height: 96px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid rgba(208, 168, 255, 0.65);
+      box-shadow: 0 0 18px rgba(158, 86, 255, 0.45);
+      background: #231040;
+    }
+
+    .track-meta {
+      text-align: left;
+      min-width: 0;
+    }
+
+    .track-meta h2 {
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(186, 128, 255, 0.6);
+      line-height: 1.2;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .track-meta p {
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: 1.05rem;
+      color: #cfaeff;
+      font-weight: 500;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(196, 152, 255, 0.28);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .progress-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #c78aff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 10px rgba(192, 122, 255, 0.9);
+      cursor: pointer;
+    }
+
+    .progress-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #c78aff;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 0.82rem;
+      color: #bfa0eb;
+    }
+
+    /* Playback Buttons */
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 4px 6px;
+    }
+
+    .ctrl-icon-btn {
+      background: none;
+      border: none;
+      color: #e6d4ff;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .ctrl-icon-btn:hover {
+      background: rgba(176, 118, 255, 0.22);
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .ctrl-icon-btn.active-toggle {
+      color: #ffffff;
+      background: rgba(158, 86, 255, 0.45);
+      box-shadow: 0 0 12px rgba(168, 96, 255, 0.55);
+    }
+
+    .play-pause-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid rgba(232, 204, 255, 0.65);
+      background: linear-gradient(135deg, #8e44ff 0%, #5c22b8 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(154, 78, 255, 0.65);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .play-pause-btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 30px rgba(182, 114, 255, 0.88);
+    }
+
+    .play-pause-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Playlist */
+    .playlist-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .playlist-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .playlist-list::-webkit-scrollbar-thumb {
+      background: rgba(178, 122, 255, 0.45);
+      border-radius: 999px;
+    }
+
+    .playlist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      text-align: left;
+    }
+
+    .playlist-row:hover {
+      background: rgba(156, 88, 255, 0.22);
+    }
+
+    .playlist-row.active {
+      background: rgba(146, 74, 248, 0.48);
+      border: 1px solid rgba(212, 174, 255, 0.45);
+      box-shadow: 0 0 16px rgba(146, 74, 248, 0.38);
+    }
+
+    .pl-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .pl-title {
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pl-artist {
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: 0.82rem;
+      color: #c8a6f7;
+    }
+
+    .pl-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .pl-duration {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 0.85rem;
+      color: #d9c2fa;
+    }
+
+    .heart-btn {
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      color: #d8bfff;
+      cursor: pointer;
+      line-height: 1;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .heart-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .heart-btn.liked {
+      color: #ff66b8;
+      text-shadow: 0 0 10px rgba(255, 102, 184, 0.7);
+    }
+
+    .audio-hint {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 0.82rem;
+      color: #d7b8ff;
+      text-align: center;
+      min-height: 18px;
+      line-height: 1.4;
+    }
+
+    /* =========================================
+       RIGHT SIDE: SPINNING GLOWING PURPLE STAR CIRCLE + SNOOPY
+       ========================================= */
+    .music-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 440px;
+    }
+
+    .vinyl-stage {
+      position: relative;
+      width: clamp(290px, 37vw, 470px);
+      height: clamp(290px, 37vw, 470px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Outer purple neon halo behind the spinning circle */
+    .vinyl-stage::before {
+      content: "";
+      position: absolute;
+      inset: -22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(156, 76, 255, 0.55) 0%, rgba(114, 42, 214, 0.18) 52%, rgba(4, 2, 8, 0) 74%);
+      filter: blur(14px);
+      z-index: 0;
+    }
+
+    /* Circular disc behind Snoopy — spins continuously */
+    .vinyl-disc-mask {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 1;
+      background: #040208;
+      border: 3px solid rgba(188, 134, 255, 0.55);
+      box-shadow:
+        0 0 36px rgba(154, 74, 255, 0.65),
+        inset 0 0 28px rgba(154, 74, 255, 0.45);
+      animation: spinVinyl 14s linear infinite;
+    }
+
+    /* Speeds up smoothly when music is actively playing */
+    .vinyl-disc-mask.spinning {
+      animation-duration: 6s;
+      box-shadow:
+        0 0 50px rgba(176, 102, 255, 0.85),
+        inset 0 0 36px rgba(176, 102, 255, 0.6);
+    }
+
+    /* Glowing blurred nested purple star inside the spinning circle */
+    .disc-star-glow {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Subtle galaxy CD texture blended on top of the glowing star circle */
+    .vinyl-disc-img {
+      position: absolute;
+      top: 50%;
+      right: -1.6%;
+      height: 104%;
+      width: auto;
+      max-width: none;
+      transform: translateY(-50%);
+      mix-blend-mode: screen;
+      opacity: 0.42;
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Snoopy with purple headphones & vinyl in front of the spinning circle */
+    .snoopy-music-corner {
+      position: absolute;
+      right: clamp(-14px, -1vw, 10px);
+      bottom: clamp(-36px, -3vh, -10px);
+      width: clamp(148px, 16.5vw, 220px);
+      height: auto;
+      z-index: 3;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 0 14px rgba(214, 178, 255, 0.65));
+    }
+
+    .snoopy-music-corner.vibing {
+      animation: snoopyVibe 0.9s ease-in-out infinite;
+    }
+
+    @keyframes snoopyVibe {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    /* Retro "Ok" Button at bottom center */
+    .music-ok-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 158px;
+      padding: 9px 28px;
+      background: #cfcfcf;
+      border: 3px solid #181320;
+      box-shadow:
+        inset 2px 2px 0 #ffffff,
+        inset -2px -2px 0 #8a8a8a,
+        0 0 18px rgba(164, 96, 255, 0.45);
+      color: #16121c;
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 12;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .music-ok-btn:hover {
+      background: #dedede;
+    }
+
+    .music-ok-btn:active {
+      box-shadow:
+        inset 2px 2px 0 #8a8a8a,
+        inset -2px -2px 0 #ffffff;
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    /* =========================================
+       BOUQUET SPECIAL RETRO WINDOW (PURPLE THEME)
+       ========================================= */
+    .bouquet-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 26, 74, 0.42);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 36px 42px 68px;
+      z-index: 26;
+      overflow-y: auto;
+    }
+
+    .bouquet-overlay.active {
+      display: flex;
+    }
+
+    .bouquet-window {
+      position: relative;
+      width: min(920px, 92vw);
+      background: var(--bouquet-frame);
+      padding: 12px 26px 26px 26px;
+      border-top: 3px solid #cca9ff;
+      border-left: 3px solid #cca9ff;
+      border-right: 4px solid var(--bouquet-frame-border);
+      border-bottom: 4px solid var(--bouquet-frame-border);
+      box-shadow: 0 22px 48px rgba(30, 12, 54, 0.48);
+      animation: popupSnap 0.22s ease-out;
+    }
+
+    .bouquet-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      height: 36px;
+      margin-bottom: 10px;
+    }
+
+    .bouquet-ctrl-sq {
+      width: 28px;
+      height: 26px;
+      background: #c4c4c4;
+      border: 2px solid #2d1b44;
+      box-shadow: inset 2px 2px 0 #ededed, inset -2px -2px 0 #8a8a8a;
+      cursor: pointer;
+    }
+
+    .bouquet-ctrl-sq:active {
+      box-shadow: inset 2px 2px 0 #8a8a8a, inset -2px -2px 0 #ededed;
+    }
+
+    .bouquet-inner {
+      background: #ffffff;
+      border-top: 3px solid #2b1a40;
+      border-left: 3px solid #2b1a40;
+      border-right: 2px solid #d9c2fa;
+      border-bottom: 2px solid #d9c2fa;
+      padding: clamp(24px, 3.6vw, 40px) clamp(20px, 3.5vw, 44px);
+      display: grid;
+      grid-template-columns: 0.9fr 1.15fr;
+      align-items: center;
+      gap: clamp(20px, 3.5vw, 42px);
+    }
+
+    .bouquet-left {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bouquet-main-img {
+      width: clamp(210px, 27vw, 310px);
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      image-rendering: pixelated;
+      border-radius: 12px;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .bouquet-notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: left;
+    }
+
+    .bouquet-note-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .solo-flower-icon {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      flex-shrink: 0;
+      image-rendering: pixelated;
+      user-select: none;
+    }
+
+    .bouquet-note-text {
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: clamp(0.98rem, 1.55vw, 1.18rem);
+      line-height: 1.45;
+      color: #181320;
+      font-weight: 500;
+    }
+
+    /* Pixel Snoopy standing at the bottom-left corner */
+    .snoopy-stand {
+      position: absolute;
+      left: -64px;
+      bottom: -24px;
+      width: clamp(115px, 14vw, 155px);
+      height: auto;
+      image-rendering: pixelated;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 8px 14px rgba(24, 10, 46, 0.35));
+      z-index: 4;
+    }
+
+    /* Retro "Ok" Button overlapping bottom-right corner */
+    .bouquet-ok-btn {
+      position: absolute;
+      right: -24px;
+      bottom: -16px;
+      min-width: 162px;
+      padding: 10px 28px;
+      background: #cfcfcf;
+      border: 4px solid #14101a;
+      box-shadow:
+        inset 3px 3px 0 #ffffff,
+        inset -3px -3px 0 #8a8a8a,
+        0 6px 14px rgba(20, 8, 38, 0.35);
+      color: #16121c;
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 5;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .bouquet-ok-btn:hover {
+      background: #dcdcdc;
+    }
+
+    .bouquet-ok-btn:active {
+      box-shadow:
+        inset 3px 3px 0 #8a8a8a,
+        inset -3px -3px 0 #ffffff;
+      transform: translate(2px, 2px);
+    }
+
+    /* =========================================
+       GIFT BOX MODAL
+       ========================================= */
+    .gift-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(66, 44, 96, 0.38);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 25;
+    }
+
+    .gift-modal-overlay.active {
+      display: flex;
+    }
+
+    .gift-modal-window {
+      width: min(520px, 94vw);
+      background: var(--win-purple);
+      padding: 6px 10px 10px 10px;
+      border-top: 2px solid var(--win-purple-light);
+      border-left: 2px solid var(--win-purple-light);
+      border-right: 2px solid var(--win-purple-dark);
+      border-bottom: 2px solid var(--win-purple-dark);
+      box-shadow: 0 18px 42px rgba(34, 16, 56, 0.4);
+      animation: popupSnap 0.22s ease-out;
+    }
+
+    .gift-modal-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 28px;
+      margin-bottom: 6px;
+      padding: 0 4px;
+      color: #ffffff;
+      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .gift-modal-body {
+      background: #fffdfb;
+      border-top: 2px solid #594366;
+      border-left: 2px solid #594366;
+      border-right: 2px solid #e6dcf0;
+      border-bottom: 2px solid #e6dcf0;
+      padding: 28px 26px;
+      text-align: center;
+      color: #2f203d;
+    }
+
+    .gift-modal-body h3 {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.1rem, 5vw, 2.8rem);
+      color: #6b468f;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
+    .gift-modal-body p {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: #3d2c4f;
+      margin-bottom: 20px;
+    }
+
+    .modal-art {
+      width: 118px;
+      height: 118px;
+      object-fit: contain;
+      margin: 0 auto 14px;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Mobile & Tablet Responsive */
+    @media (max-width: 900px) {
+      .home-container {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 32px 20px;
+        gap: 18px;
+      }
+
+      .left-section {
+        align-items: center;
+      }
+
+      .title-wrapper {
+        margin-bottom: 32px;
+      }
+
+      .button-group {
+        justify-content: center;
+        gap: 18px;
+        padding-left: 0;
+      }
+
+      .retro-content {
+        gap: 14px;
+      }
+
+      .warning-icon {
+        width: 62px;
+        height: 58px;
+      }
+
+      .retro-actions {
+        gap: 14px;
+      }
+
+      .retro-btn {
+        min-width: 104px;
+      }
+
+      .gifts-row {
+        gap: 24px;
+      }
+
+      .bouquet-overlay {
+        padding: 24px 16px 40px;
+        align-items: flex-start;
+      }
+
+      .bouquet-window {
+        padding: 10px 14px 20px;
+        margin: auto 0;
+      }
+
+      .bouquet-inner {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 20px 16px 32px;
+      }
+
+      .bouquet-main-img {
+        width: 190px;
+      }
+
+      .solo-flower-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .snoopy-stand {
+        left: -12px;
+        bottom: -24px;
+        width: 92px;
+      }
+
+      .bouquet-ok-btn {
+        right: 10px;
+        bottom: -18px;
+        min-width: 124px;
+        padding: 8px 20px;
+        font-size: 1.05rem;
+      }
+
+      .music-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .music-right {
+        min-height: 310px;
+        order: -1;
+      }
+
+      .vinyl-stage {
+        width: 245px;
+        height: 245px;
+      }
+
+      .snoopy-music-corner {
+        width: 120px;
+        right: 4px;
+        bottom: -12px;
+      }
+
+      .decor-butterflies {
+        width: 95px;
+        top: 12px;
+        right: 12px;
+      }
+
+      .decor-single-star {
+        width: 64px;
+        top: 10px;
+        left: 10px;
+      }
+
+      .decor-cherries {
+        width: 78px;
+        bottom: 66px;
+        right: 10px;
+        left: auto;
+      }
+
+      .decor-many-stars {
+        width: 82px;
+        top: 22%;
+        left: 6%;
+        opacity: 0.72;
+      }
+
+      .bg-jellyfish {
+        width: 260px;
+        opacity: 0.45;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- =========================================
+       PAGE 1: SNOOPY HOME PAGE
+       ========================================= -->
+  <main class="home-container" id="homeView">
+    <section class="left-section">
+      <div class="title-wrapper">
+        <div class="line-one">
+          <span class="serif-word">SNOOPY</span>
+          <span class="script-words">Has a</span>
+        </div>
+        <div class="line-two">
+          <span class="serif-word">SURPRISE</span>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button class="pill-btn" id="openBtn">OPEN</button>
+        <button class="pill-btn" id="ignoreBtn">No</button>
+      </div>
+    </section>
+
+    <section class="right-section">
+      <div class="snoopy-wrapper">
+        <img
+          src="home.png"
+          alt="Snoopy holding his lucky star"
+          class="snoopy-img"
+        />
+      </div>
+    </section>
+  </main>
+
+  <!-- RETRO ERROR POPUPS CONTAINER -->
+  <div class="error-overlay" id="errorOverlay"></div>
+
+  <!-- =========================================
+       PAGE 2: GIFT SELECTION PAGE
+       ========================================= -->
+  <section class="gifts-page" id="giftsView">
+    <button class="home-back-btn" id="backHomeBtn">← Back</button>
+
+    <h1 class="gifts-title">A little something, just for you.</h1>
+    <p class="gifts-subtitle">click any of these gifts</p>
+
+    <div class="gifts-row">
+      <!-- GIFT 1: FLOWER BOUQUET -->
+      <button class="gift-item" id="giftBouquet" aria-label="Open flower bouquet gift">
+        <img src="flower.png" alt="Flower bouquet" class="gift-icon" />
+      </button>
+
+      <!-- GIFT 2: MUSIC PLAYER -->
+      <button class="gift-item" id="giftMusic" aria-label="Open music player gift">
+        <img src="musicplayer.png" alt="Purple music player" class="gift-icon" />
+      </button>
+
+      <!-- GIFT 3: GIFT BOX -->
+      <button class="gift-item" id="giftBox" aria-label="Open birthday gift box">
+        <img src="gift.png" alt="Purple gift box" class="gift-icon" />
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================
+       PAGE 3: FULL-SCREEN MUSIC PLAYER PAGE
+       ========================================= -->
+  <section class="music-page" id="musicView">
+    <!-- Subtle blurred glowing purple star aura in the black background -->
+    <svg class="bg-neon-star" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="bgStarOuterBlur" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="16" />
+        </filter>
+        <filter id="bgStarInnerBlur" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="6" />
+        </filter>
+      </defs>
+      <polygon
+        points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104"
+        fill="#8938ff"
+        filter="url(#bgStarOuterBlur)"
+      />
+      <polygon
+        points="150,74 171,122 224,128 184,163 195,214 150,188 105,214 116,163 76,128 129,122"
+        fill="#040208"
+        filter="url(#bgStarInnerBlur)"
+      />
+      <polygon
+        points="150,98 164,129 198,133 172,155 179,189 150,172 121,189 128,155 102,133 136,129"
+        fill="#d8a6ff"
+        filter="url(#bgStarInnerBlur)"
+      />
+    </svg>
+
+    <!-- Dreamy glowing jellyfish behind the playlist -->
+    <img src="jilipis.png" alt="" class="bg-jellyfish" aria-hidden="true" />
+    <!-- Floating purple butterflies -->
+    <img src="butfly.png" alt="" class="decor-butterflies" aria-hidden="true" />
+    <!-- 3 Glossy Purple Decorations -->
+    <img src="1stars.png" alt="" class="decor-single-star" aria-hidden="true" />
+    <img src="1cher.png" alt="" class="decor-cherries" aria-hidden="true" />
+    <img src="manystars.png" alt="" class="decor-many-stars" aria-hidden="true" />
+
+    <div class="music-layout">
+      <!-- Left: Album, Controls, Playlist -->
+      <div class="music-left">
+        <div class="now-playing-header">
+          <img id="currentCover" src="" alt="Album Cover" class="album-cover" />
+          <div class="track-meta">
+            <h2 id="currentTitle">Cold Feet</h2>
+            <p id="currentArtist">Ridleys</p>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <input type="range" id="progressSlider" class="progress-slider" min="0" max="100" value="0" />
+          <div class="time-row">
+            <span id="currentTimeEl">0:00</span>
+            <span id="durationTimeEl">4:57</span>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <!-- Shuffle -->
+          <button class="ctrl-icon-btn" id="shuffleBtn" aria-label="Shuffle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+          </button>
+
+          <!-- Previous -->
+          <button class="ctrl-icon-btn" id="prevBtn" aria-label="Previous song">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+            </svg>
+          </button>
+
+          <!-- Play / Pause -->
+          <button class="play-pause-btn" id="playPauseBtn" aria-label="Play or pause">
+            <svg id="playIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="pauseIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+            </svg>
+          </button>
+
+          <!-- Next -->
+          <button class="ctrl-icon-btn" id="nextBtn" aria-label="Next song">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+            </svg>
+          </button>
+
+          <!-- Repeat -->
+          <button class="ctrl-icon-btn" id="repeatBtn" aria-label="Repeat">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </button>
+        </div>
+
+        <ul class="playlist-list" id="playlistEl"></ul>
+        <p class="audio-hint" id="audioHint"></p>
+      </div>
+
+      <!-- Right: Spinning Circle with Glowing Purple Nested Star + Snoopy -->
+      <div class="music-right">
+        <div class="vinyl-stage">
+          <div class="vinyl-disc-mask" id="vinylDisc">
+            <!-- Glowing blurred purple nested star inside the spinning circle -->
+            <svg class="disc-star-glow" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <filter id="discStarOuterBlur" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="14" />
+                </filter>
+                <filter id="discStarMidBlur" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="5" />
+                </filter>
+                <filter id="discStarInnerBlur" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4.5" />
+                </filter>
+              </defs>
+              <rect width="300" height="300" fill="#040208" />
+              <!-- Outer glowing purple star halo -->
+              <polygon
+                points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104"
+                fill="#8e3cff"
+                filter="url(#discStarOuterBlur)"
+              />
+              <!-- Dark nested gap ring -->
+              <polygon
+                points="150,72 172,121 225,127 185,163 196,215 150,188 104,215 115,163 75,127 128,121"
+                fill="#040208"
+                filter="url(#discStarMidBlur)"
+              />
+              <!-- Bright lavender inner glowing star -->
+              <polygon
+                points="150,96 164,128 199,132 173,155 180,189 150,172 120,189 127,155 101,132 136,128"
+                fill="#ddaaff"
+                filter="url(#discStarInnerBlur)"
+              />
+            </svg>
+
+            <!-- Blended galaxy disc texture -->
+            <img src="1circle.png" alt="Spinning purple galaxy disc" class="vinyl-disc-img" />
+          </div>
+
+          <img src="insidemusic.png" alt="Snoopy listening to music" class="snoopy-music-corner" id="snoopyMusic" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Retro Ok Button -->
+    <button class="music-ok-btn" id="musicOkBtn">Ok</button>
+
+    <!-- Hidden HTML5 Audio Engine -->
+    <audio id="audioPlayer" preload="metadata"></audio>
+  </section>
+
+  <!-- =========================================
+       BOUQUET SPECIAL POPUP WINDOW (PURPLE)
+       ========================================= -->
+  <div class="bouquet-overlay" id="bouquetOverlay">
+    <div class="bouquet-window">
+      <div class="bouquet-titlebar">
+        <button class="bouquet-ctrl-sq" id="bouquetMinBtn" aria-label="Minimize"></button>
+        <button class="bouquet-ctrl-sq" id="bouquetCloseBtn" aria-label="Close"></button>
+      </div>
+
+      <div class="bouquet-inner">
+        <div class="bouquet-left">
+          <img src="insideflower.png" alt="Pixel flower bouquet" class="bouquet-main-img" />
+        </div>
+
+        <!-- EDIT YOUR 5 BOUQUET MESSAGES HERE -->
+        <ul class="bouquet-notes-list">
+          <li class="bouquet-note-item">
+            <img src="soloflower.png" alt="" class="solo-flower-icon" />
+            <span class="bouquet-note-text">Even from afar, you still find a way into my thoughts</span>
+          </li>
+          <li class="bouquet-note-item">
+            <img src="soloflower.png" alt="" class="solo-flower-icon" />
+            <span class="bouquet-note-text">Every little conversation makes me want to know you more</span>
+          </li>
+          <li class="bouquet-note-item">
+            <img src="soloflower.png" alt="" class="solo-flower-icon" />
+            <span class="bouquet-note-text">I want to appreciate you, even in the smallest ways</span>
+          </li>
+          <li class="bouquet-note-item">
+            <img src="soloflower.png" alt="" class="solo-flower-icon" />
+            <span class="bouquet-note-text">I hope I can become someone who brings happiness to your days</span>
+          </li>
+          <li class="bouquet-note-item">
+            <img src="soloflower.png" alt="" class="solo-flower-icon" />
+            <span class="bouquet-note-text">No matter the distance, I hope you feel how sincere my intentions are</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Pixel Snoopy on bottom-left corner -->
+      <img src="stand.png" alt="Pixel Snoopy" class="snoopy-stand" />
+
+      <!-- Retro Ok button on bottom-right corner -->
+      <button class="bouquet-ok-btn" id="bouquetOkBtn">Ok</button>
+    </div>
+  </div>
+
+  <!-- =========================================
+       GIFT BOX MODAL
+       ========================================= -->
+  <div class="gift-modal-overlay" id="giftModalOverlay">
+    <div class="gift-modal-window">
+      <div class="gift-modal-titlebar">
+        <span id="giftModalBarTitle">GIFT.EXE</span>
+        <button class="win-ctrl-btn" id="closeGiftModal" aria-label="Close">x</button>
+      </div>
+      <div class="gift-modal-body" id="giftModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const homeView = document.getElementById('homeView');
+    const giftsView = document.getElementById('giftsView');
+    const musicView = document.getElementById('musicView');
+    const errorOverlay = document.getElementById('errorOverlay');
+    const openBtn = document.getElementById('openBtn');
+    const ignoreBtn = document.getElementById('ignoreBtn');
+    const backHomeBtn = document.getElementById('backHomeBtn');
+
+    const bouquetOverlay = document.getElementById('bouquetOverlay');
+    const bouquetOkBtn = document.getElementById('bouquetOkBtn');
+    const bouquetCloseBtn = document.getElementById('bouquetCloseBtn');
+    const bouquetMinBtn = document.getElementById('bouquetMinBtn');
+
+    const giftModalOverlay = document.getElementById('giftModalOverlay');
+    const giftModalBarTitle = document.getElementById('giftModalBarTitle');
+    const giftModalBody = document.getElementById('giftModalBody');
+    const closeGiftModal = document.getElementById('closeGiftModal');
+
+    /* =========================================
+       EDIT YOUR PLAYLIST SONGS, ARTISTS & FILES HERE!
+       Put your .mp3 files & album covers in the same folder
+       ========================================= */
+    const defaultCover = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236c3ec7'/%3E%3Cstop offset='100%25' stop-color='%23c496ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23g)'/%3E%3Ccircle cx='60' cy='60' r='34' fill='%23251242' opacity='0.85'/%3E%3Ccircle cx='60' cy='60' r='11' fill='%23d8b8ff'/%3E%3Ccircle cx='60' cy='60' r='4' fill='%23251242'/%3E%3C/svg%3E";
+
+    const playlist = [
+      {
+        title: "Cold Feet",
+        artist: "Ridleys",
+        src: "ColdFeet.mp3",
+        cover: defaultCover, // Replace with e.g. "cover1.jpg"
+        duration: "4:57",
+        liked: true
+      },
+      {
+        title: "Your Song 2",
+        artist: "Artist 2",
+        src: "song2.mp3",
+        cover: defaultCover, // Replace with e.g. "cover2.jpg"
+        duration: "4:12",
+        liked: false
+      },
+      {
+        title: "Your Song 3",
+        artist: "Artist 3",
+        src: "song3.mp3",
+        cover: defaultCover, // Replace with e.g. "cover3.jpg"
+        duration: "3:28",
+        liked: false
+      },
+      {
+        title: "Your Song 4",
+        artist: "Artist 4",
+        src: "song4.mp3",
+        cover: defaultCover, // Replace with e.g. "cover4.jpg"
+        duration: "4:05",
+        liked: false
+      },
+      {
+        title: "Your Song 5",
+        artist: "Artist 5",
+        src: "song5.mp3",
+        cover: defaultCover, // Replace with e.g. "cover5.jpg"
+        duration: "3:50",
+        liked: false
+      }
+    ];
+
+    /* =========================================
+       MUSIC PLAYER ENGINE
+       ========================================= */
+    const audioPlayer = document.getElementById('audioPlayer');
+    const currentCover = document.getElementById('currentCover');
+    const currentTitle = document.getElementById('currentTitle');
+    const currentArtist = document.getElementById('currentArtist');
+    const progressSlider = document.getElementById('progressSlider');
+    const currentTimeEl = document.getElementById('currentTimeEl');
+    const durationTimeEl = document.getElementById('durationTimeEl');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const repeatBtn = document.getElementById('repeatBtn');
+    const playlistEl = document.getElementById('playlistEl');
+    const vinylDisc = document.getElementById('vinylDisc');
+    const snoopyMusic = document.getElementById('snoopyMusic');
+    const musicOkBtn = document.getElementById('musicOkBtn');
+    const audioHint = document.getElementById('audioHint');
+
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+    let isShuffle = false;
+    let isRepeat = false;
+
+    function formatTime(sec) {
+      if (!isFinite(sec)) return "0:00";
+      const mins = Math.floor(sec / 60);
+      const secs = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function renderPlaylist() {
+      playlistEl.innerHTML = '';
+      playlist.forEach((track, idx) => {
+        const li = document.createElement('li');
+        li.className = 'playlist-row' + (idx === currentTrackIndex ? ' active' : '');
+        li.innerHTML = `
+          <div class="pl-info">
+            <span class="pl-title">${track.title}</span>
+            <span class="pl-artist">${track.artist}</span>
+          </div>
+          <div class="pl-right">
+            <span class="pl-duration">${track.duration}</span>
+            <button class="heart-btn ${track.liked ? 'liked' : ''}" aria-label="Like song">
+              ${track.liked ? '♥' : '♡'}
+            </button>
+          </div>
+        `;
+
+        li.addEventListener('click', (e) => {
+          if (e.target.closest('.heart-btn')) return;
+          loadTrack(idx, true);
+        });
+
+        li.querySelector('.heart-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          track.liked = !track.liked;
+          renderPlaylist();
+        });
+
+        playlistEl.appendChild(li);
+      });
+    }
+
+    function setPlayingVisuals(playing) {
+      isPlaying = playing;
+      playIcon.style.display = playing ? 'none' : 'block';
+      pauseIcon.style.display = playing ? 'block' : 'none';
+      vinylDisc.classList.toggle('spinning', playing);
+      snoopyMusic.classList.toggle('vibing', playing);
+    }
+
+    function loadTrack(index, autoPlay = false) {
+      currentTrackIndex = index;
+      const track = playlist[index];
+      currentTitle.textContent = track.title;
+      currentArtist.textContent = track.artist;
+      currentCover.src = track.cover || defaultCover;
+      durationTimeEl.textContent = track.duration;
+      currentTimeEl.textContent = "0:00";
+      progressSlider.value = 0;
+      audioHint.textContent = "";
+
+      audioPlayer.src = encodeURI(track.src);
+      audioPlayer.load();
+      renderPlaylist();
+
+      if (autoPlay) {
+        playTrack();
+      } else {
+        setPlayingVisuals(false);
+      }
+    }
+
+    function playTrack() {
+      audioHint.textContent = "";
+      audioPlayer.play()
+        .then(() => {
+          setPlayingVisuals(true);
+        })
+        .catch((err) => {
+          const fileName = playlist[currentTrackIndex].src;
+          if (err && err.name === "NotSupportedError") {
+            audioHint.textContent = `Cannot load "${fileName}"—verify the file is named ${fileName} in your folder or convert the MP3Juice file to a real MP3 🎵`;
+          } else {
+            audioHint.textContent = `Could not play "${fileName}" (${err ? err.name : 'Error'}) 🎵`;
+          }
+          setPlayingVisuals(false);
+        });
+    }
+
+    function pauseTrack() {
+      audioPlayer.pause();
+      setPlayingVisuals(false);
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        pauseTrack();
+      } else {
+        playTrack();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      const prevIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+      loadTrack(prevIndex, true);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      let nextIndex;
+      if (isShuffle && playlist.length > 1) {
+        do {
+          nextIndex = Math.floor(Math.random() * playlist.length);
+        } while (nextIndex === currentTrackIndex);
+      } else {
+        nextIndex = (currentTrackIndex + 1) % playlist.length;
+      }
+      loadTrack(nextIndex, true);
+    });
+
+    shuffleBtn.addEventListener('click', () => {
+      isShuffle = !isShuffle;
+      shuffleBtn.classList.toggle('active-toggle', isShuffle);
+    });
+
+    repeatBtn.addEventListener('click', () => {
+      isRepeat = !isRepeat;
+      repeatBtn.classList.toggle('active-toggle', isRepeat);
+    });
+
+    audioPlayer.addEventListener('loadedmetadata', () => {
+      const formatted = formatTime(audioPlayer.duration);
+      durationTimeEl.textContent = formatted;
+      playlist[currentTrackIndex].duration = formatted;
+      renderPlaylist();
+    });
+
+    audioPlayer.addEventListener('timeupdate', () => {
+      if (audioPlayer.duration) {
+        progressSlider.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+        currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+      }
+    });
+
+    progressSlider.addEventListener('input', () => {
+      if (audioPlayer.duration) {
+        audioPlayer.currentTime = (progressSlider.value / 100) * audioPlayer.duration;
+      }
+    });
+
+    audioPlayer.addEventListener('ended', () => {
+      if (isRepeat) {
+        audioPlayer.currentTime = 0;
+        playTrack();
+      } else {
+        nextBtn.click();
+      }
+    });
+
+    loadTrack(0, false);
+
+    /* =========================================
+       RETRO ERROR POPUP LOGIC ("No" BUTTON)
+       ========================================= */
+    const popupMessages = [
+      { title: "OOOPS ERROR !", subtitle: "Open it, please" },
+      { title: "OOOPS ERROR !", subtitle: "Pretty please? 🥺" },
+      { title: "SYSTEM ALERT !", subtitle: "Snoopy insists! ⭐" },
+      { title: "NICE TRY !", subtitle: "You can't ignore this 💜" },
+      { title: "OOOPS ERROR !", subtitle: "Just click OPEN!!" }
+    ];
+
+    let popupCount = 0;
+
+    function createRetroWindow(offsetX, offsetY, isBackDecor = false, msgIndex = 0) {
+      const win = document.createElement('div');
+      win.className = 'retro-window';
+      win.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+
+      const msg = popupMessages[msgIndex % popupMessages.length];
+
+      win.innerHTML = `
+        <div class="retro-titlebar">
+          <button class="win-ctrl-btn win-min" aria-label="Minimize">_</button>
+          <button class="win-ctrl-btn win-close" aria-label="Close">×</button>
+        </div>
+        <div class="retro-body">
+          ${isBackDecor ? '' : `
+            <div class="retro-content">
+              <svg class="warning-icon" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path
+                  d="M44 10 C47 5, 53 5, 56 10 L92 75 C95 80, 92 85, 86 85 L14 85 C8 85, 5 80, 8 75 Z"
+                  fill="#fff01f"
+                  stroke="#111111"
+                  stroke-width="6"
+                  stroke-linejoin="round"
+                />
+                <rect x="45.5" y="29" width="9" height="28" rx="4.5" fill="#111111"/>
+                <circle cx="50" cy="69" r="5.5" fill="#111111"/>
+              </svg>
+              <div class="retro-text">
+                <h2>${msg.title}</h2>
+                <p>${msg.subtitle}</p>
+              </div>
+            </div>
+            <div class="retro-actions">
+              <button class="retro-btn btn-start">OPEN</button>
+              <button class="retro-btn btn-ignore">Ignore</button>
+            </div>
+          `}
+        </div>
+      `;
+
+      if (!isBackDecor) {
+        win.querySelector('.btn-start').addEventListener('click', goToGiftsPage);
+        win.querySelector('.btn-ignore').addEventListener('click', spawnNextPopup);
+        win.querySelector('.win-close').addEventListener('click', spawnNextPopup);
+        win.querySelector('.win-min').addEventListener('click', spawnNextPopup);
+      }
+
+      return win;
+    }
+
+    function showInitialErrorPopups() {
+      errorOverlay.innerHTML = '';
+      errorOverlay.classList.add('active');
+      popupCount = 0;
+
+      const backWindow = createRetroWindow(-22, -26, true);
+      const frontWindow = createRetroWindow(12, 12, false, 0);
+
+      errorOverlay.appendChild(backWindow);
+      errorOverlay.appendChild(frontWindow);
+    }
+
+    function spawnNextPopup() {
+      popupCount++;
+
+      const maxSpreadX = Math.min(window.innerWidth * 0.18, 120);
+      const maxSpreadY = Math.min(window.innerHeight * 0.16, 95);
+
+      let offsetX, offsetY;
+      if (popupCount <= 3) {
+        offsetX = 12 + popupCount * 22;
+        offsetY = 12 + popupCount * 22;
+      } else {
+        offsetX = (Math.random() * 2 - 1) * maxSpreadX;
+        offsetY = (Math.random() * 2 - 1) * maxSpreadY;
+      }
+
+      const nextWin = createRetroWindow(offsetX, offsetY, false, popupCount);
+      errorOverlay.appendChild(nextWin);
+    }
+
+    /* =========================================
+       NAVIGATION BETWEEN PAGE 1, PAGE 2 & MUSIC PAGE
+       ========================================= */
+    function goToGiftsPage() {
+      errorOverlay.classList.remove('active');
+      errorOverlay.innerHTML = '';
+      homeView.classList.add('hidden');
+      musicView.classList.remove('active');
+      document.body.classList.remove('music-mode');
+      document.body.classList.add('gifts-mode');
+      giftsView.classList.add('active');
+      launchConfetti();
+    }
+
+    function goToMusicPage() {
+      giftsView.classList.remove('active');
+      document.body.classList.remove('gifts-mode');
+      document.body.classList.add('music-mode');
+      musicView.classList.add('active');
+    }
+
+    function closeMusicPage() {
+      pauseTrack();
+      musicView.classList.remove('active');
+      document.body.classList.remove('music-mode');
+      document.body.classList.add('gifts-mode');
+      giftsView.classList.add('active');
+    }
+
+    function goBackHome() {
+      pauseTrack();
+      closeModal();
+      closeBouquetModal();
+      giftsView.classList.remove('active');
+      musicView.classList.remove('active');
+      document.body.classList.remove('gifts-mode', 'music-mode');
+      homeView.classList.remove('hidden');
+    }
+
+    ignoreBtn.addEventListener('click', showInitialErrorPopups);
+    openBtn.addEventListener('click', goToGiftsPage);
+    backHomeBtn.addEventListener('click', goBackHome);
+    document.getElementById('giftMusic').addEventListener('click', goToMusicPage);
+    musicOkBtn.addEventListener('click', closeMusicPage);
+
+    /* =========================================
+       BOUQUET SPECIAL POPUP LOGIC
+       ========================================= */
+    function openBouquetModal() {
+      bouquetOverlay.classList.add('active');
+    }
+
+    function closeBouquetModal() {
+      bouquetOverlay.classList.remove('active');
+    }
+
+    document.getElementById('giftBouquet').addEventListener('click', openBouquetModal);
+    bouquetOkBtn.addEventListener('click', closeBouquetModal);
+    bouquetCloseBtn.addEventListener('click', closeBouquetModal);
+    bouquetMinBtn.addEventListener('click', closeBouquetModal);
+    bouquetOverlay.addEventListener('click', (e) => {
+      if (e.target === bouquetOverlay) closeBouquetModal();
+    });
+
+    /* =========================================
+       GIFT BOX MODAL
+       ========================================= */
+    function openGiftModal(barTitle, htmlContent) {
+      giftModalBarTitle.textContent = barTitle;
+      giftModalBody.innerHTML = htmlContent;
+      giftModalOverlay.classList.add('active');
+    }
+
+    function closeModal() {
+      giftModalOverlay.classList.remove('active');
+    }
+
+    closeGiftModal.addEventListener('click', closeModal);
+    giftModalOverlay.addEventListener('click', (e) => {
+      if (e.target === giftModalOverlay) closeModal();
+    });
+
+    // GIFT 3: PURPLE GIFT BOX CLICK
+    document.getElementById('giftBox').addEventListener('click', () => {
+      openGiftModal('BIRTHDAY_SURPRISE.TXT 🎁', `
+        <img src="gift.png" alt="Gift Box" class="modal-art" />
+        <h3>Happy Birthday!</h3>
+        <p style="text-align: left; padding: 0 6px;">
+          Dear Birthday Girl,<br><br>
+          Snoopy brought you a lucky star today to remind you how bright, kind, and wonderful you are.
+          Thank you for bringing so much warmth and joy into the world. Wishing you a day filled with
+          laughter, good food, and unforgettable memories! 🌟💜<br><br>
+          — With lots of love
+        </p>
+        <button class="retro-btn" onclick="closeModal()">Keep Gift 💜</button>
+      `);
+    });
+
+    /* =========================================
+       PURPLE & GOLD CONFETTI EFFECT
+       ========================================= */
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let pieces = [];
+    let animFrame;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#a770ef', '#cf8bf3', '#ffe11a', '#ffffff', '#7b3fe4', '#f9a8d4'];
+      pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.6,
+        size: Math.random() * 8 + 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 2.5,
+        speedX: (Math.random() - 0.5) * 2.5,
+        rotation: Math.random() * 360,
+        spin: (Math.random() - 0.5) * 8
+      }));
+
+      cancelAnimationFrame(animFrame);
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let active = false;
+
+      for (const p of pieces) {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rotation += p.spin;
+
+        if (p.y < canvas.height + 20) active = true;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      }
+
+      if (active) {
+        animFrame = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+  </script>
+</body>
+</html>
