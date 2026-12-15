@@ -71,8 +71,13 @@
       overflow: hidden;
     }
 
+    /* Unique cosmic dreamscape for Page 5 (Gift Box Letter) */
     body.letter-mode {
-      background: linear-gradient(180deg, #deb5e8 0%, #c8a4ea 52%, #b999e8 100%);
+      background:
+        radial-gradient(circle at 20% 24%, rgba(168, 85, 255, 0.32) 0%, rgba(12, 5, 26, 0) 54%),
+        radial-gradient(circle at 82% 68%, rgba(132, 66, 245, 0.26) 0%, rgba(12, 5, 26, 0) 58%),
+        linear-gradient(180deg, #090414 0%, #160a2e 52%, #0c051c 100%);
+      background-attachment: fixed;
       overflow-y: auto;
       align-items: stretch;
     }
@@ -628,7 +633,6 @@
       background: rgba(126, 74, 224, 0.88);
     }
 
-    /* Bottom-right cassette tape button on Page 2 */
     .cake-tape-btn {
       position: fixed;
       bottom: 20px;
@@ -1454,10 +1458,11 @@
     }
 
     /* =========================================
-       GIFT BOX LETTER PAGE
+       GIFT BOX LETTER PAGE (PAGE 5)
        ========================================= */
     .letter-page {
       display: none;
+      position: relative;
       flex-direction: column;
       justify-content: space-between;
       width: 100%;
@@ -1468,15 +1473,107 @@
 
     .letter-page.active { display: flex; }
 
+    .l5-star-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .l5-glow-ring {
+      position: fixed;
+      top: 16%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, 92vw);
+      height: min(680px, 92vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(164, 88, 255, 0.24) 0%, rgba(112, 46, 214, 0.08) 52%, rgba(0, 0, 0, 0) 74%);
+      filter: blur(18px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Floating outside the letter box border on wider viewports */
+    .l5-decor {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      z-index: 6;
+    }
+
+    .l5-starcloud-top {
+      top: clamp(16px, 3.5vh, 42px);
+      left: clamp(12px, 2.5vw, 44px);
+      width: clamp(110px, 13vw, 175px);
+      height: auto;
+      filter: drop-shadow(0 0 22px rgba(194, 134, 255, 0.68));
+      animation: floatSnoopy 5.4s ease-in-out infinite;
+    }
+
+    .l5-pachon-top-right {
+      top: clamp(18px, 4vh, 46px);
+      right: clamp(12px, 2.5vw, 44px);
+      width: clamp(105px, 12vw, 165px);
+      height: auto;
+      filter: drop-shadow(0 0 22px rgba(206, 156, 255, 0.72));
+      animation: floatSnoopy 4.6s ease-in-out infinite 0.7s;
+    }
+
+    .l5-butflow-left {
+      top: 46%;
+      left: clamp(10px, 2vw, 38px);
+      width: clamp(95px, 11vw, 150px);
+      height: auto;
+      filter: drop-shadow(0 0 20px rgba(196, 136, 255, 0.68));
+      animation: cherrySway 5.8s ease-in-out infinite;
+    }
+
+    .l5-pirl-right {
+      top: 48%;
+      right: clamp(10px, 2vw, 38px);
+      width: clamp(95px, 11vw, 150px);
+      height: auto;
+      filter: drop-shadow(0 0 22px rgba(196, 136, 255, 0.72));
+      animation: floatSnoopy 5.2s ease-in-out infinite 1.1s;
+    }
+
+    .l5-purflo-bottom-left {
+      bottom: clamp(72px, 10vh, 118px);
+      left: clamp(14px, 2.5vw, 46px);
+      width: clamp(90px, 10.5vw, 145px);
+      height: auto;
+      filter: drop-shadow(0 0 18px rgba(190, 128, 255, 0.68));
+      animation: starBob 4.9s ease-in-out infinite 0.4s;
+    }
+
+    .l5-balldog-bottom-right {
+      bottom: clamp(72px, 10vh, 118px);
+      right: clamp(14px, 2.5vw, 46px);
+      width: clamp(95px, 11vw, 152px);
+      height: auto;
+      filter: drop-shadow(0 0 20px rgba(194, 134, 255, 0.72));
+      animation: whaleSwim 5.6s ease-in-out infinite 0.9s;
+    }
+
     .letter-upper {
+      position: relative;
       flex: 1;
       width: 100%;
       max-width: 780px;
-      margin: 0 auto;
-      padding: clamp(32px, 5vh, 56px) 28px clamp(36px, 5vh, 56px);
+      margin: clamp(24px, 4vh, 44px) auto clamp(28px, 4vh, 44px);
+      padding: clamp(32px, 5vh, 52px) clamp(24px, 4vw, 44px);
       display: flex;
       flex-direction: column;
       align-items: center;
+      background: rgba(20, 10, 42, 0.76);
+      border: 1.5px solid rgba(194, 142, 255, 0.42);
+      border-radius: 26px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72), 0 0 34px rgba(148, 76, 255, 0.25);
+      z-index: 4;
     }
 
     .chibi-illustration {
@@ -1486,7 +1583,7 @@
       object-fit: contain;
       margin-bottom: 28px;
       image-rendering: pixelated;
-      filter: drop-shadow(0 12px 20px rgba(72, 34, 112, 0.2));
+      filter: drop-shadow(0 0 22px rgba(196, 138, 255, 0.62));
       animation: floatSnoopy 4s ease-in-out infinite;
       user-select: none;
       -webkit-user-drag: none;
@@ -1501,27 +1598,30 @@
       font-family: 'Pixelify Sans', 'Courier New', monospace;
       font-size: clamp(1rem, 1.55vw, 1.14rem);
       line-height: 1.65;
-      color: #21162e;
+      color: #f3e8ff;
       font-weight: 500;
     }
 
     .letter-footer-band {
+      position: relative;
       width: 100%;
-      background: #8b68a8;
-      padding: 36px 24px 48px;
+      background: linear-gradient(180deg, rgba(44, 20, 86, 0.88) 0%, rgba(22, 9, 46, 0.96) 100%);
+      border-top: 1.5px solid rgba(194, 142, 255, 0.38);
+      padding: 36px 24px 52px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      box-shadow: 0 -6px 24px rgba(56, 28, 84, 0.16);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
+      z-index: 4;
     }
 
     .envelope-teaser {
       font-family: 'Pixelify Sans', 'Courier New', monospace;
       font-size: clamp(0.95rem, 1.5vw, 1.08rem);
       line-height: 1.5;
-      color: #ffffff;
+      color: #ebd6ff;
       margin-bottom: 20px;
       letter-spacing: 0.02em;
     }
@@ -1540,16 +1640,19 @@
 
     .envelope-btn:hover {
       transform: translateY(-5px) scale(1.06);
-      filter: drop-shadow(0 10px 18px rgba(42, 16, 68, 0.35));
+      filter: drop-shadow(0 10px 22px rgba(176, 108, 255, 0.55));
     }
 
     .envelope-btn:active { transform: scale(0.97); }
 
-    .pixel-envelope-svg {
-      width: clamp(150px, 18vw, 188px);
+    .lettersec-img {
+      width: clamp(140px, 17vw, 185px);
       height: auto;
       display: block;
-      image-rendering: pixelated;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+      filter: drop-shadow(0 0 18px rgba(196, 134, 255, 0.65));
     }
 
     .envelope-caption {
@@ -1788,13 +1891,13 @@
     }
 
     /* =========================================
-       ENVELOPE SECRET MODAL
+       ENVELOPE SECRET MODAL & FLOATING OUTSIDE CHARMS
        ========================================= */
     .gift-modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(66, 44, 96, 0.42);
-      backdrop-filter: blur(4px);
+      background: rgba(8, 3, 18, 0.72);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1804,15 +1907,63 @@
 
     .gift-modal-overlay.active { display: flex; }
 
+    /* Only visible when secret envelope modal is open, positioned outside the popup box */
+    .secret-outside-charm {
+      position: fixed;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      z-index: 29;
+    }
+
+    /* Top-Left Red Circle */
+    .secret-outside-tl {
+      top: clamp(70px, 13vh, 145px);
+      left: clamp(70px, 13vw, 210px);
+      width: clamp(92px, 10.5vw, 132px);
+      filter: drop-shadow(0 0 18px rgba(196, 134, 255, 0.78));
+      animation: floatSnoopy 3.8s ease-in-out infinite;
+    }
+
+    /* Bottom-Left Red Circle */
+    .secret-outside-bl {
+      bottom: clamp(95px, 18vh, 195px);
+      left: clamp(95px, 16vw, 255px);
+      width: clamp(78px, 9vw, 112px);
+      filter: drop-shadow(0 0 16px rgba(212, 162, 255, 0.74));
+      animation: starBob 4.3s ease-in-out infinite 0.3s;
+    }
+
+    /* Top-Right Red Circle */
+    .secret-outside-tr {
+      top: clamp(90px, 16vh, 175px);
+      right: clamp(75px, 14vw, 225px);
+      width: clamp(88px, 10vw, 126px);
+      filter: drop-shadow(0 0 18px rgba(206, 148, 255, 0.78));
+      animation: floatSnoopy 4.1s ease-in-out infinite 0.5s;
+    }
+
+    /* Bottom-Right Red Circle */
+    .secret-outside-br {
+      bottom: clamp(85px, 16vh, 180px);
+      right: clamp(85px, 15vw, 240px);
+      width: clamp(82px, 9.5vw, 116px);
+      filter: drop-shadow(0 0 16px rgba(192, 132, 255, 0.74));
+      animation: cherrySway 4.6s ease-in-out infinite 0.2s;
+    }
+
     .gift-modal-window {
-      width: min(500px, 94vw);
-      background: var(--win-purple);
+      position: relative;
+      z-index: 30;
+      width: min(540px, 94vw);
+      background: linear-gradient(145deg, #6538a8 0%, #3d1c6e 100%);
       padding: 6px 10px 10px 10px;
-      border-top: 2px solid var(--win-purple-light);
-      border-left: 2px solid var(--win-purple-light);
-      border-right: 2px solid var(--win-purple-dark);
-      border-bottom: 2px solid var(--win-purple-dark);
-      box-shadow: 0 18px 42px rgba(34, 16, 56, 0.45);
+      border-top: 2px solid #b584ff;
+      border-left: 2px solid #b584ff;
+      border-right: 2px solid #1b0a36;
+      border-bottom: 2px solid #1b0a36;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78), 0 0 28px rgba(154, 78, 255, 0.45);
       animation: popupSnap 0.22s ease-out;
     }
 
@@ -1830,21 +1981,22 @@
     }
 
     .gift-modal-body {
-      background: #fffdfb;
-      border-top: 2px solid #594366;
-      border-left: 2px solid #594366;
-      border-right: 2px solid #e6dcf0;
-      border-bottom: 2px solid #e6dcf0;
-      padding: 28px 26px;
+      background: radial-gradient(circle at 50% 18%, #261248 0%, #15082c 72%, #0e0420 100%);
+      border-top: 2px solid #140729;
+      border-left: 2px solid #140729;
+      border-right: 2px solid #8a56d6;
+      border-bottom: 2px solid #8a56d6;
+      padding: 32px 26px 26px;
       text-align: center;
-      color: #2f203d;
+      color: #f3e8ff;
     }
 
     .gift-modal-body h3 {
       font-family: 'Alex Brush', cursive;
-      font-size: clamp(2.1rem, 5vw, 2.8rem);
-      color: #6b468f;
-      margin-bottom: 12px;
+      font-size: clamp(2.2rem, 5.2vw, 3rem);
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(192, 132, 255, 0.75);
+      margin-bottom: 14px;
       font-weight: 400;
     }
 
@@ -1852,7 +2004,7 @@
       font-family: 'Pixelify Sans', 'Courier New', monospace;
       font-size: 0.98rem;
       line-height: 1.7;
-      color: #3d2c4f;
+      color: #ead8ff;
       margin-bottom: 20px;
     }
 
@@ -1862,7 +2014,15 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 30;
+      z-index: 32;
+    }
+
+    /* Hide floating side ornaments on narrow screens so they never crowd cards */
+    @media (max-width: 1120px) {
+      .l5-decor,
+      .secret-outside-charm {
+        display: none;
+      }
     }
 
     /* =========================================
@@ -1974,7 +2134,7 @@
       .decor-cherries { width: 78px; bottom: 66px; right: 10px; left: auto; }
       .decor-many-stars { width: 82px; top: 22%; left: 6%; opacity: 0.72; }
       .bg-jellyfish { width: 260px; opacity: 0.45; }
-      .letter-upper { padding: 28px 20px 32px; }
+      .letter-upper { padding: 28px 20px 32px; margin: 18px 14px 24px; }
       .letter-footer-band { padding: 30px 18px 68px; }
     }
   </style>
@@ -2107,7 +2267,7 @@
     <button class="home-back-btn" id="backHomeBtn">← Back</button>
 
     <img src="3stars.png" alt="" class="g3-3stars-left" aria-hidden="true" />
-    <img src="rihart.jpg" alt="" class="g3-heart" aria-hidden="true" />
+    <img src="rihart.png" alt="" class="g3-heart" aria-hidden="true" />
     <img src="whales.png" alt="" class="g3-whale" aria-hidden="true" />
     <img src="3stars.png" alt="" class="g3-3stars-right" aria-hidden="true" />
 
@@ -2244,6 +2404,17 @@
 
   <!-- PAGE 5: BIRTHDAY LETTER & ENVELOPE -->
   <section class="letter-page" id="letterView">
+    <canvas class="l5-star-canvas" id="letterStarCanvas" aria-hidden="true"></canvas>
+    <div class="l5-glow-ring" aria-hidden="true"></div>
+
+    <!-- Floating outside the letter box border -->
+    <img src="starcloud.png" alt="" class="l5-decor l5-starcloud-top" aria-hidden="true" />
+    <img src="pachon.png" alt="" class="l5-decor l5-pachon-top-right" id="pachonDecorImg" aria-hidden="true" />
+    <img src="butflow.png" alt="" class="l5-decor l5-butflow-left" aria-hidden="true" />
+    <img src="pirl.png" alt="" class="l5-decor l5-pirl-right" aria-hidden="true" />
+    <img src="balldog.png" alt="" class="l5-decor l5-purflo-bottom-left" aria-hidden="true" />
+    <img src="purflo.png" alt="" class="l5-decor l5-balldog-bottom-right" aria-hidden="true" />
+
     <button class="home-back-btn" id="backFromLetterBtn">← Back</button>
 
     <div class="letter-upper">
@@ -2260,23 +2431,7 @@
     <footer class="letter-footer-band">
       <p class="envelope-teaser">wait, don't just leave yet<br>i still have a little more surprises for you</p>
       <button class="envelope-btn" id="openEnvelopeBtn" aria-label="Click the envelope">
-        <svg class="pixel-envelope-svg" viewBox="0 0 36 24" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="36" height="24" fill="#f7b2c4"/>
-          <polygon points="0,0 18,13 36,0" fill="#eba0b5"/>
-          <polygon points="0,24 14,12 22,12 36,24" fill="#f2a7bc"/>
-          <line x1="1" y1="1" x2="14" y2="11" stroke="#fcd0dc" stroke-width="1.2"/>
-          <line x1="35" y1="1" x2="22" y2="11" stroke="#fcd0dc" stroke-width="1.2"/>
-          <line x1="1" y1="23" x2="13" y2="13" stroke="#fcd0dc" stroke-width="1.2"/>
-          <line x1="35" y1="23" x2="23" y2="13" stroke="#fcd0dc" stroke-width="1.2"/>
-          <rect x="3" y="6" width="2" height="7" fill="#ffffff"/>
-          <rect x="3" y="15" width="2" height="2" fill="#ffffff"/>
-          <rect x="14" y="8" width="3" height="2" fill="#e6192e"/>
-          <rect x="19" y="8" width="3" height="2" fill="#e6192e"/>
-          <rect x="13" y="10" width="10" height="3" fill="#e6192e"/>
-          <rect x="14" y="13" width="8" height="2" fill="#e6192e"/>
-          <rect x="16" y="15" width="4" height="2" fill="#e6192e"/>
-          <rect x="17" y="17" width="2" height="1" fill="#e6192e"/>
-        </svg>
+        <img src="lettersec.png" alt="Secret birthday envelope" class="lettersec-img" id="letterSecImg" />
         <span class="envelope-caption">click the envelope</span>
       </button>
     </footer>
@@ -2336,6 +2491,12 @@
 
   <!-- ENVELOPE SECRET MODAL -->
   <div class="gift-modal-overlay" id="giftModalOverlay">
+    <!-- Floating outside the popup window (only appears when secret envelope is open) -->
+    <img src="koromi.png" alt="" class="secret-outside-charm secret-outside-tl" aria-hidden="true" />
+    <img src="2bell.png" alt="" class="secret-outside-charm secret-outside-bl" aria-hidden="true" />
+    <img src="flower9.png" alt="" class="secret-outside-charm secret-outside-tr" id="secretFlower9Img" aria-hidden="true" />
+    <img src="purflo_2.png" alt="" class="secret-outside-charm secret-outside-br" aria-hidden="true" />
+
     <div class="gift-modal-window">
       <div class="gift-modal-titlebar">
         <span id="giftModalBarTitle">SECRET_NOTE.EXE</span>
@@ -2407,7 +2568,6 @@
           }
         })
         .catch(() => {
-          // If browser blocks immediate autoplay before user gesture, retry on first click/key on Page 2
           const unlockOnce = () => {
             if (document.body.classList.contains('cake-mode')) {
               birthdaySongAudio.loop = true;
@@ -2441,19 +2601,18 @@
     });
 
     /* =========================================
-       REMOVE BLACK BACKGROUND FROM 1cat.jpg
+       REMOVE BLACK BACKGROUND FROM DARK IMAGES
        ========================================= */
-    (function makeCatTransparent() {
-      const catImg = document.getElementById('catTopperImg');
-      if (!catImg) return;
+    function stripDarkBackgroundFromElement(img) {
+      if (!img) return;
       const process = () => {
         try {
           const c = document.createElement('canvas');
-          c.width = catImg.naturalWidth;
-          c.height = catImg.naturalHeight;
+          c.width = img.naturalWidth;
+          c.height = img.naturalHeight;
           if (!c.width || !c.height) return;
           const ctx = c.getContext('2d');
-          ctx.drawImage(catImg, 0, 0);
+          ctx.drawImage(img, 0, 0);
           const imgData = ctx.getImageData(0, 0, c.width, c.height);
           const data = imgData.data;
           for (let i = 0; i < data.length; i += 4) {
@@ -2466,14 +2625,23 @@
             }
           }
           ctx.putImageData(imgData, 0, 0);
-          catImg.src = c.toDataURL('image/png');
+          img.src = c.toDataURL('image/png');
         } catch (e) {
-          catImg.style.mixBlendMode = 'lighten';
+          img.style.mixBlendMode = 'lighten';
         }
       };
-      if (catImg.complete) process();
-      else catImg.addEventListener('load', process, { once: true });
-    })();
+      if (img.complete && img.naturalWidth > 0) process();
+      else img.addEventListener('load', process, { once: true });
+    }
+
+    function stripDarkBackground(imgId) {
+      stripDarkBackgroundFromElement(document.getElementById(imgId));
+    }
+
+    stripDarkBackground('catTopperImg');
+    stripDarkBackground('pachonDecorImg');
+    stripDarkBackground('letterSecImg');
+    stripDarkBackground('secretFlower9Img');
 
     /* =========================================
        RENDER SPARKLER CANDLES ON CAKE
@@ -2577,6 +2745,13 @@
       colorRgb: '218, 176, 255',
       allowSparkles: true,
       modeClasses: ['gifts-mode', 'music-mode']
+    });
+
+    const letterStars = createStarfield('letterStarCanvas', {
+      count: 115,
+      colorRgb: '226, 188, 255',
+      allowSparkles: true,
+      modeClasses: ['letter-mode']
     });
 
     /* =========================================
@@ -2928,6 +3103,7 @@
     function goToLetterPage() {
       stopBirthdaySong();
       showPage('letter', 'letter-mode', true);
+      letterStars.start();
     }
 
     function goBackHome() {
