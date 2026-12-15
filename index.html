@@ -449,7 +449,6 @@
       display: block;
     }
 
-    /* Note: No transform/animation on .cake-page itself so position:fixed children stay locked to viewport corners */
     .cake-page {
       display: none;
       flex-direction: column;
@@ -2108,12 +2107,12 @@
     <button class="home-back-btn" id="backHomeBtn">← Back</button>
 
     <img src="3stars.png" alt="" class="g3-3stars-left" aria-hidden="true" />
-    <img src="rihart.png" alt="" class="g3-heart" aria-hidden="true" />
+    <img src="rihart.jpg" alt="" class="g3-heart" aria-hidden="true" />
     <img src="whales.png" alt="" class="g3-whale" aria-hidden="true" />
     <img src="3stars.png" alt="" class="g3-3stars-right" aria-hidden="true" />
 
     <div class="gifts-header-3d" id="giftsHeader3D">
-      <img src="1cat.png" alt="Cosmic purple cat" class="cat-topper" id="catTopperImg" />
+      <img src="1cat.jpg" alt="Cosmic purple cat" class="cat-topper" id="catTopperImg" />
 
       <div class="title-star-cluster">
         <h1 class="gifts-title">A little something, just for you.</h1>
@@ -2390,15 +2389,45 @@
        PAGE 2 CASSETTE TAPE (HAPPYBIRTHDAY SONG)
        ========================================= */
     function stopBirthdaySong() {
+      birthdaySongAudio.loop = false;
       birthdaySongAudio.pause();
       birthdaySongAudio.currentTime = 0;
       cakeTapeBtn.classList.remove('playing');
     }
 
+    function startBirthdaySongOnPage2() {
+      birthdaySongAudio.loop = true;
+      birthdaySongAudio.currentTime = 0;
+      birthdaySongAudio.play()
+        .then(() => {
+          if (document.body.classList.contains('cake-mode')) {
+            cakeTapeBtn.classList.add('playing');
+          } else {
+            stopBirthdaySong();
+          }
+        })
+        .catch(() => {
+          // If browser blocks immediate autoplay before user gesture, retry on first click/key on Page 2
+          const unlockOnce = () => {
+            if (document.body.classList.contains('cake-mode')) {
+              birthdaySongAudio.loop = true;
+              birthdaySongAudio.play()
+                .then(() => cakeTapeBtn.classList.add('playing'))
+                .catch(() => {});
+            }
+            window.removeEventListener('pointerdown', unlockOnce);
+            window.removeEventListener('keydown', unlockOnce);
+          };
+          window.addEventListener('pointerdown', unlockOnce, { once: true });
+          window.addEventListener('keydown', unlockOnce, { once: true });
+        });
+    }
+
     cakeTapeBtn.addEventListener('click', () => {
       if (!birthdaySongAudio.paused) {
         stopBirthdaySong();
-      } else {
+      } else if (document.body.classList.contains('cake-mode')) {
+        birthdaySongAudio.loop = true;
         birthdaySongAudio.play()
           .then(() => cakeTapeBtn.classList.add('playing'))
           .catch(() => cakeTapeBtn.classList.remove('playing'));
@@ -2406,7 +2435,9 @@
     });
 
     birthdaySongAudio.addEventListener('ended', () => {
-      cakeTapeBtn.classList.remove('playing');
+      if (!document.body.classList.contains('cake-mode')) {
+        stopBirthdaySong();
+      }
     });
 
     /* =========================================
@@ -2863,6 +2894,7 @@
     function goToCakePage() {
       showPage('cake', 'cake-mode', true);
       cakeStars.start();
+      startBirthdaySongOnPage2();
       launchConfetti();
     }
 
@@ -2880,6 +2912,7 @@
         );
         return;
       }
+      stopBirthdaySong();
       showPage('gifts', 'gifts-mode');
       cosmicStars.start();
       startGiftsParallax();
@@ -2887,11 +2920,13 @@
     }
 
     function goToMusicPage() {
+      stopBirthdaySong();
       showPage('music', 'music-mode');
       cosmicStars.start();
     }
 
     function goToLetterPage() {
+      stopBirthdaySong();
       showPage('letter', 'letter-mode', true);
     }
 
