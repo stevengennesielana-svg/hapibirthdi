@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday!!💜</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Montserrat:wght@600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Montserrat:wght@600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* =========================================
-       RESET & THEME VARIABLES
-       ========================================= */
+    /* ==========================================================================
+       1. RESET & THEME VARIABLES
+       ========================================================================== */
     * {
       margin: 0;
       padding: 0;
@@ -29,8 +29,6 @@
       --win-purple: #7d5b8e;
       --win-purple-dark: #5c406b;
       --win-purple-light: #9b79ad;
-      --bouquet-frame: #5e349e;
-      --bouquet-frame-border: #230f42;
     }
 
     body {
@@ -40,6 +38,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+      font-family: 'Montserrat', sans-serif;
+      transition: background 0.5s ease;
       background: radial-gradient(
         ellipse at 48% 50%,
         var(--bg-center) 0%,
@@ -47,9 +48,6 @@
         var(--bg-mid) 60%,
         var(--bg-edge) 100%
       );
-      font-family: 'Montserrat', sans-serif;
-      position: relative;
-      transition: background 0.5s ease;
     }
 
     body.cake-mode {
@@ -68,7 +66,6 @@
       overflow: hidden;
     }
 
-    /* Unique cosmic dreamscape for Page 5 (Gift Box Letter) */
     body.letter-mode {
       background:
         radial-gradient(circle at 20% 24%, rgba(168, 85, 255, 0.32) 0%, rgba(12, 5, 26, 0) 54%),
@@ -79,9 +76,9 @@
       align-items: stretch;
     }
 
-    /* =========================================
-       SHARED ANIMATIONS & CONTROLS
-       ========================================= */
+    /* ==========================================================================
+       2. KEYFRAMES & SHARED UI COMPONENTS
+       ========================================================================== */
     @keyframes floatSnoopy {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
@@ -95,6 +92,91 @@
     @keyframes popupSnap {
       0% { opacity: 0; transform: scale(0.92); }
       100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes sparklePop {
+      0% { transform: translateX(-50%) scale(0.84) rotate(-12deg); opacity: 0.85; }
+      100% { transform: translateX(-50%) scale(1.22) rotate(14deg); opacity: 1; }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.95; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -34px) scale(1.45); }
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes tapePulse {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.06) rotate(2deg); }
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { transform: scale(1) rotate(-6deg); opacity: 0.45; }
+      50% { transform: scale(1.08) rotate(5deg); opacity: 0.75; }
+    }
+
+    @keyframes whaleSwim {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+
+    @keyframes heartFloat {
+      0%, 100% { transform: translateY(0px) rotate(5deg) scale(1); }
+      50% { transform: translateY(-11px) rotate(-4deg) scale(1.06); }
+    }
+
+    @keyframes starBob {
+      0%, 100% { transform: translateY(0) rotate(-8deg) scale(1); }
+      50% { transform: translateY(-10px) rotate(6deg) scale(1.06); }
+    }
+
+    @keyframes starBobMirror {
+      0%, 100% { transform: scaleX(-1) translateY(0) rotate(-6deg); }
+      50% { transform: scaleX(-1) translateY(-10px) rotate(6deg); }
+    }
+
+    @keyframes catLounge {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-5px) rotate(1deg); }
+    }
+
+    @keyframes starTilt3D {
+      0%, 100% { transform: rotate(-10deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.08); }
+    }
+
+    @keyframes floatJelly {
+      0%, 100% { transform: translateY(-48%) rotate(-2deg); }
+      50% { transform: translateY(-53%) rotate(2deg); }
+    }
+
+    @keyframes flutterFloat {
+      0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+      50% { transform: translate(-8px, -12px) rotate(4deg); }
+    }
+
+    @keyframes cherrySway {
+      0%, 100% { transform: rotate(-7deg) translateY(0); }
+      50% { transform: rotate(5deg) translateY(-8px); }
+    }
+
+    @keyframes cascadeDrift {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2.5deg); }
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes snoopyVibe {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
     }
 
     .pill-btn {
@@ -111,18 +193,14 @@
       text-transform: uppercase;
       cursor: pointer;
       backdrop-filter: blur(6px);
-      box-shadow:
-        0 6px 18px rgba(108, 56, 204, 0.22),
-        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 18px rgba(108, 56, 204, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.45);
       transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
     }
 
     .pill-btn:hover {
       background: var(--btn-hover);
       transform: translateY(-3px) scale(1.04);
-      box-shadow:
-        0 10px 24px rgba(108, 56, 204, 0.34),
-        inset 0 1px 3px rgba(255, 255, 255, 0.6);
+      box-shadow: 0 10px 24px rgba(108, 56, 204, 0.34), inset 0 1px 3px rgba(255, 255, 255, 0.6);
     }
 
     .pill-btn:active {
@@ -133,8 +211,6 @@
       position: fixed;
       bottom: 22px;
       left: 22px;
-      right: auto;
-      top: auto;
       padding: 9px 20px;
       border-radius: 999px;
       border: 1.5px solid rgba(255, 255, 255, 0.35);
@@ -155,9 +231,18 @@
       transform: translateY(-2px);
     }
 
-    /* =========================================
-       PAGE 1: HOME LAYOUT
-       ========================================= */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 32;
+    }
+
+    /* ==========================================================================
+       3. PAGE 1: HOME & RETRO ERROR POPUPS
+       ========================================================================== */
     .home-container {
       width: 100%;
       max-width: 1120px;
@@ -249,9 +334,7 @@
       filter: drop-shadow(0 16px 26px rgba(90, 42, 168, 0.22));
     }
 
-    /* =========================================
-       RETRO PURPLE ERROR POPUP WINDOWS
-       ========================================= */
+    /* Retro Error Overlay */
     .error-overlay {
       position: fixed;
       inset: 0;
@@ -271,7 +354,7 @@
       position: absolute;
       width: min(430px, 88vw);
       background: var(--win-purple);
-      padding: 6px 10px 10px 10px;
+      padding: 6px 10px 10px;
       border-top: 2px solid var(--win-purple-light);
       border-left: 2px solid var(--win-purple-light);
       border-right: 2px solid var(--win-purple-dark);
@@ -397,9 +480,9 @@
       transform: translate(1px, 1px);
     }
 
-    /* =========================================
-       2ND PAGE: 3D BACKGROUND & CAKE WISH
-       ========================================= */
+    /* ==========================================================================
+       4. PAGE 2: CAKE & MAKE A WISH
+       ========================================================================== */
     .cake-3d-stage {
       position: fixed;
       inset: 0;
@@ -437,12 +520,7 @@
       filter: saturate(1.25) contrast(1.05);
     }
 
-    .full-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
+    .full-canvas,
     .cake-clouds-svg {
       position: absolute;
       inset: 0;
@@ -534,11 +612,6 @@
       animation: sparklePop 0.65s infinite alternate;
     }
 
-    @keyframes sparklePop {
-      0% { transform: translateX(-50%) scale(0.84) rotate(-12deg); opacity: 0.85; }
-      100% { transform: translateX(-50%) scale(1.22) rotate(14deg); opacity: 1; }
-    }
-
     .wish-smoke {
       position: absolute;
       top: -24px;
@@ -550,15 +623,9 @@
     }
 
     .sparklers-row.blown-out .spark-burst { display: none; }
-
     .sparklers-row.blown-out .wish-smoke {
       opacity: 1;
       animation: smokeRise 1.6s ease-out forwards;
-    }
-
-    @keyframes smokeRise {
-      0% { opacity: 0.95; transform: translate(-50%, 0) scale(0.8); }
-      100% { opacity: 0; transform: translate(-50%, -34px) scale(1.45); }
     }
 
     .cake-img-slot {
@@ -620,11 +687,6 @@
       animation: pulseBadge 1.8s ease-in-out infinite;
     }
 
-    @keyframes pulseBadge {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-
     .to-gifts-btn:hover {
       transform: translateY(-2px);
       background: rgba(126, 74, 224, 0.88);
@@ -650,9 +712,7 @@
       filter: drop-shadow(0 0 18px rgba(196, 134, 255, 0.85));
     }
 
-    .cake-tape-btn:active {
-      transform: scale(0.96);
-    }
+    .cake-tape-btn:active { transform: scale(0.96); }
 
     .cake-tape-img {
       width: clamp(115px, 14vw, 165px);
@@ -670,14 +730,9 @@
       filter: drop-shadow(0 0 22px rgba(212, 162, 255, 0.95));
     }
 
-    @keyframes tapePulse {
-      0%, 100% { transform: scale(1) rotate(-2deg); }
-      50% { transform: scale(1.06) rotate(2deg); }
-    }
-
-    /* =========================================
-       SHARED COSMIC BACKDROP (GIFTS & MUSIC)
-       ========================================= */
+    /* ==========================================================================
+       5. SHARED COSMIC BACKDROP (PAGES 3 & 4)
+       ========================================================================== */
     .cosmic-backdrop {
       position: fixed;
       inset: 0;
@@ -742,14 +797,9 @@
       animation: pulseAura 8s ease-in-out infinite 0.5s;
     }
 
-    @keyframes pulseAura {
-      0%, 100% { transform: scale(1) rotate(-6deg); opacity: 0.45; }
-      50% { transform: scale(1.08) rotate(5deg); opacity: 0.75; }
-    }
-
-    /* =========================================
-       GIFTS PAGE (PAGE 3)
-       ========================================= */
+    /* ==========================================================================
+       6. PAGE 3: GIFTS SELECTION
+       ========================================================================== */
     .gifts-page {
       display: none;
       position: relative;
@@ -782,11 +832,6 @@
       animation: whaleSwim 6.2s ease-in-out infinite;
     }
 
-    @keyframes whaleSwim {
-      0%, 100% { transform: translateY(0px) rotate(-3deg); }
-      50% { transform: translateY(-14px) rotate(3deg); }
-    }
-
     .g3-heart {
       position: fixed;
       top: clamp(18px, 4.5vh, 48px);
@@ -800,11 +845,6 @@
       z-index: 2;
       filter: drop-shadow(0 0 20px rgba(188, 122, 255, 0.75));
       animation: heartFloat 4.6s ease-in-out infinite;
-    }
-
-    @keyframes heartFloat {
-      0%, 100% { transform: translateY(0px) rotate(5deg) scale(1); }
-      50% { transform: translateY(-11px) rotate(-4deg) scale(1.06); }
     }
 
     .g3-3stars-left {
@@ -836,11 +876,6 @@
       animation: starBobMirror 5.6s ease-in-out infinite 0.8s;
     }
 
-    @keyframes starBobMirror {
-      0%, 100% { transform: scaleX(-1) translateY(0) rotate(-6deg); }
-      50% { transform: scaleX(-1) translateY(-10px) rotate(6deg); }
-    }
-
     .gifts-header-3d {
       position: relative;
       display: inline-flex;
@@ -863,11 +898,6 @@
       user-select: none;
       filter: drop-shadow(0 6px 18px rgba(178, 116, 255, 0.65));
       animation: catLounge 4.4s ease-in-out infinite;
-    }
-
-    @keyframes catLounge {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-5px) rotate(1deg); }
     }
 
     .title-star-cluster {
@@ -894,11 +924,6 @@
       margin-top: 4px;
       filter: drop-shadow(0 0 14px rgba(190, 128, 255, 0.85));
       animation: starTilt3D 4.2s ease-in-out infinite;
-    }
-
-    @keyframes starTilt3D {
-      0%, 100% { transform: rotate(-10deg) scale(1); }
-      50% { transform: rotate(8deg) scale(1.08); }
     }
 
     .gifts-subtitle {
@@ -957,9 +982,9 @@
       filter: drop-shadow(0 12px 18px rgba(8, 3, 20, 0.75));
     }
 
-    /* =========================================
-       MUSIC PLAYER PAGE (PAGE 4 — NO SCROLL, WITH RESTORED PNGs)
-       ========================================= */
+    /* ==========================================================================
+       7. PAGE 4: MUSIC PLAYER (VIEWPORT-FITTED, NO SCROLL)
+       ========================================================================== */
     .music-page {
       display: none;
       position: relative;
@@ -990,11 +1015,6 @@
       animation: floatJelly 6.5s ease-in-out infinite;
     }
 
-    @keyframes floatJelly {
-      0%, 100% { transform: translateY(-48%) rotate(-2deg); }
-      50% { transform: translateY(-53%) rotate(2deg); }
-    }
-
     .decor-butterflies {
       position: absolute;
       top: clamp(18px, 4vh, 42px);
@@ -1008,11 +1028,6 @@
       animation: flutterFloat 4.8s ease-in-out infinite;
     }
 
-    @keyframes flutterFloat {
-      0%, 100% { transform: translate(0, 0) rotate(-3deg); }
-      50% { transform: translate(-8px, -12px) rotate(4deg); }
-    }
-
     .decor-single-star {
       position: absolute;
       top: clamp(14px, 3vh, 34px);
@@ -1024,11 +1039,6 @@
       z-index: 4;
       filter: drop-shadow(0 0 18px rgba(186, 124, 255, 0.72));
       animation: starBob 4.4s ease-in-out infinite;
-    }
-
-    @keyframes starBob {
-      0%, 100% { transform: translateY(0) rotate(-8deg) scale(1); }
-      50% { transform: translateY(-10px) rotate(6deg) scale(1.06); }
     }
 
     .decor-cherries {
@@ -1046,11 +1056,6 @@
       animation: cherrySway 5.2s ease-in-out infinite;
     }
 
-    @keyframes cherrySway {
-      0%, 100% { transform: rotate(-7deg) translateY(0); }
-      50% { transform: rotate(5deg) translateY(-8px); }
-    }
-
     .decor-many-stars {
       position: absolute;
       top: 60%;
@@ -1063,11 +1068,6 @@
       opacity: 0.92;
       filter: drop-shadow(0 0 20px rgba(176, 110, 255, 0.68));
       animation: cascadeDrift 6s ease-in-out infinite;
-    }
-
-    @keyframes cascadeDrift {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-12px) rotate(2.5deg); }
     }
 
     .music-layout {
@@ -1099,7 +1099,7 @@
       box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65), 0 0 28px rgba(145, 72, 245, 0.25);
     }
 
-    /* Dedicated Separate Section: A Song That Reminds Me of You */
+    /* Dedication Card: A Song That Reminds Me of You */
     .dedication-card {
       display: flex;
       flex-direction: column;
@@ -1166,9 +1166,7 @@
       background: #231040;
     }
 
-    .dedication-meta {
-      min-width: 0;
-    }
+    .dedication-meta { min-width: 0; }
 
     .dedication-meta h4 {
       font-family: 'Pixelify Sans', 'Courier New', monospace;
@@ -1349,7 +1347,6 @@
 
     .play-pause-btn:active { transform: scale(0.96); }
 
-    /* Non-scrollable playlist that fits all songs cleanly */
     .playlist-list {
       list-style: none;
       display: flex;
@@ -1499,11 +1496,6 @@
       user-select: none;
     }
 
-    @keyframes spinVinyl {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
     .snoopy-music-corner {
       position: absolute;
       right: clamp(-14px, -1vw, 10px);
@@ -1518,11 +1510,6 @@
 
     .snoopy-music-corner.vibing {
       animation: snoopyVibe 0.9s ease-in-out infinite;
-    }
-
-    @keyframes snoopyVibe {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(2deg); }
     }
 
     .music-ok-btn {
@@ -1551,9 +1538,9 @@
       transform: translateX(-50%) translateY(2px);
     }
 
-    /* =========================================
-       GIFT BOX LETTER PAGE (PAGE 5)
-       ========================================= */
+    /* ==========================================================================
+       8. PAGE 5: BIRTHDAY LETTER & SECRET ENVELOPE
+       ========================================================================== */
     .letter-page {
       display: none;
       position: relative;
@@ -1590,7 +1577,6 @@
       z-index: 1;
     }
 
-    /* Default (Desktop / Wide): floating in the open background space (green circles) */
     .l5-decor {
       position: fixed;
       height: auto;
@@ -1600,7 +1586,6 @@
       z-index: 7;
     }
 
-    /* Top Row */
     .l5-starcloud-top {
       top: 5vh;
       left: clamp(28px, 6vw, 125px);
@@ -1617,7 +1602,6 @@
       animation: floatSnoopy 4.6s ease-in-out infinite 0.7s;
     }
 
-    /* Below Cloud (Left) & Opposite It (Right) */
     .l5-nsnubal-below-cloud {
       top: 26vh;
       left: clamp(28px, 6.5vw, 135px);
@@ -1634,7 +1618,6 @@
       animation: starBob 4.7s ease-in-out infinite 0.6s;
     }
 
-    /* Middle Row */
     .l5-butflow-left {
       top: 49vh;
       left: clamp(32px, 7vw, 145px);
@@ -1651,7 +1634,6 @@
       animation: floatSnoopy 5.2s ease-in-out infinite 1.1s;
     }
 
-    /* Bottom Row */
     .l5-purflo-bottom-left {
       bottom: 10vh;
       left: clamp(28px, 6vw, 125px);
@@ -1772,9 +1754,9 @@
       letter-spacing: 0.03em;
     }
 
-    /* =========================================
-       BOUQUET MODAL (COSMIC PURPLE THEME)
-       ========================================= */
+    /* ==========================================================================
+       9. MODALS (BOUQUET & SECRET ENVELOPE)
+       ========================================================================== */
     .bouquet-overlay {
       position: fixed;
       inset: 0;
@@ -1794,7 +1776,7 @@
       position: relative;
       width: min(940px, 92vw);
       background: linear-gradient(145deg, #6538a8 0%, #3d1c6e 100%);
-      padding: 10px 24px 24px 24px;
+      padding: 10px 24px 24px;
       border-top: 3px solid #b584ff;
       border-left: 3px solid #b584ff;
       border-right: 4px solid #1b0a36;
@@ -2000,9 +1982,7 @@
       transform: translate(2px, 2px);
     }
 
-    /* =========================================
-       ENVELOPE SECRET MODAL & FLOATING OUTSIDE CHARMS
-       ========================================= */
+    /* Secret Envelope Modal */
     .gift-modal-overlay {
       position: fixed;
       inset: 0;
@@ -2018,7 +1998,6 @@
 
     .gift-modal-overlay.active { display: flex; }
 
-    /* Default (Desktop / Wide): floating outside in the open background space */
     .secret-outside-charm {
       position: fixed;
       height: auto;
@@ -2028,7 +2007,6 @@
       z-index: 31;
     }
 
-    /* Top-Left: Koromi */
     .secret-outside-tl {
       top: 10vh;
       left: clamp(32px, 7.5vw, 150px);
@@ -2037,7 +2015,6 @@
       animation: floatSnoopy 3.8s ease-in-out infinite;
     }
 
-    /* Bottom-Left: Bells */
     .secret-outside-bl {
       bottom: 12vh;
       left: clamp(42px, 8.5vw, 175px);
@@ -2046,7 +2023,6 @@
       animation: starBob 4.3s ease-in-out infinite 0.3s;
     }
 
-    /* Top-Right: Flower 9 */
     .secret-outside-tr {
       top: 7vh;
       right: clamp(32px, 7.5vw, 150px);
@@ -2055,7 +2031,6 @@
       animation: floatSnoopy 4.1s ease-in-out infinite 0.5s;
     }
 
-    /* Middle-Right (Directly Below Flower 9): Hirono */
     .secret-outside-mr {
       top: 38vh;
       right: clamp(28px, 7vw, 140px);
@@ -2064,7 +2039,6 @@
       animation: floatSnoopy 4.4s ease-in-out infinite 0.2s;
     }
 
-    /* Bottom-Right (Below Hirono): Purple Flower 2 */
     .secret-outside-br {
       bottom: 7vh;
       right: clamp(42px, 8.5vw, 175px);
@@ -2078,7 +2052,7 @@
       z-index: 30;
       width: min(520px, 94vw);
       background: linear-gradient(145deg, #6538a8 0%, #3d1c6e 100%);
-      padding: 6px 10px 10px 10px;
+      padding: 6px 10px 10px;
       border-top: 2px solid #b584ff;
       border-left: 2px solid #b584ff;
       border-right: 2px solid #1b0a36;
@@ -2126,28 +2100,18 @@
       line-height: 1.7;
       color: #ead8ff;
       margin-bottom: 20px;
+      text-align: left;
+      padding: 0 6px;
     }
 
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 32;
-    }
-
-    /* =========================================
-       WHEN SIDE SPACE DOES NOT FIT (<= 1120px):
-       Snap PNGs onto the outer border of the letter card & secret envelope box
-       ========================================= */
+    /* ==========================================================================
+       10. RESPONSIVE BREAKPOINTS (<= 1120px & <= 768px)
+       ========================================================================== */
     @media (max-width: 1120px) {
-      /* Letter Box Outer Border Fallback */
       .letter-upper {
         width: calc(100% - 56px);
         overflow: visible;
-        margin-top: 56px;
-        margin-bottom: 56px;
+        margin: 56px auto;
         padding: 46px 34px 44px;
       }
 
@@ -2155,102 +2119,40 @@
         position: absolute;
         bottom: auto;
         width: clamp(58px, 11vw, 82px);
-        z-index: 7;
       }
 
-      .l5-starcloud-top {
-        top: -34px;
-        left: -12px;
-      }
+      .l5-starcloud-top { top: -34px; left: -12px; }
+      .l5-pachon-top-right { top: -34px; right: -12px; }
+      .l5-nsnubal-below-cloud { top: 22%; left: -32px; }
+      .l5-nsnupistar-opposite { top: 22%; right: -32px; }
+      .l5-butflow-left { top: 54%; left: -32px; }
+      .l5-pirl-right { top: 54%; right: -32px; }
+      .l5-purflo-bottom-left { top: auto; bottom: -30px; left: -10px; }
+      .l5-balldog-bottom-right { top: auto; bottom: -30px; right: -10px; }
 
-      .l5-pachon-top-right {
-        top: -34px;
-        right: -12px;
-      }
-
-      .l5-nsnubal-below-cloud {
-        top: 22%;
-        left: -32px;
-      }
-
-      .l5-nsnupistar-opposite {
-        top: 22%;
-        right: -32px;
-      }
-
-      .l5-butflow-left {
-        top: 54%;
-        left: -32px;
-      }
-
-      .l5-pirl-right {
-        top: 54%;
-        right: -32px;
-      }
-
-      .l5-purflo-bottom-left {
-        top: auto;
-        bottom: -30px;
-        left: -10px;
-      }
-
-      .l5-balldog-bottom-right {
-        top: auto;
-        bottom: -30px;
-        right: -10px;
-      }
-
-      /* Secret Envelope Box Outer Border Fallback */
       .gift-modal-window {
         width: min(500px, calc(100vw - 56px));
         margin: 46px auto;
         overflow: visible;
       }
 
-      .gift-modal-body {
-        padding: 32px 30px 28px;
-      }
+      .gift-modal-body { padding: 32px 30px 28px; }
 
       .secret-outside-charm {
         position: absolute;
         bottom: auto;
         width: clamp(58px, 12vw, 82px);
-        z-index: 31;
       }
 
-      .secret-outside-tl {
-        top: -36px;
-        left: -14px;
-      }
-
-      .secret-outside-bl {
-        top: auto;
-        bottom: -30px;
-        left: -14px;
-      }
-
-      .secret-outside-tr {
-        top: -36px;
-        right: -14px;
-      }
-
-      .secret-outside-mr {
-        top: 38%;
-        right: -30px;
-      }
-
-      .secret-outside-br {
-        top: auto;
-        bottom: -30px;
-        right: -14px;
-      }
+      .secret-outside-tl { top: -36px; left: -14px; }
+      .secret-outside-bl { top: auto; bottom: -30px; left: -14px; }
+      .secret-outside-tr { top: -36px; right: -14px; }
+      .secret-outside-mr { top: 38%; right: -30px; }
+      .secret-outside-br { top: auto; bottom: -30px; right: -14px; }
     }
 
-    /* =========================================
-       MOBILE / CP RESPONSIVE BREAKPOINTS
-       ========================================= */
     @media (max-width: 768px) {
-      /* Page 1: Home on CP */
+      /* Page 1 */
       .home-container {
         flex-direction: column-reverse;
         justify-content: center;
@@ -2260,450 +2162,111 @@
         min-height: 100vh;
       }
 
-      .left-section {
-        align-items: center;
-        width: 100%;
-      }
+      .left-section { align-items: center; width: 100%; }
+      .title-wrapper { margin-bottom: 26px; }
+      .line-one { justify-content: center; }
+      .serif-word { font-size: clamp(2.8rem, 13vw, 4.2rem); }
+      .script-words { font-size: clamp(2.2rem, 10vw, 3.2rem); margin-left: -6px; }
+      .snoopy-wrapper { width: clamp(210px, 62vw, 290px); }
+      .button-group { justify-content: center; gap: 14px; padding-left: 0; width: 100%; }
+      .pill-btn { min-width: 138px; padding: 12px 24px; font-size: 0.95rem; }
 
-      .title-wrapper {
-        margin-bottom: 26px;
-      }
+      /* Retro Popups */
+      .retro-window { width: min(350px, 90vw); }
+      .retro-body { padding: 20px 16px 18px; min-height: 175px; gap: 18px; }
+      .retro-content { gap: 12px; }
+      .warning-icon { width: 52px; height: 48px; }
+      .retro-actions { gap: 12px; }
+      .retro-btn { min-width: 98px; padding: 7px 14px; font-size: 0.9rem; }
 
-      .line-one {
-        justify-content: center;
-      }
+      /* Page 2 */
+      body.cake-mode { padding: 24px 16px 88px; }
+      .wish-heading { font-size: clamp(2.4rem, 10.5vw, 3.4rem); margin-bottom: 8px; }
+      .wish-subnote { font-size: 0.92rem; padding: 7px 16px; margin-bottom: 18px; }
+      .cake-stage { width: clamp(215px, 64vw, 280px); margin-bottom: 20px; }
+      .wish-btn { font-size: 1rem; padding: 12px 22px; }
+      .to-gifts-btn { font-size: 0.9rem; padding: 11px 24px; }
+      .home-back-btn { bottom: 14px; left: 14px; padding: 8px 15px; font-size: 0.8rem; }
+      .cake-tape-btn { bottom: 12px; right: 12px; }
+      .cake-tape-img { width: 86px; }
 
-      .serif-word {
-        font-size: clamp(2.8rem, 13vw, 4.2rem);
-      }
+      /* Page 3 */
+      body.gifts-mode { overflow-y: auto; }
+      .gifts-page { padding: 36px 16px 84px; justify-content: flex-start; }
+      .g3-whale { width: 118px; bottom: 58px; left: 6px; opacity: 0.65; }
+      .g3-heart { width: 72px; top: 10px; right: 10px; opacity: 0.78; }
+      .g3-3stars-left { width: 66px; top: 12px; left: 10px; opacity: 0.78; }
+      .g3-3stars-right { width: 64px; bottom: 54px; right: 10px; opacity: 0.72; }
+      .gifts-header-3d { margin-top: 18px; margin-bottom: 24px; }
+      .cat-topper { width: 102px; margin-bottom: -12px; }
+      .gifts-title { font-size: clamp(2.3rem, 9.8vw, 3.2rem); }
+      .title-purple-star { width: 34px; }
+      .gifts-subtitle { font-size: 0.88rem; padding: 5px 16px; }
+      .gifts-row { flex-direction: column; gap: 14px; }
+      .gift-item { padding: 4px; }
+      .gift-icon { width: 142px; height: 142px; }
 
-      .script-words {
-        font-size: clamp(2.2rem, 10vw, 3.2rem);
-        margin-left: -6px;
-      }
-
-      .snoopy-wrapper {
-        width: clamp(210px, 62vw, 290px);
-      }
-
-      .button-group {
-        justify-content: center;
-        gap: 14px;
-        padding-left: 0;
-        width: 100%;
-      }
-
-      .pill-btn {
-        min-width: 138px;
-        padding: 12px 24px;
-        font-size: 0.95rem;
-      }
-
-      /* Retro Error Popups on CP */
-      .retro-window {
-        width: min(350px, 90vw);
-      }
-
-      .retro-body {
-        padding: 20px 16px 18px;
-        min-height: 175px;
-        gap: 18px;
-      }
-
-      .retro-content {
-        gap: 12px;
-      }
-
-      .warning-icon {
-        width: 52px;
-        height: 48px;
-      }
-
-      .retro-actions {
-        gap: 12px;
-      }
-
-      .retro-btn {
-        min-width: 98px;
-        padding: 7px 14px;
-        font-size: 0.9rem;
-      }
-
-      /* Page 2: Cake on CP */
-      body.cake-mode {
-        padding: 24px 16px 88px;
-      }
-
-      .wish-heading {
-        font-size: clamp(2.4rem, 10.5vw, 3.4rem);
-        margin-bottom: 8px;
-      }
-
-      .wish-subnote {
-        font-size: 0.92rem;
-        padding: 7px 16px;
-        margin-bottom: 18px;
-      }
-
-      .cake-stage {
-        width: clamp(215px, 64vw, 280px);
-        margin-bottom: 20px;
-      }
-
-      .wish-btn {
-        font-size: 1rem;
-        padding: 12px 22px;
-      }
-
-      .to-gifts-btn {
-        font-size: 0.9rem;
-        padding: 11px 24px;
-      }
-
-      .home-back-btn {
-        bottom: 14px;
-        left: 14px;
-        padding: 8px 15px;
-        font-size: 0.8rem;
-      }
-
-      .cake-tape-btn {
-        bottom: 12px;
-        right: 12px;
-      }
-
-      .cake-tape-img {
-        width: 86px;
-      }
-
-      /* Page 3: Gifts Selection on CP */
-      body.gifts-mode {
-        overflow-y: auto;
-      }
-
-      .gifts-page {
-        padding: 36px 16px 84px;
-        justify-content: flex-start;
-      }
-
-      .g3-whale {
-        width: 118px;
-        bottom: 58px;
-        left: 6px;
-        opacity: 0.65;
-      }
-
-      .g3-heart {
-        width: 72px;
-        top: 10px;
-        right: 10px;
-        opacity: 0.78;
-      }
-
-      .g3-3stars-left {
-        width: 66px;
-        top: 12px;
-        left: 10px;
-        opacity: 0.78;
-      }
-
-      .g3-3stars-right {
-        width: 64px;
-        bottom: 54px;
-        right: 10px;
-        opacity: 0.72;
-      }
-
-      .gifts-header-3d {
-        margin-top: 18px;
-        margin-bottom: 24px;
-      }
-
-      .cat-topper {
-        width: 102px;
-        margin-bottom: -12px;
-      }
-
-      .gifts-title {
-        font-size: clamp(2.3rem, 9.8vw, 3.2rem);
-      }
-
-      .title-purple-star {
-        width: 34px;
-      }
-
-      .gifts-subtitle {
-        font-size: 0.88rem;
-        padding: 5px 16px;
-      }
-
-      .gifts-row {
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .gift-item {
-        padding: 4px;
-      }
-
-      .gift-icon {
-        width: 142px;
-        height: 142px;
-      }
-
-      /* Page 4: Music Player on CP — fits viewport cleanly */
-      .music-page {
-        height: 100dvh;
-        padding: 12px 14px 58px;
-        align-items: center;
-      }
-
-      .music-layout {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .music-right {
-        order: -1;
-      }
-
-      .vinyl-stage {
-        width: 132px;
-        height: 132px;
-      }
-
-      .snoopy-music-corner {
-        width: 70px;
-        right: -6px;
-        bottom: -8px;
-      }
-
-      .music-left-col {
-        gap: 8px;
-      }
-
-      .music-left {
-        padding: 11px 12px;
-        gap: 8px;
-        border-radius: 16px;
-      }
-
-      .dedication-card {
-        padding: 10px 12px;
-        gap: 6px;
-        border-radius: 14px;
-      }
-
-      .dedication-desc {
-        font-size: 0.78rem;
-      }
-
-      .dedication-cover {
-        width: 34px;
-        height: 34px;
-      }
-
-      .now-playing-header {
-        gap: 10px;
-      }
-
-      .album-cover {
-        width: 52px;
-        height: 52px;
-      }
-
-      .track-meta h2 {
-        font-size: 1.08rem;
-      }
-
-      .track-meta p {
-        font-size: 0.84rem;
-      }
-
-      .play-pause-btn {
-        width: 40px;
-        height: 40px;
-      }
-
-      .playlist-row {
-        padding: 4px 8px;
-      }
-
-      .pl-title {
-        font-size: 0.84rem;
-      }
-
-      .music-ok-btn {
-        bottom: 10px;
-        min-width: 124px;
-        padding: 6px 20px;
-        font-size: 0.95rem;
-      }
-
+      /* Page 4 */
+      .music-page { height: 100dvh; padding: 12px 14px 58px; align-items: center; }
+      .music-layout { grid-template-columns: 1fr; gap: 10px; }
+      .music-right { order: -1; }
+      .vinyl-stage { width: 132px; height: 132px; }
+      .snoopy-music-corner { width: 70px; right: -6px; bottom: -8px; }
+      .music-left-col { gap: 8px; }
+      .music-left { padding: 11px 12px; gap: 8px; border-radius: 16px; }
+      .dedication-card { padding: 10px 12px; gap: 6px; border-radius: 14px; }
+      .dedication-desc { font-size: 0.78rem; }
+      .dedication-cover { width: 34px; height: 34px; }
+      .now-playing-header { gap: 10px; }
+      .album-cover { width: 52px; height: 52px; }
+      .track-meta h2 { font-size: 1.08rem; }
+      .track-meta p { font-size: 0.84rem; }
+      .play-pause-btn { width: 40px; height: 40px; }
+      .playlist-row { padding: 4px 8px; }
+      .pl-title { font-size: 0.84rem; }
+      .music-ok-btn { bottom: 10px; min-width: 124px; padding: 6px 20px; font-size: 0.95rem; }
       .decor-butterflies { width: 70px; top: 8px; right: 8px; opacity: 0.72; }
       .decor-single-star { width: 48px; top: 8px; left: 8px; opacity: 0.72; }
       .decor-cherries { width: 58px; bottom: 52px; right: 8px; opacity: 0.7; }
       .decor-many-stars { width: 62px; top: 14%; left: 6%; opacity: 0.55; }
       .bg-jellyfish { width: 200px; opacity: 0.32; }
 
-      /* Page 5: Birthday Letter & Secret Envelope on CP */
-      .letter-upper {
-        width: calc(100% - 48px);
-        padding: 40px 26px 38px;
-        margin: 46px auto 46px;
-        border-radius: 20px;
-      }
+      /* Page 5 */
+      .letter-upper { width: calc(100% - 48px); padding: 40px 26px 38px; margin: 46px auto; border-radius: 20px; }
+      .l5-decor { width: clamp(46px, 11.5vw, 62px); }
+      .l5-starcloud-top { top: -26px; left: -10px; }
+      .l5-pachon-top-right { top: -26px; right: -10px; }
+      .l5-nsnubal-below-cloud { top: 21%; left: -26px; }
+      .l5-nsnupistar-opposite { top: 21%; right: -26px; }
+      .l5-butflow-left { top: 54%; left: -26px; }
+      .l5-pirl-right { top: 54%; right: -26px; }
+      .l5-purflo-bottom-left { bottom: -24px; left: -8px; }
+      .l5-balldog-bottom-right { bottom: -24px; right: -8px; }
+      .chibi-illustration { width: 170px; margin-bottom: 20px; }
+      .letter-paragraphs { gap: 18px; font-size: 0.95rem; line-height: 1.62; }
+      .letter-footer-band { padding: 28px 16px 76px; }
+      .envelope-teaser { font-size: 0.92rem; margin-bottom: 16px; }
+      .lettersec-img { width: 138px; }
+      .gift-modal-window { width: calc(100vw - 48px); }
+      .secret-outside-charm { width: clamp(48px, 12vw, 64px); }
+      .secret-outside-tl { top: -28px; left: -10px; }
+      .secret-outside-bl { bottom: -24px; left: -10px; }
+      .secret-outside-tr { top: -28px; right: -10px; }
+      .secret-outside-mr { top: 38%; right: -24px; }
+      .secret-outside-br { bottom: -24px; right: -10px; }
+      .gift-modal-body { padding: 28px 22px 26px; }
+      .gift-modal-body h3 { font-size: 2rem; margin-bottom: 10px; }
+      .gift-modal-body p { font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px; }
 
-      .l5-decor {
-        width: clamp(46px, 11.5vw, 62px);
-      }
-
-      .l5-starcloud-top {
-        top: -26px;
-        left: -10px;
-      }
-
-      .l5-pachon-top-right {
-        top: -26px;
-        right: -10px;
-      }
-
-      .l5-nsnubal-below-cloud {
-        top: 21%;
-        left: -26px;
-      }
-
-      .l5-nsnupistar-opposite {
-        top: 21%;
-        right: -26px;
-      }
-
-      .l5-butflow-left {
-        top: 54%;
-        left: -26px;
-      }
-
-      .l5-pirl-right {
-        top: 54%;
-        right: -26px;
-      }
-
-      .l5-purflo-bottom-left {
-        bottom: -24px;
-        left: -8px;
-      }
-
-      .l5-balldog-bottom-right {
-        bottom: -24px;
-        right: -8px;
-      }
-
-      .chibi-illustration {
-        width: 170px;
-        margin-bottom: 20px;
-      }
-
-      .letter-paragraphs {
-        gap: 18px;
-        font-size: 0.95rem;
-        line-height: 1.62;
-      }
-
-      .letter-footer-band {
-        padding: 28px 16px 76px;
-      }
-
-      .envelope-teaser {
-        font-size: 0.92rem;
-        margin-bottom: 16px;
-      }
-
-      .lettersec-img {
-        width: 138px;
-      }
-
-      .gift-modal-window {
-        width: calc(100vw - 48px);
-      }
-
-      .secret-outside-charm {
-        width: clamp(48px, 12vw, 64px);
-      }
-
-      .secret-outside-tl {
-        top: -28px;
-        left: -10px;
-      }
-
-      .secret-outside-bl {
-        bottom: -24px;
-        left: -10px;
-      }
-
-      .secret-outside-tr {
-        top: -28px;
-        right: -10px;
-      }
-
-      .secret-outside-mr {
-        top: 38%;
-        right: -24px;
-      }
-
-      .secret-outside-br {
-        bottom: -24px;
-        right: -10px;
-      }
-
-      .gift-modal-body {
-        padding: 28px 22px 26px;
-      }
-
-      .gift-modal-body h3 {
-        font-size: 2rem;
-        margin-bottom: 10px;
-      }
-
-      .gift-modal-body p {
-        font-size: 0.9rem;
-        line-height: 1.6;
-        margin-bottom: 16px;
-      }
-
-      /* Bouquet Modal on CP */
-      .bouquet-overlay {
-        padding: 20px 12px 44px;
-        align-items: flex-start;
-      }
-
-      .bouquet-window {
-        padding: 8px 12px 18px;
-        margin: auto 0;
-      }
-
-      .bouquet-inner {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 18px 14px 30px;
-      }
-
+      /* Bouquet Modal */
+      .bouquet-overlay { padding: 20px 12px 44px; align-items: flex-start; }
+      .bouquet-window { padding: 8px 12px 18px; margin: auto 0; }
+      .bouquet-inner { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 30px; }
       .bouquet-main-img { width: 160px; }
       .solo-flower-icon { width: 34px; height: 34px; }
       .bouquet-note-text { font-size: 0.9rem; }
-
-      .snoopy-stand {
-        left: -6px;
-        bottom: -20px;
-        width: 78px;
-      }
-
-      .bouquet-ok-btn {
-        right: 8px;
-        bottom: -16px;
-        min-width: 112px;
-        padding: 7px 18px;
-        font-size: 0.98rem;
-      }
+      .snoopy-stand { left: -6px; bottom: -20px; width: 78px; }
+      .bouquet-ok-btn { right: 8px; bottom: -16px; min-width: 112px; padding: 7px 18px; font-size: 0.98rem; }
     }
   </style>
 </head>
@@ -2711,7 +2274,7 @@
 
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- 3D BACKGROUND FOR CAKE PAGE (PAGE 2) -->
+  <!-- 3D BACKGROUND STAGE FOR PAGE 2 -->
   <div class="cake-3d-stage" id="cake3dStage" aria-hidden="true">
     <div class="cake-3d-world" id="cake3dWorld">
       <div class="cake-layer-3d" data-depth="0.2">
@@ -2724,20 +2287,20 @@
         <svg class="cake-clouds-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="cakeCloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#5a3896" stop-opacity="0.72"/>
-              <stop offset="100%" stop-color="#221142" stop-opacity="0.92"/>
+              <stop offset="0%" stop-color="#5a3896" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#221142" stop-opacity="0.92" />
             </linearGradient>
           </defs>
           <path d="M -30,730 C 45,690 135,705 190,758 C 255,702 350,702 415,758 C 485,720 570,735 615,792 C 675,762 750,778 785,832 C 845,795 930,805 975,852 C 1035,795 1135,792 1205,845 C 1270,785 1375,785 1470,835 L 1470,925 L -30,925 Z"
-                fill="url(#cakeCloudGrad)" stroke="#dfc0ff" stroke-width="1.6"/>
-          <path d="M 210 215 Q 210 234 226 234 Q 210 234 210 253 Q 210 234 194 234 Q 210 234 210 215 Z" fill="#fff2c6"/>
-          <path d="M 1225 255 Q 1225 276 1243 276 Q 1225 276 1225 297 Q 1225 276 1207 276 Q 1225 276 1225 255 Z" fill="#fff2c6"/>
+                fill="url(#cakeCloudGrad)" stroke="#dfc0ff" stroke-width="1.6" />
+          <path d="M 210 215 Q 210 234 226 234 Q 210 234 210 253 Q 210 234 194 234 Q 210 234 210 215 Z" fill="#fff2c6" />
+          <path d="M 1225 255 Q 1225 276 1243 276 Q 1225 276 1225 297 Q 1225 276 1207 276 Q 1225 276 1225 255 Z" fill="#fff2c6" />
         </svg>
       </div>
     </div>
   </div>
 
-  <!-- SHARED COSMIC STARFIELD & AURA BACKDROP (FOR PAGE 3 & PAGE 4) -->
+  <!-- SHARED COSMIC STARFIELD & AURA BACKDROP (PAGES 3 & 4) -->
   <div class="cosmic-backdrop" id="cosmicBackdrop" aria-hidden="true">
     <canvas id="cosmicStarCanvas"></canvas>
 
@@ -2762,7 +2325,9 @@
     </svg>
   </div>
 
-  <!-- PAGE 1: HOME -->
+  <!-- ========================================================================
+       PAGE 1: HOME
+       ======================================================================== -->
   <main class="home-container" id="homeView">
     <section class="left-section">
       <div class="title-wrapper">
@@ -2790,7 +2355,9 @@
 
   <div class="error-overlay" id="errorOverlay"></div>
 
-  <!-- PAGE 2: CAKE & MAKE A WISH -->
+  <!-- ========================================================================
+       PAGE 2: CAKE & MAKE A WISH
+       ======================================================================== -->
   <section class="cake-page" id="cakeView">
     <button class="home-back-btn" id="backFromCakeBtn">← Back</button>
 
@@ -2813,14 +2380,14 @@
       />
 
       <svg id="fallbackCakeSvg" class="cake-img-slot" style="display:none;" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg" aria-label="Birthday cake">
-        <ellipse cx="160" cy="176" rx="134" ry="24" fill="#ffffff" stroke="#4f377a" stroke-width="3"/>
-        <path d="M 34 114 L 34 170 C 34 188, 286 188, 286 170 L 286 114 Z" fill="#ffffff" stroke="#4f377a" stroke-width="3"/>
-        <ellipse cx="160" cy="114" rx="126" ry="24" fill="#fdfaff" stroke="#4f377a" stroke-width="3"/>
-        <path d="M 38 124 Q 56 142 74 124 Q 92 142 110 124 Q 128 142 146 124 Q 164 142 182 124 Q 200 142 218 124 Q 236 142 254 124 Q 272 142 284 124" fill="none" stroke="#6c4ba6" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M 38 164 Q 60 150 82 168 Q 104 152 126 172 Q 148 154 170 172 Q 192 152 214 168 Q 236 150 258 168 Q 272 154 284 164" fill="none" stroke="#6c4ba6" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M 62 56 L 62 104 C 62 120, 258 120, 258 104 L 258 56 Z" fill="#ffffff" stroke="#4f377a" stroke-width="3"/>
-        <ellipse cx="160" cy="56" rx="98" ry="20" fill="#ffffff" stroke="#4f377a" stroke-width="3"/>
-        <path d="M 66 64 Q 82 80 98 64 Q 114 80 130 64 Q 146 80 162 64 Q 178 80 194 64 Q 210 80 226 64 Q 242 80 256 64" fill="none" stroke="#6c4ba6" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="160" cy="176" rx="134" ry="24" fill="#ffffff" stroke="#4f377a" stroke-width="3" />
+        <path d="M 34 114 L 34 170 C 34 188, 286 188, 286 170 L 286 114 Z" fill="#ffffff" stroke="#4f377a" stroke-width="3" />
+        <ellipse cx="160" cy="114" rx="126" ry="24" fill="#fdfaff" stroke="#4f377a" stroke-width="3" />
+        <path d="M 38 124 Q 56 142 74 124 Q 92 142 110 124 Q 128 142 146 124 Q 164 142 182 124 Q 200 142 218 124 Q 236 142 254 124 Q 272 142 284 124" fill="none" stroke="#6c4ba6" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M 38 164 Q 60 150 82 168 Q 104 152 126 172 Q 148 154 170 172 Q 192 152 214 168 Q 236 150 258 168 Q 272 154 284 164" fill="none" stroke="#6c4ba6" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M 62 56 L 62 104 C 62 120, 258 120, 258 104 L 258 56 Z" fill="#ffffff" stroke="#4f377a" stroke-width="3" />
+        <ellipse cx="160" cy="56" rx="98" ry="20" fill="#ffffff" stroke="#4f377a" stroke-width="3" />
+        <path d="M 66 64 Q 82 80 98 64 Q 114 80 130 64 Q 146 80 162 64 Q 178 80 194 64 Q 210 80 226 64 Q 242 80 256 64" fill="none" stroke="#6c4ba6" stroke-width="2.4" stroke-linecap="round" />
       </svg>
     </div>
 
@@ -2830,7 +2397,9 @@
     </div>
   </section>
 
-  <!-- PAGE 3: GIFTS SELECTION -->
+  <!-- ========================================================================
+       PAGE 3: GIFTS SELECTION
+       ======================================================================== -->
   <section class="gifts-page" id="giftsView">
     <button class="home-back-btn" id="backHomeBtn">← Back</button>
 
@@ -2845,16 +2414,16 @@
       <div class="title-star-cluster">
         <h1 class="gifts-title">A little something, just for you.</h1>
         <svg class="title-purple-star" viewBox="-35 -35 70 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <polygon points="0,0 0,-28 8,-9" fill="#ffffff"/>
-          <polygon points="0,0 8,-9 28,-7" fill="#a864ff"/>
-          <polygon points="0,0 28,-7 13,7" fill="#e2c2ff"/>
-          <polygon points="0,0 13,7 17,27" fill="#7c38db"/>
-          <polygon points="0,0 17,27 0,16" fill="#c78aff"/>
-          <polygon points="0,0 0,16 -17,27" fill="#6928c4"/>
-          <polygon points="0,0 -17,27 -13,7" fill="#d29eff"/>
-          <polygon points="0,0 -13,7 -28,-7" fill="#8c47e8"/>
-          <polygon points="0,0 -28,-7 -8,-9" fill="#f3e3ff"/>
-          <polygon points="0,0 -8,-9 0,-28" fill="#b474ff"/>
+          <polygon points="0,0 0,-28 8,-9" fill="#ffffff" />
+          <polygon points="0,0 8,-9 28,-7" fill="#a864ff" />
+          <polygon points="0,0 28,-7 13,7" fill="#e2c2ff" />
+          <polygon points="0,0 13,7 17,27" fill="#7c38db" />
+          <polygon points="0,0 17,27 0,16" fill="#c78aff" />
+          <polygon points="0,0 0,16 -17,27" fill="#6928c4" />
+          <polygon points="0,0 -17,27 -13,7" fill="#d29eff" />
+          <polygon points="0,0 -13,7 -28,-7" fill="#8c47e8" />
+          <polygon points="0,0 -28,-7 -8,-9" fill="#f3e3ff" />
+          <polygon points="0,0 -8,-9 0,-28" fill="#b474ff" />
         </svg>
       </div>
       <p class="gifts-subtitle">click any of these gifts</p>
@@ -2873,9 +2442,10 @@
     </div>
   </section>
 
-  <!-- PAGE 4: MUSIC PLAYER -->
+  <!-- ========================================================================
+       PAGE 4: MUSIC PLAYER
+       ======================================================================== -->
   <section class="music-page" id="musicView">
-    <!-- Restored Decorative PNGs -->
     <img src="jilipis.png" alt="" class="bg-jellyfish" aria-hidden="true" />
     <img src="butfly.png" alt="" class="decor-butterflies" aria-hidden="true" />
     <img src="1stars.png" alt="" class="decor-single-star" aria-hidden="true" />
@@ -2889,7 +2459,7 @@
           <div class="now-playing-header">
             <img id="currentCover" src="" alt="Album Cover" class="album-cover" />
             <div class="track-meta">
-              <h2 id="currentTitle">Araw-araw</h2>
+              <h2 id="currentTitle">Araw-Araw</h2>
               <p id="currentArtist">Ben & Ben</p>
             </div>
           </div>
@@ -2915,22 +2485,22 @@
 
             <button class="ctrl-icon-btn" id="prevBtn" aria-label="Previous song">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
               </svg>
             </button>
 
             <button class="play-pause-btn" id="playPauseBtn" aria-label="Play or pause">
               <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z"/>
+                <path d="M8 5v14l11-7z" />
               </svg>
               <svg id="pauseIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-                <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
               </svg>
             </button>
 
             <button class="ctrl-icon-btn" id="nextBtn" aria-label="Next song">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
               </svg>
             </button>
 
@@ -2947,7 +2517,7 @@
           <ul class="playlist-list" id="playlistEl"></ul>
         </div>
 
-        <!-- Separate Special Section: A Song That Reminds Me of You -->
+        <!-- Dedicated Special Song Card -->
         <div class="dedication-card" id="dedicationCard">
           <div class="dedication-badge">💜 a song that reminds me of you</div>
           <p class="dedication-desc">
@@ -2963,10 +2533,10 @@
             </div>
             <button class="dedication-play-btn" id="dedicationPlayBtn" aria-label="Play song that reminds me of you">
               <svg id="dedPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z"/>
+                <path d="M8 5v14l11-7z" />
               </svg>
               <svg id="dedPauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-                <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
               </svg>
             </button>
           </div>
@@ -2998,14 +2568,15 @@
     <audio id="audioPlayer" preload="metadata"></audio>
   </section>
 
-  <!-- PAGE 5: BIRTHDAY LETTER & ENVELOPE -->
+  <!-- ========================================================================
+       PAGE 5: BIRTHDAY LETTER & SECRET ENVELOPE
+       ======================================================================== -->
   <section class="letter-page" id="letterView">
     <canvas class="l5-star-canvas" id="letterStarCanvas" aria-hidden="true"></canvas>
     <div class="l5-glow-ring" aria-hidden="true"></div>
 
     <button class="home-back-btn" id="backFromLetterBtn">← Back</button>
 
-    <!-- Floating outside in the open background space (green circles); snaps to outer border on <= 1120px -->
     <img src="starcloud.png" alt="" class="l5-decor l5-starcloud-top" aria-hidden="true" />
     <img src="pachon.png" alt="" class="l5-decor l5-pachon-top-right" id="pachonDecorImg" aria-hidden="true" />
     <img src="nsnubal.png" alt="" class="l5-decor l5-nsnubal-below-cloud" aria-hidden="true" />
@@ -3027,7 +2598,7 @@
     </div>
 
     <footer class="letter-footer-band">
-      <p class="envelope-teaser">wait, don't just leave yet<br>i still have a little more surprises for you</p>
+      <p class="envelope-teaser">wait, don't just leave yet<br />i still have a little more surprises for you</p>
       <button class="envelope-btn" id="openEnvelopeBtn" aria-label="Click the envelope">
         <img src="lettersec.png" alt="Secret birthday envelope" class="lettersec-img" id="letterSecImg" />
         <span class="envelope-caption">click the envelope</span>
@@ -3035,7 +2606,9 @@
     </footer>
   </section>
 
-  <!-- BOUQUET POPUP WINDOW -->
+  <!-- ========================================================================
+       BOUQUET MODAL
+       ======================================================================== -->
   <div class="bouquet-overlay" id="bouquetOverlay">
     <div class="bouquet-window">
       <div class="bouquet-titlebar">
@@ -3087,10 +2660,11 @@
     </div>
   </div>
 
-  <!-- ENVELOPE SECRET MODAL -->
+  <!-- ========================================================================
+       SECRET ENVELOPE MODAL
+       ======================================================================== -->
   <div class="gift-modal-overlay" id="giftModalOverlay">
     <div class="gift-modal-window">
-      <!-- Floating outside the popup window by default; snaps onto box border only when screen is narrow -->
       <img src="koromi.png" alt="" class="secret-outside-charm secret-outside-tl" aria-hidden="true" />
       <img src="2bell.png" alt="" class="secret-outside-charm secret-outside-bl" aria-hidden="true" />
       <img src="flower9.png" alt="" class="secret-outside-charm secret-outside-tr" id="secretFlower9Img" aria-hidden="true" />
@@ -3106,811 +2680,786 @@
   </div>
 
   <script>
-    /* =========================================
-       DOM REFERENCES & STATE
-       ========================================= */
-    const pages = {
-      home: document.getElementById('homeView'),
-      cake: document.getElementById('cakeView'),
-      gifts: document.getElementById('giftsView'),
-      music: document.getElementById('musicView'),
-      letter: document.getElementById('letterView')
-    };
+    (() => {
+      /* ======================================================================
+         1. DOM CACHE & APPLICATION STATE
+         ====================================================================== */
+      const $ = (id) => document.getElementById(id);
 
-    const errorOverlay = document.getElementById('errorOverlay');
-    const openBtn = document.getElementById('openBtn');
-    const ignoreBtn = document.getElementById('ignoreBtn');
-    const backFromCakeBtn = document.getElementById('backFromCakeBtn');
-    const cakeTapeBtn = document.getElementById('cakeTapeBtn');
-    const birthdaySongAudio = document.getElementById('birthdaySongAudio');
-    const makeWishBtn = document.getElementById('makeWishBtn');
-    const toGiftsBtn = document.getElementById('toGiftsBtn');
-    const sparklersRow = document.getElementById('sparklersRow');
-    const wishPromptNote = document.getElementById('wishPromptNote');
-    const backHomeBtn = document.getElementById('backHomeBtn');
-    const backFromLetterBtn = document.getElementById('backFromLetterBtn');
-    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+      const views = {
+        home: $('homeView'),
+        cake: $('cakeView'),
+        gifts: $('giftsView'),
+        music: $('musicView'),
+        letter: $('letterView')
+      };
 
-    const bouquetOverlay = document.getElementById('bouquetOverlay');
-    const bouquetOkBtn = document.getElementById('bouquetOkBtn');
-    const bouquetCloseBtn = document.getElementById('bouquetCloseBtn');
-    const bouquetMinBtn = document.getElementById('bouquetMinBtn');
+      const el = {
+        errorOverlay: $('errorOverlay'),
+        openBtn: $('openBtn'),
+        ignoreBtn: $('ignoreBtn'),
+        backFromCakeBtn: $('backFromCakeBtn'),
+        cakeTapeBtn: $('cakeTapeBtn'),
+        birthdaySongAudio: $('birthdaySongAudio'),
+        makeWishBtn: $('makeWishBtn'),
+        toGiftsBtn: $('toGiftsBtn'),
+        sparklersRow: $('sparklersRow'),
+        wishPromptNote: $('wishPromptNote'),
+        backHomeBtn: $('backHomeBtn'),
+        backFromLetterBtn: $('backFromLetterBtn'),
+        openEnvelopeBtn: $('openEnvelopeBtn'),
+        giftsHeader3D: $('giftsHeader3D'),
+        bouquetOverlay: $('bouquetOverlay'),
+        bouquetOkBtn: $('bouquetOkBtn'),
+        bouquetCloseBtn: $('bouquetCloseBtn'),
+        bouquetMinBtn: $('bouquetMinBtn'),
+        giftModalOverlay: $('giftModalOverlay'),
+        giftModalBarTitle: $('giftModalBarTitle'),
+        giftModalBody: $('giftModalBody'),
+        closeGiftModal: $('closeGiftModal')
+      };
 
-    const giftModalOverlay = document.getElementById('giftModalOverlay');
-    const giftModalBarTitle = document.getElementById('giftModalBarTitle');
-    const giftModalBody = document.getElementById('giftModalBody');
-    const closeGiftModal = document.getElementById('closeGiftModal');
+      const state = {
+        wishMade: false,
+        popupCount: 0,
+        targetX: 0,
+        targetY: 0,
+        currentX: 0,
+        currentY: 0,
+        tiltRafId: null
+      };
 
-    let wishMade = false;
-    let targetX = 0, targetY = 0;
-    let currentX = 0, currentY = 0;
+      const MODE_CLASSES = ['cake-mode', 'gifts-mode', 'music-mode', 'letter-mode'];
 
-    /* =========================================
-       PAGE 2 CASSETTE TAPE (HAPPYBIRTHDAY SONG)
-       ========================================= */
-    function stopBirthdaySong() {
-      birthdaySongAudio.loop = false;
-      birthdaySongAudio.pause();
-      birthdaySongAudio.currentTime = 0;
-      cakeTapeBtn.classList.remove('playing');
-    }
+      /* ======================================================================
+         2. IMAGE BACKGROUND CLEANUP UTILITY
+         ====================================================================== */
+      function stripSolidBackground(imgId, mode = 'dark') {
+        const img = $(imgId);
+        if (!img) return;
 
-    function startBirthdaySongOnPage2() {
-      birthdaySongAudio.loop = true;
-      birthdaySongAudio.currentTime = 0;
-      birthdaySongAudio.play()
-        .then(() => {
-          if (document.body.classList.contains('cake-mode')) {
-            cakeTapeBtn.classList.add('playing');
-          } else {
-            stopBirthdaySong();
-          }
-        })
-        .catch(() => {
-          const unlockOnce = () => {
-            if (document.body.classList.contains('cake-mode')) {
-              birthdaySongAudio.loop = true;
-              birthdaySongAudio.play()
-                .then(() => cakeTapeBtn.classList.add('playing'))
-                .catch(() => {});
-            }
-            window.removeEventListener('pointerdown', unlockOnce);
-            window.removeEventListener('keydown', unlockOnce);
-          };
-          window.addEventListener('pointerdown', unlockOnce, { once: true });
-          window.addEventListener('keydown', unlockOnce, { once: true });
-        });
-    }
+        const process = () => {
+          try {
+            const c = document.createElement('canvas');
+            c.width = img.naturalWidth;
+            c.height = img.naturalHeight;
+            if (!c.width || !c.height) return;
 
-    cakeTapeBtn.addEventListener('click', () => {
-      if (!birthdaySongAudio.paused) {
-        stopBirthdaySong();
-      } else if (document.body.classList.contains('cake-mode')) {
-        birthdaySongAudio.loop = true;
-        birthdaySongAudio.play()
-          .then(() => cakeTapeBtn.classList.add('playing'))
-          .catch(() => cakeTapeBtn.classList.remove('playing'));
-      }
-    });
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            const imgData = ctx.getImageData(0, 0, c.width, c.height);
+            const data = imgData.data;
 
-    birthdaySongAudio.addEventListener('ended', () => {
-      if (!document.body.classList.contains('cake-mode')) {
-        stopBirthdaySong();
-      }
-    });
+            if (mode === 'dark') {
+              for (let i = 0; i < data.length; i += 4) {
+                const brightness = Math.max(data[i], data[i + 1], data[i + 2]);
+                if (brightness < 18) data[i + 3] = 0;
+                else if (brightness < 34) data[i + 3] = Math.round(((brightness - 18) / 16) * 255);
+              }
+            } else if (mode === 'light-edges') {
+              const w = c.width;
+              const h = c.height;
+              const visited = new Uint8Array(w * h);
+              const queue = new Int32Array(w * h);
+              let head = 0;
+              let tail = 0;
 
-    /* =========================================
-       REMOVE BLACK OR WHITE SOLID BACKGROUNDS
-       ========================================= */
-    function stripSolidBackgroundFromElement(img, mode = 'dark') {
-      if (!img) return;
-      const process = () => {
-        try {
-          const c = document.createElement('canvas');
-          c.width = img.naturalWidth;
-          c.height = img.naturalHeight;
-          if (!c.width || !c.height) return;
-          const ctx = c.getContext('2d');
-          ctx.drawImage(img, 0, 0);
-          const imgData = ctx.getImageData(0, 0, c.width, c.height);
-          const data = imgData.data;
+              const isNearWhite = (idx) => {
+                const o = idx * 4;
+                return data[o] > 240 && data[o + 1] > 240 && data[o + 2] > 240;
+              };
 
-          if (mode === 'dark') {
-            for (let i = 0; i < data.length; i += 4) {
-              const r = data[i], g = data[i + 1], b = data[i + 2];
-              const brightness = Math.max(r, g, b);
-              if (brightness < 18) {
-                data[i + 3] = 0;
-              } else if (brightness < 34) {
-                data[i + 3] = Math.round(((brightness - 18) / 16) * 255);
+              const enqueueIfWhite = (idx) => {
+                if (!visited[idx] && isNearWhite(idx)) {
+                  visited[idx] = 1;
+                  queue[tail++] = idx;
+                }
+              };
+
+              for (let x = 0; x < w; x++) {
+                enqueueIfWhite(x);
+                enqueueIfWhite((h - 1) * w + x);
+              }
+              for (let y = 0; y < h; y++) {
+                enqueueIfWhite(y * w);
+                enqueueIfWhite(y * w + (w - 1));
+              }
+
+              while (head < tail) {
+                const curr = queue[head++];
+                data[curr * 4 + 3] = 0;
+                const cx = curr % w;
+                const cy = (curr / w) | 0;
+                if (cx > 0) enqueueIfWhite(curr - 1);
+                if (cx < w - 1) enqueueIfWhite(curr + 1);
+                if (cy > 0) enqueueIfWhite(curr - w);
+                if (cy < h - 1) enqueueIfWhite(curr + w);
               }
             }
-          } else if (mode === 'light-edges') {
-            const w = c.width, h = c.height;
-            const visited = new Uint8Array(w * h);
-            const queue = new Int32Array(w * h);
-            let head = 0, tail = 0;
 
-            const isNearWhite = (idx) => {
-              const o = idx * 4;
-              return data[o] > 240 && data[o + 1] > 240 && data[o + 2] > 240;
-            };
+            ctx.putImageData(imgData, 0, 0);
+            img.src = c.toDataURL('image/png');
+          } catch {
+            if (mode === 'dark') img.style.mixBlendMode = 'lighten';
+          }
+        };
 
-            for (let x = 0; x < w; x++) {
-              const top = x, bot = (h - 1) * w + x;
-              if (!visited[top] && isNearWhite(top)) { visited[top] = 1; queue[tail++] = top; }
-              if (!visited[bot] && isNearWhite(bot)) { visited[bot] = 1; queue[tail++] = bot; }
-            }
-            for (let y = 0; y < h; y++) {
-              const left = y * w, right = y * w + (w - 1);
-              if (!visited[left] && isNearWhite(left)) { visited[left] = 1; queue[tail++] = left; }
-              if (!visited[right] && isNearWhite(right)) { visited[right] = 1; queue[tail++] = right; }
-            }
+        if (img.complete && img.naturalWidth > 0) process();
+        else img.addEventListener('load', process, { once: true });
+      }
 
-            while (head < tail) {
-              const curr = queue[head++];
-              data[curr * 4 + 3] = 0;
-              const cx = curr % w, cy = (curr / w) | 0;
-              if (cx > 0 && !visited[curr - 1] && isNearWhite(curr - 1)) { visited[curr - 1] = 1; queue[tail++] = curr - 1; }
-              if (cx < w - 1 && !visited[curr + 1] && isNearWhite(curr + 1)) { visited[curr + 1] = 1; queue[tail++] = curr + 1; }
-              if (cy > 0 && !visited[curr - w] && isNearWhite(curr - w)) { visited[curr - w] = 1; queue[tail++] = curr - w; }
-              if (cy < h - 1 && !visited[curr + w] && isNearWhite(curr + w)) { visited[curr + w] = 1; queue[tail++] = curr + w; }
+      ['catTopperImg', 'pachonDecorImg', 'letterSecImg', 'secretFlower9Img'].forEach((id) =>
+        stripSolidBackground(id, 'dark')
+      );
+      stripSolidBackground('nsnupistarDecorImg', 'light-edges');
+
+      /* ======================================================================
+         3. STARFIELD & CONFETTI CANVAS CONTROLLERS
+         ====================================================================== */
+      function createStarfield(canvasId, { count, colorRgb, allowSparkles = false, modeClasses }) {
+        const canvas = $(canvasId);
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let rafId = null;
+
+        const isActive = () => modeClasses.some((cls) => document.body.classList.contains(cls));
+
+        function resize() {
+          const scale = modeClasses.includes('cake-mode') ? 1.1 : 1;
+          canvas.width = window.innerWidth * scale;
+          canvas.height = window.innerHeight * scale;
+          stars = Array.from({ length: count }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.8 + 0.5,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.025 + 0.01,
+            isSparkle: allowSparkles && Math.random() > 0.84
+          }));
+        }
+
+        function drawSparkle(x, y, size, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.fillStyle = `rgba(${colorRgb}, ${alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(0, -size * 2.2);
+          ctx.quadraticCurveTo(0, 0, size * 2.2, 0);
+          ctx.quadraticCurveTo(0, 0, 0, size * 2.2);
+          ctx.quadraticCurveTo(0, 0, -size * 2.2, 0);
+          ctx.quadraticCurveTo(0, 0, 0, -size * 2.2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function frame() {
+          if (!isActive()) {
+            rafId = null;
+            return;
+          }
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (const s of stars) {
+            s.phase += s.speed;
+            const alpha = 0.25 + 0.7 * Math.abs(Math.sin(s.phase));
+            if (s.isSparkle) {
+              drawSparkle(s.x, s.y, s.r * 1.6, alpha);
+            } else {
+              ctx.fillStyle = `rgba(${colorRgb}, ${alpha})`;
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+              ctx.fill();
             }
           }
-
-          ctx.putImageData(imgData, 0, 0);
-          img.src = c.toDataURL('image/png');
-        } catch (e) {
-          if (mode === 'dark') img.style.mixBlendMode = 'lighten';
+          rafId = requestAnimationFrame(frame);
         }
+
+        window.addEventListener('resize', () => {
+          if (isActive()) resize();
+        });
+
+        return {
+          start() {
+            resize();
+            if (!rafId) rafId = requestAnimationFrame(frame);
+          }
+        };
+      }
+
+      const starfields = {
+        cake: createStarfield('cakeStarCanvas', { count: 95, colorRgb: '245, 224, 255', modeClasses: ['cake-mode'] }),
+        cosmic: createStarfield('cosmicStarCanvas', { count: 130, colorRgb: '218, 176, 255', allowSparkles: true, modeClasses: ['gifts-mode', 'music-mode'] }),
+        letter: createStarfield('letterStarCanvas', { count: 115, colorRgb: '226, 188, 255', allowSparkles: true, modeClasses: ['letter-mode'] })
       };
-      if (img.complete && img.naturalWidth > 0) process();
-      else img.addEventListener('load', process, { once: true });
-    }
 
-    function stripDarkBackground(imgId) {
-      stripSolidBackgroundFromElement(document.getElementById(imgId), 'dark');
-    }
+      const confetti = (() => {
+        const canvas = $('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        const colors = ['#a770ef', '#cf8bf3', '#ffe11a', '#ffffff', '#7b3fe4', '#f9a8d4'];
+        let pieces = [];
+        let rafId = null;
 
-    stripDarkBackground('catTopperImg');
-    stripDarkBackground('pachonDecorImg');
-    stripDarkBackground('letterSecImg');
-    stripDarkBackground('secretFlower9Img');
-    stripSolidBackgroundFromElement(document.getElementById('nsnupistarDecorImg'), 'light-edges');
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
 
-    /* =========================================
-       RENDER SPARKLER CANDLES ON CAKE
-       ========================================= */
-    function renderSparklerCandles(count = 4) {
-      const sparkSvg = `
-        <svg class="spark-burst" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 2 L23 15 L36 12 L25 20 L36 28 L23 25 L20 38 L17 25 L4 28 L15 20 L4 12 L17 15 Z" fill="#ffd43b"/>
-          <circle cx="20" cy="20" r="4" fill="#ffffff"/>
-        </svg>
-      `;
-      sparklersRow.innerHTML = Array.from({ length: count }, () => `
-        <div class="candle-stick">
-          <span class="wish-smoke">💨</span>
-          ${sparkSvg}
-        </div>
-      `).join('');
-    }
-    renderSparklerCandles(4);
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let active = false;
+          for (const p of pieces) {
+            p.y += p.speedY;
+            p.x += p.speedX;
+            p.rotation += p.spin;
+            if (p.y < canvas.height + 20) active = true;
 
-    /* =========================================
-       REUSABLE STARFIELD CONTROLLER
-       ========================================= */
-    function createStarfield(canvasId, { count, colorRgb, allowSparkles = false, modeClasses }) {
-      const canvas = document.getElementById(canvasId);
-      const ctx = canvas.getContext('2d');
-      let stars = [];
-      let rafId = null;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          }
+          if (active) rafId = requestAnimationFrame(animate);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
 
-      const isActive = () => modeClasses.some((cls) => document.body.classList.contains(cls));
+        window.addEventListener('resize', resize);
+        resize();
 
-      function resize() {
-        const scale = modeClasses.includes('cake-mode') ? 1.1 : 1;
-        canvas.width = window.innerWidth * scale;
-        canvas.height = window.innerHeight * scale;
-        stars = Array.from({ length: count }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 1.8 + 0.5,
-          phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.025 + 0.01,
-          isSparkle: allowSparkles && Math.random() > 0.84
-        }));
+        return {
+          launch() {
+            pieces = Array.from({ length: 110 }, () => ({
+              x: Math.random() * canvas.width,
+              y: Math.random() * -canvas.height * 0.6,
+              size: Math.random() * 8 + 5,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              speedY: Math.random() * 3 + 2.5,
+              speedX: (Math.random() - 0.5) * 2.5,
+              rotation: Math.random() * 360,
+              spin: (Math.random() - 0.5) * 8
+            }));
+            cancelAnimationFrame(rafId);
+            animate();
+          }
+        };
+      })();
+
+      /* ======================================================================
+         4. PAGE 2: CAKE SPARKLERS & CASSETTE AUDIO
+         ====================================================================== */
+      function renderSparklerCandles(count = 4) {
+        const sparkSvg = `
+          <svg class="spark-burst" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2 L23 15 L36 12 L25 20 L36 28 L23 25 L20 38 L17 25 L4 28 L15 20 L4 12 L17 15 Z" fill="#ffd43b" />
+            <circle cx="20" cy="20" r="4" fill="#ffffff" />
+          </svg>`;
+        el.sparklersRow.innerHTML = Array.from({ length: count }, () => `
+          <div class="candle-stick">
+            <span class="wish-smoke">💨</span>
+            ${sparkSvg}
+          </div>
+        `).join('');
+      }
+      renderSparklerCandles(4);
+
+      function stopBirthdaySong() {
+        el.birthdaySongAudio.loop = false;
+        el.birthdaySongAudio.pause();
+        el.birthdaySongAudio.currentTime = 0;
+        el.cakeTapeBtn.classList.remove('playing');
       }
 
-      function drawSparkle(x, y, size, alpha) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.fillStyle = `rgba(${colorRgb}, ${alpha})`;
-        ctx.beginPath();
-        ctx.moveTo(0, -size * 2.2);
-        ctx.quadraticCurveTo(0, 0, size * 2.2, 0);
-        ctx.quadraticCurveTo(0, 0, 0, size * 2.2);
-        ctx.quadraticCurveTo(0, 0, -size * 2.2, 0);
-        ctx.quadraticCurveTo(0, 0, 0, -size * 2.2);
-        ctx.fill();
-        ctx.restore();
+      function startBirthdaySongOnPage2() {
+        el.birthdaySongAudio.loop = true;
+        el.birthdaySongAudio.currentTime = 0;
+        el.birthdaySongAudio.play()
+          .then(() => {
+            if (document.body.classList.contains('cake-mode')) {
+              el.cakeTapeBtn.classList.add('playing');
+            } else {
+              stopBirthdaySong();
+            }
+          })
+          .catch(() => {
+            const unlockOnce = () => {
+              if (document.body.classList.contains('cake-mode')) {
+                el.birthdaySongAudio.loop = true;
+                el.birthdaySongAudio.play()
+                  .then(() => el.cakeTapeBtn.classList.add('playing'))
+                  .catch(() => {});
+              }
+              window.removeEventListener('pointerdown', unlockOnce);
+              window.removeEventListener('keydown', unlockOnce);
+            };
+            window.addEventListener('pointerdown', unlockOnce, { once: true });
+            window.addEventListener('keydown', unlockOnce, { once: true });
+          });
       }
 
-      function frame() {
-        if (!isActive()) {
-          rafId = null;
+      el.cakeTapeBtn.addEventListener('click', () => {
+        if (!el.birthdaySongAudio.paused) {
+          stopBirthdaySong();
+        } else if (document.body.classList.contains('cake-mode')) {
+          el.birthdaySongAudio.loop = true;
+          el.birthdaySongAudio.play()
+            .then(() => el.cakeTapeBtn.classList.add('playing'))
+            .catch(() => el.cakeTapeBtn.classList.remove('playing'));
+        }
+      });
+
+      el.birthdaySongAudio.addEventListener('ended', () => {
+        if (!document.body.classList.contains('cake-mode')) stopBirthdaySong();
+      });
+
+      /* ======================================================================
+         5. PAGE 3: 3D HEADER PARALLAX
+         ====================================================================== */
+      function animateGiftsParallax() {
+        if (!document.body.classList.contains('gifts-mode')) {
+          state.tiltRafId = null;
           return;
         }
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (const s of stars) {
-          s.phase += s.speed;
-          const alpha = 0.25 + 0.7 * Math.abs(Math.sin(s.phase));
-          if (s.isSparkle) {
-            drawSparkle(s.x, s.y, s.r * 1.6, alpha);
-          } else {
-            ctx.fillStyle = `rgba(${colorRgb}, ${alpha})`;
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
+        state.currentX += (state.targetX - state.currentX) * 0.06;
+        state.currentY += (state.targetY - state.currentY) * 0.06;
+        if (el.giftsHeader3D) {
+          el.giftsHeader3D.style.transform = `translate3d(${state.currentX * 14}px, ${state.currentY * 10}px, 24px)`;
         }
-        rafId = requestAnimationFrame(frame);
+        state.tiltRafId = requestAnimationFrame(animateGiftsParallax);
       }
 
-      function start() {
-        resize();
-        if (!rafId) rafId = requestAnimationFrame(frame);
+      function startGiftsParallax() {
+        if (!state.tiltRafId) state.tiltRafId = requestAnimationFrame(animateGiftsParallax);
       }
 
-      window.addEventListener('resize', () => {
-        if (isActive()) resize();
+      window.addEventListener('mousemove', (e) => {
+        if (!document.body.classList.contains('gifts-mode')) return;
+        state.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+        state.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
       });
 
-      return { start };
-    }
+      /* ======================================================================
+         6. PAGE 4: MUSIC PLAYER & DEDICATED SONG
+         ====================================================================== */
+      const defaultCover =
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236c3ec7'/%3E%3Cstop offset='100%25' stop-color='%23c496ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23g)'/%3E%3Ccircle cx='60' cy='60' r='34' fill='%23251242' opacity='0.85'/%3E%3Ccircle cx='60' cy='60' r='11' fill='%23d8b8ff'/%3E%3Ccircle cx='60' cy='60' r='4' fill='%23251242'/%3E%3C/svg%3E";
 
-    const cakeStars = createStarfield('cakeStarCanvas', {
-      count: 95,
-      colorRgb: '245, 224, 255',
-      modeClasses: ['cake-mode']
-    });
+      const playlist = [
+        { title: 'Araw-Araw', artist: 'Ben & Ben', src: 'Araw-Araw.mp3', cover: 'arawarawcover.jpg', duration: '5:28', liked: true },
+        { title: 'sa bawat sandali', artist: 'Amiel Sol', src: 'Sa Bawat Sandali.mp3', cover: 'bawatsandalicover.jpg', duration: '4:12', liked: false },
+        { title: 'Aphrodite', artist: 'The Ridleys', src: 'Aphrodite.mp3', cover: 'ridleyscover.jpg', duration: '4:05', liked: false },
+        { title: 'Purple', artist: 'Olivia Rodrigo', src: 'Purple.mp3', cover: 'npurplecover.jpg', duration: '5:35', liked: false },
+        { title: 'You!', artist: 'Lany', src: 'You!.mp3', cover: 'nyoucover.jpg', duration: '4:32', liked: false }
+      ];
 
-    const cosmicStars = createStarfield('cosmicStarCanvas', {
-      count: 130,
-      colorRgb: '218, 176, 255',
-      allowSparkles: true,
-      modeClasses: ['gifts-mode', 'music-mode']
-    });
+      const specialSong = {
+        title: 'Song That Reminds Me of You',
+        artist: 'Your Artist',
+        src: 'reminds_me_of_you.mp3',
+        cover: defaultCover,
+        duration: '3:45'
+      };
 
-    const letterStars = createStarfield('letterStarCanvas', {
-      count: 115,
-      colorRgb: '226, 188, 255',
-      allowSparkles: true,
-      modeClasses: ['letter-mode']
-    });
+      const player = {
+        audio: $('audioPlayer'),
+        cover: $('currentCover'),
+        title: $('currentTitle'),
+        artist: $('currentArtist'),
+        slider: $('progressSlider'),
+        currTime: $('currentTimeEl'),
+        durTime: $('durationTimeEl'),
+        playPauseBtn: $('playPauseBtn'),
+        playIcon: $('playIcon'),
+        pauseIcon: $('pauseIcon'),
+        prevBtn: $('prevBtn'),
+        nextBtn: $('nextBtn'),
+        shuffleBtn: $('shuffleBtn'),
+        repeatBtn: $('repeatBtn'),
+        listEl: $('playlistEl'),
+        vinyl: $('vinylDisc'),
+        snoopy: $('snoopyMusic'),
+        dedCard: $('dedicationCard'),
+        dedCover: $('dedicationCover'),
+        dedTitle: $('dedicationTitle'),
+        dedArtist: $('dedicationArtist'),
+        dedPlayBtn: $('dedicationPlayBtn'),
+        dedPlayIcon: $('dedPlayIcon'),
+        dedPauseIcon: $('dedPauseIcon'),
+        index: 0,
+        isPlaying: false,
+        isShuffle: false,
+        isRepeat: false,
+        isSpecial: false
+      };
 
-    /* =========================================
-       3D TILT PARALLAX ON PAGE 3 HEADER
-       ========================================= */
-    const giftsHeader3D = document.getElementById('giftsHeader3D');
-    let tiltRafId = null;
+      player.dedCover.src = specialSong.cover || defaultCover;
+      player.dedCover.onerror = () => { player.dedCover.src = defaultCover; };
+      player.dedTitle.textContent = specialSong.title;
+      player.dedArtist.textContent = specialSong.artist;
 
-    function animateGiftsParallax() {
-      if (!document.body.classList.contains('gifts-mode')) {
-        tiltRafId = null;
-        return;
+      function formatTime(sec) {
+        if (!isFinite(sec)) return '0:00';
+        const mins = Math.floor(sec / 60);
+        const secs = Math.floor(sec % 60).toString().padStart(2, '0');
+        return `${mins}:${secs}`;
       }
-      currentX += (targetX - currentX) * 0.06;
-      currentY += (targetY - currentY) * 0.06;
-      if (giftsHeader3D) {
-        giftsHeader3D.style.transform = `translate3d(${currentX * 14}px, ${currentY * 10}px, 24px)`;
-      }
-      tiltRafId = requestAnimationFrame(animateGiftsParallax);
-    }
 
-    function startGiftsParallax() {
-      if (!tiltRafId) tiltRafId = requestAnimationFrame(animateGiftsParallax);
-    }
-
-    window.addEventListener('mousemove', (e) => {
-      if (!document.body.classList.contains('gifts-mode')) return;
-      targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-      targetY = (e.clientY / window.innerHeight - 0.5) * 2;
-    });
-
-    /* =========================================
-       MUSIC PLAYER ENGINE (PLAYLIST + DEDICATED SONG)
-       ========================================= */
-    const defaultCover = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236c3ec7'/%3E%3Cstop offset='100%25' stop-color='%23c496ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23g)'/%3E%3Ccircle cx='60' cy='60' r='34' fill='%23251242' opacity='0.85'/%3E%3Ccircle cx='60' cy='60' r='11' fill='%23d8b8ff'/%3E%3Ccircle cx='60' cy='60' r='4' fill='%23251242'/%3E%3C/svg%3E";
-
-    const playlist = [
-      { title: "Araw-araw", artist: "Ben & Ben", src: "Araw-Araw.mp3", cover: 'arawarawcover.jpg', duration: "5:28", liked: true },
-      { title: "sa bawat sandali", artist: "Amiel Sol", src: "Sa Bawat Sandali.mp3", cover: 'bawatsandalicover.jpg', duration: "5:35", liked: false },
-      { title: "Aphrodite", artist: "The Ridleys", src: "Aphrodite.mp3", cover: 'ridleyscover.jpg', duration: "4:05", liked: false },
-      { title: "Purple", artist: "Olivia Rodrigo", src: "Purple.mp3", cover: 'npurplecover.jpg', duration: "4:00", liked: false },
-      { title: "You!", artist: "Lany", src: "You!.mp3", cover: 'nyoucover.jpg', duration: "4:32", liked: false }
-    ];
-
-    // Separate Song That Reminds Me of You
-    const specialSong = {
-      title: "Song That Reminds Me of You",
-      artist: "Your Artist",
-      src: "reminds_me_of_you.mp3",
-      cover: defaultCover,
-      duration: "3:45"
-    };
-
-    const audioPlayer = document.getElementById('audioPlayer');
-    const currentCover = document.getElementById('currentCover');
-    const currentTitle = document.getElementById('currentTitle');
-    const currentArtist = document.getElementById('currentArtist');
-    const progressSlider = document.getElementById('progressSlider');
-    const currentTimeEl = document.getElementById('currentTimeEl');
-    const durationTimeEl = document.getElementById('durationTimeEl');
-    const playPauseBtn = document.getElementById('playPauseBtn');
-    const playIcon = document.getElementById('playIcon');
-    const pauseIcon = document.getElementById('pauseIcon');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const shuffleBtn = document.getElementById('shuffleBtn');
-    const repeatBtn = document.getElementById('repeatBtn');
-    const playlistEl = document.getElementById('playlistEl');
-    const vinylDisc = document.getElementById('vinylDisc');
-    const snoopyMusic = document.getElementById('snoopyMusic');
-
-    // Separate Dedication Elements
-    const dedicationCard = document.getElementById('dedicationCard');
-    const dedicationCover = document.getElementById('dedicationCover');
-    const dedicationTitle = document.getElementById('dedicationTitle');
-    const dedicationArtist = document.getElementById('dedicationArtist');
-    const dedicationPlayBtn = document.getElementById('dedicationPlayBtn');
-    const dedPlayIcon = document.getElementById('dedPlayIcon');
-    const dedPauseIcon = document.getElementById('dedPauseIcon');
-
-    dedicationCover.src = specialSong.cover || defaultCover;
-    dedicationCover.onerror = () => { dedicationCover.src = defaultCover; };
-    dedicationTitle.textContent = specialSong.title;
-    dedicationArtist.textContent = specialSong.artist;
-
-    let currentTrackIndex = 0;
-    let isPlaying = false;
-    let isShuffle = false;
-    let isRepeat = false;
-    let isSpecialTrackActive = false;
-
-    function formatTime(sec) {
-      if (!isFinite(sec)) return "0:00";
-      const mins = Math.floor(sec / 60);
-      const secs = Math.floor(sec % 60).toString().padStart(2, '0');
-      return `${mins}:${secs}`;
-    }
-
-    function renderPlaylist() {
-      playlistEl.innerHTML = '';
-      playlist.forEach((track, idx) => {
-        const li = document.createElement('li');
-        li.className = 'playlist-row' + (!isSpecialTrackActive && idx === currentTrackIndex ? ' active' : '');
-        li.innerHTML = `
-          <div class="pl-info">
-            <span class="pl-title">${track.title}</span>
-            <span class="pl-artist">${track.artist}</span>
-          </div>
-          <div class="pl-right">
-            <span class="pl-duration">${track.duration}</span>
-            <button class="heart-btn ${track.liked ? 'liked' : ''}" aria-label="Like song">
-              ${track.liked ? '♥' : '♡'}
-            </button>
-          </div>
-        `;
-        li.addEventListener('click', (e) => {
-          if (!e.target.closest('.heart-btn')) loadTrack(idx, true);
+      function renderPlaylist() {
+        player.listEl.innerHTML = '';
+        playlist.forEach((track, idx) => {
+          const li = document.createElement('li');
+          li.className = 'playlist-row' + (!player.isSpecial && idx === player.index ? ' active' : '');
+          li.innerHTML = `
+            <div class="pl-info">
+              <span class="pl-title">${track.title}</span>
+              <span class="pl-artist">${track.artist}</span>
+            </div>
+            <div class="pl-right">
+              <span class="pl-duration">${track.duration}</span>
+              <button class="heart-btn ${track.liked ? 'liked' : ''}" aria-label="Like song">
+                ${track.liked ? '♥' : '♡'}
+              </button>
+            </div>`;
+          li.addEventListener('click', (e) => {
+            if (!e.target.closest('.heart-btn')) loadTrack(idx, true);
+          });
+          li.querySelector('.heart-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            track.liked = !track.liked;
+            renderPlaylist();
+          });
+          player.listEl.appendChild(li);
         });
-        li.querySelector('.heart-btn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          track.liked = !track.liked;
-          renderPlaylist();
-        });
-        playlistEl.appendChild(li);
-      });
-    }
-
-    function setPlayingVisuals(playing) {
-      isPlaying = playing;
-      const mainPlaying = playing && !isSpecialTrackActive;
-      const specialPlaying = playing && isSpecialTrackActive;
-
-      playIcon.style.display = mainPlaying ? 'none' : 'block';
-      pauseIcon.style.display = mainPlaying ? 'block' : 'none';
-
-      dedPlayIcon.style.display = specialPlaying ? 'none' : 'block';
-      dedPauseIcon.style.display = specialPlaying ? 'block' : 'none';
-      dedicationCard.classList.toggle('active-song', isSpecialTrackActive);
-
-      vinylDisc.classList.toggle('spinning', playing);
-      snoopyMusic.classList.toggle('vibing', playing);
-    }
-
-    function loadTrack(index, autoPlay = false) {
-      isSpecialTrackActive = false;
-      currentTrackIndex = index;
-      const track = playlist[index];
-      currentTitle.textContent = track.title;
-      currentArtist.textContent = track.artist;
-      currentCover.src = track.cover || defaultCover;
-      currentCover.onerror = () => { currentCover.src = defaultCover; };
-      durationTimeEl.textContent = track.duration;
-      currentTimeEl.textContent = "0:00";
-      progressSlider.value = 0;
-
-      audioPlayer.src = encodeURI(track.src);
-      audioPlayer.load();
-      renderPlaylist();
-      if (autoPlay) playTrack();
-      else setPlayingVisuals(false);
-    }
-
-    function loadSpecialSong(autoPlay = true) {
-      isSpecialTrackActive = true;
-      currentTitle.textContent = specialSong.title;
-      currentArtist.textContent = specialSong.artist;
-      currentCover.src = specialSong.cover || defaultCover;
-      currentCover.onerror = () => { currentCover.src = defaultCover; };
-      durationTimeEl.textContent = specialSong.duration;
-      currentTimeEl.textContent = "0:00";
-      progressSlider.value = 0;
-
-      audioPlayer.src = encodeURI(specialSong.src);
-      audioPlayer.load();
-      renderPlaylist();
-      if (autoPlay) playTrack();
-      else setPlayingVisuals(false);
-    }
-
-    function playTrack() {
-      audioPlayer.play()
-        .then(() => setPlayingVisuals(true))
-        .catch(() => setPlayingVisuals(false));
-    }
-
-    function pauseTrack() {
-      audioPlayer.pause();
-      setPlayingVisuals(false);
-    }
-
-    playPauseBtn.addEventListener('click', () => {
-      if (isSpecialTrackActive) {
-        loadTrack(currentTrackIndex, true);
-      } else {
-        isPlaying ? pauseTrack() : playTrack();
       }
-    });
 
-    dedicationPlayBtn.addEventListener('click', () => {
-      if (isSpecialTrackActive && isPlaying) {
-        pauseTrack();
-      } else if (isSpecialTrackActive && !isPlaying) {
-        playTrack();
-      } else {
-        loadSpecialSong(true);
+      function setPlayingVisuals(playing) {
+        player.isPlaying = playing;
+        const mainPlaying = playing && !player.isSpecial;
+        const specialPlaying = playing && player.isSpecial;
+
+        player.playIcon.style.display = mainPlaying ? 'none' : 'block';
+        player.pauseIcon.style.display = mainPlaying ? 'block' : 'none';
+        player.dedPlayIcon.style.display = specialPlaying ? 'none' : 'block';
+        player.dedPauseIcon.style.display = specialPlaying ? 'block' : 'none';
+        player.dedCard.classList.toggle('active-song', player.isSpecial);
+
+        player.vinyl.classList.toggle('spinning', playing);
+        player.snoopy.classList.toggle('vibing', playing);
       }
-    });
 
-    prevBtn.addEventListener('click', () => {
-      loadTrack((currentTrackIndex - 1 + playlist.length) % playlist.length, true);
-    });
+      function applyTrackMetadata(track, autoPlay) {
+        player.title.textContent = track.title;
+        player.artist.textContent = track.artist;
+        player.cover.src = track.cover || defaultCover;
+        player.cover.onerror = () => { player.cover.src = defaultCover; };
+        player.durTime.textContent = track.duration;
+        player.currTime.textContent = '0:00';
+        player.slider.value = 0;
 
-    nextBtn.addEventListener('click', () => {
-      let nextIndex;
-      if (isShuffle && playlist.length > 1) {
-        do { nextIndex = Math.floor(Math.random() * playlist.length); } while (nextIndex === currentTrackIndex);
-      } else {
-        nextIndex = (currentTrackIndex + 1) % playlist.length;
-      }
-      loadTrack(nextIndex, true);
-    });
-
-    shuffleBtn.addEventListener('click', () => {
-      isShuffle = !isShuffle;
-      shuffleBtn.classList.toggle('active-toggle', isShuffle);
-    });
-
-    repeatBtn.addEventListener('click', () => {
-      isRepeat = !isRepeat;
-      repeatBtn.classList.toggle('active-toggle', isRepeat);
-    });
-
-    audioPlayer.addEventListener('loadedmetadata', () => {
-      const formatted = formatTime(audioPlayer.duration);
-      durationTimeEl.textContent = formatted;
-      if (isSpecialTrackActive) {
-        specialSong.duration = formatted;
-      } else {
-        playlist[currentTrackIndex].duration = formatted;
+        player.audio.src = encodeURI(track.src);
+        player.audio.load();
         renderPlaylist();
+        if (autoPlay) playTrack();
+        else setPlayingVisuals(false);
       }
-    });
 
-    audioPlayer.addEventListener('timeupdate', () => {
-      if (audioPlayer.duration) {
-        progressSlider.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
-        currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+      function loadTrack(index, autoPlay = false) {
+        player.isSpecial = false;
+        player.index = index;
+        applyTrackMetadata(playlist[index], autoPlay);
       }
-    });
 
-    progressSlider.addEventListener('input', () => {
-      if (audioPlayer.duration) audioPlayer.currentTime = (progressSlider.value / 100) * audioPlayer.duration;
-    });
+      function loadSpecialSong(autoPlay = true) {
+        player.isSpecial = true;
+        applyTrackMetadata(specialSong, autoPlay);
+      }
 
-    audioPlayer.addEventListener('ended', () => {
-      if (isRepeat) {
-        audioPlayer.currentTime = 0;
-        playTrack();
-      } else if (isSpecialTrackActive) {
+      function playTrack() {
+        player.audio.play()
+          .then(() => setPlayingVisuals(true))
+          .catch(() => setPlayingVisuals(false));
+      }
+
+      function pauseTrack() {
+        player.audio.pause();
         setPlayingVisuals(false);
-      } else {
-        nextBtn.click();
       }
-    });
 
-    loadTrack(0, false);
+      player.playPauseBtn.addEventListener('click', () => {
+        if (player.isSpecial) loadTrack(player.index, true);
+        else player.isPlaying ? pauseTrack() : playTrack();
+      });
 
-    /* =========================================
-       RETRO ERROR POPUPS ("No" BUTTON)
-       ========================================= */
-    const popupMessages = [
-      { title: "OOOPS ERROR !", subtitle: "Open it, please" },
-      { title: "OOOPS ERROR !", subtitle: "Pretty please? 🥺" },
-      { title: "SYSTEM ALERT !", subtitle: "Snoopy insists! ⭐" },
-      { title: "NICE TRY !", subtitle: "You can't ignore this 💜" },
-      { title: "OOOPS ERROR !", subtitle: "Just click OPEN!!" }
-    ];
+      player.dedPlayBtn.addEventListener('click', () => {
+        if (player.isSpecial && player.isPlaying) pauseTrack();
+        else if (player.isSpecial && !player.isPlaying) playTrack();
+        else loadSpecialSong(true);
+      });
 
-    let popupCount = 0;
+      player.prevBtn.addEventListener('click', () => {
+        loadTrack((player.index - 1 + playlist.length) % playlist.length, true);
+      });
 
-    function createRetroWindow(offsetX, offsetY, isBackDecor = false, msgIndex = 0) {
-      const win = document.createElement('div');
-      win.className = 'retro-window';
-      win.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
-      const msg = popupMessages[msgIndex % popupMessages.length];
+      player.nextBtn.addEventListener('click', () => {
+        let nextIndex;
+        if (player.isShuffle && playlist.length > 1) {
+          do {
+            nextIndex = Math.floor(Math.random() * playlist.length);
+          } while (nextIndex === player.index);
+        } else {
+          nextIndex = (player.index + 1) % playlist.length;
+        }
+        loadTrack(nextIndex, true);
+      });
 
-      win.innerHTML = `
-        <div class="retro-titlebar">
-          <button class="win-ctrl-btn win-min" aria-label="Minimize">_</button>
-          <button class="win-ctrl-btn win-close" aria-label="Close">×</button>
-        </div>
-        <div class="retro-body">
-          ${isBackDecor ? '' : `
-            <div class="retro-content">
-              <svg class="warning-icon" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M44 10 C47 5, 53 5, 56 10 L92 75 C95 80, 92 85, 86 85 L14 85 C8 85, 5 80, 8 75 Z"
-                      fill="#fff01f" stroke="#111111" stroke-width="6" stroke-linejoin="round"/>
-                <rect x="45.5" y="29" width="9" height="28" rx="4.5" fill="#111111"/>
-                <circle cx="50" cy="69" r="5.5" fill="#111111"/>
-              </svg>
-              <div class="retro-text">
-                <h2>${msg.title}</h2>
-                <p>${msg.subtitle}</p>
+      player.shuffleBtn.addEventListener('click', () => {
+        player.isShuffle = !player.isShuffle;
+        player.shuffleBtn.classList.toggle('active-toggle', player.isShuffle);
+      });
+
+      player.repeatBtn.addEventListener('click', () => {
+        player.isRepeat = !player.isRepeat;
+        player.repeatBtn.classList.toggle('active-toggle', player.isRepeat);
+      });
+
+      player.audio.addEventListener('loadedmetadata', () => {
+        const formatted = formatTime(player.audio.duration);
+        player.durTime.textContent = formatted;
+        if (player.isSpecial) {
+          specialSong.duration = formatted;
+        } else {
+          playlist[player.index].duration = formatted;
+          renderPlaylist();
+        }
+      });
+
+      player.audio.addEventListener('timeupdate', () => {
+        if (player.audio.duration) {
+          player.slider.value = (player.audio.currentTime / player.audio.duration) * 100;
+          player.currTime.textContent = formatTime(player.audio.currentTime);
+        }
+      });
+
+      player.slider.addEventListener('input', () => {
+        if (player.audio.duration) {
+          player.audio.currentTime = (player.slider.value / 100) * player.audio.duration;
+        }
+      });
+
+      player.audio.addEventListener('ended', () => {
+        if (player.isRepeat) {
+          player.audio.currentTime = 0;
+          playTrack();
+        } else if (player.isSpecial) {
+          setPlayingVisuals(false);
+        } else {
+          player.nextBtn.click();
+        }
+      });
+
+      loadTrack(0, false);
+
+      /* ======================================================================
+         7. RETRO ERROR POPUPS ("No" BUTTON)
+         ====================================================================== */
+      const popupMessages = [
+        { title: 'OOOPS ERROR !', subtitle: 'Open it, please' },
+        { title: 'OOOPS ERROR !', subtitle: 'Pretty please? 🥺' },
+        { title: 'SYSTEM ALERT !', subtitle: 'Snoopy insists! ⭐' },
+        { title: 'NICE TRY !', subtitle: "You can't ignore this 💜" },
+        { title: 'OOOPS ERROR !', subtitle: 'Just click OPEN!!' }
+      ];
+
+      function createRetroWindow(offsetX, offsetY, isBackDecor = false, msgIndex = 0) {
+        const win = document.createElement('div');
+        win.className = 'retro-window';
+        win.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        const msg = popupMessages[msgIndex % popupMessages.length];
+
+        win.innerHTML = `
+          <div class="retro-titlebar">
+            <button class="win-ctrl-btn win-min" aria-label="Minimize">_</button>
+            <button class="win-ctrl-btn win-close" aria-label="Close">×</button>
+          </div>
+          <div class="retro-body">
+            ${isBackDecor ? '' : `
+              <div class="retro-content">
+                <svg class="warning-icon" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M44 10 C47 5, 53 5, 56 10 L92 75 C95 80, 92 85, 86 85 L14 85 C8 85, 5 80, 8 75 Z"
+                        fill="#fff01f" stroke="#111111" stroke-width="6" stroke-linejoin="round" />
+                  <rect x="45.5" y="29" width="9" height="28" rx="4.5" fill="#111111" />
+                  <circle cx="50" cy="69" r="5.5" fill="#111111" />
+                </svg>
+                <div class="retro-text">
+                  <h2>${msg.title}</h2>
+                  <p>${msg.subtitle}</p>
+                </div>
               </div>
-            </div>
-            <div class="retro-actions">
-              <button class="retro-btn btn-start">OPEN</button>
-              <button class="retro-btn btn-ignore">Ignore</button>
-            </div>
-          `}
-        </div>
-      `;
+              <div class="retro-actions">
+                <button class="retro-btn btn-start">OPEN</button>
+                <button class="retro-btn btn-ignore">Ignore</button>
+              </div>
+            `}
+          </div>`;
 
-      if (!isBackDecor) {
-        win.querySelector('.btn-start').addEventListener('click', goToCakePage);
-        win.querySelector('.btn-ignore').addEventListener('click', spawnNextPopup);
-        win.querySelector('.win-close').addEventListener('click', spawnNextPopup);
-        win.querySelector('.win-min').addEventListener('click', spawnNextPopup);
+        if (!isBackDecor) {
+          win.querySelector('.btn-start').addEventListener('click', goToCakePage);
+          win.querySelector('.btn-ignore').addEventListener('click', spawnNextPopup);
+          win.querySelector('.win-close').addEventListener('click', spawnNextPopup);
+          win.querySelector('.win-min').addEventListener('click', spawnNextPopup);
+        }
+
+        return win;
       }
 
-      return win;
-    }
-
-    function showInitialErrorPopups() {
-      errorOverlay.innerHTML = '';
-      errorOverlay.classList.add('active');
-      popupCount = 0;
-      errorOverlay.appendChild(createRetroWindow(-16, -20, true));
-      errorOverlay.appendChild(createRetroWindow(10, 10, false, 0));
-    }
-
-    function spawnNextPopup() {
-      popupCount++;
-      const maxSpreadX = Math.min(window.innerWidth * 0.12, 95);
-      const maxSpreadY = Math.min(window.innerHeight * 0.12, 80);
-      const offsetX = popupCount <= 3 ? 10 + popupCount * 14 : (Math.random() * 2 - 1) * maxSpreadX;
-      const offsetY = popupCount <= 3 ? 10 + popupCount * 14 : (Math.random() * 2 - 1) * maxSpreadY;
-      errorOverlay.appendChild(createRetroWindow(offsetX, offsetY, false, popupCount));
-    }
-
-    /* =========================================
-       NAVIGATION & MODALS
-       ========================================= */
-    const modeClasses = ['cake-mode', 'gifts-mode', 'music-mode', 'letter-mode'];
-
-    function showPage(pageKey, bodyModeClass = null, scrollTop = false) {
-      if (pageKey !== 'cake') stopBirthdaySong();
-      errorOverlay.classList.remove('active');
-      errorOverlay.innerHTML = '';
-      pages.home.classList.add('hidden');
-      Object.values(pages).forEach((el) => el.classList.remove('active'));
-      document.body.classList.remove(...modeClasses);
-
-      if (pageKey === 'home') {
-        pages.home.classList.remove('hidden');
-        return;
+      function showInitialErrorPopups() {
+        el.errorOverlay.innerHTML = '';
+        el.errorOverlay.classList.add('active');
+        state.popupCount = 0;
+        el.errorOverlay.appendChild(createRetroWindow(-16, -20, true));
+        el.errorOverlay.appendChild(createRetroWindow(10, 10, false, 0));
       }
 
-      if (bodyModeClass) document.body.classList.add(bodyModeClass);
-      pages[pageKey].classList.add('active');
-      if (scrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    function goToCakePage() {
-      showPage('cake', 'cake-mode', true);
-      cakeStars.start();
-      startBirthdaySongOnPage2();
-      launchConfetti();
-    }
-
-    function goToGiftsPage() {
-      if (!wishMade) {
-        wishPromptNote.textContent = "Make a wish first before going to the next page! ✨🕯️";
-        makeWishBtn.animate(
-          [
-            { transform: 'translateX(0)' },
-            { transform: 'translateX(-6px)' },
-            { transform: 'translateX(6px)' },
-            { transform: 'translateX(0)' }
-          ],
-          { duration: 300 }
-        );
-        return;
+      function spawnNextPopup() {
+        state.popupCount++;
+        const maxSpreadX = Math.min(window.innerWidth * 0.12, 95);
+        const maxSpreadY = Math.min(window.innerHeight * 0.12, 80);
+        const offsetX = state.popupCount <= 3 ? 10 + state.popupCount * 14 : (Math.random() * 2 - 1) * maxSpreadX;
+        const offsetY = state.popupCount <= 3 ? 10 + state.popupCount * 14 : (Math.random() * 2 - 1) * maxSpreadY;
+        el.errorOverlay.appendChild(createRetroWindow(offsetX, offsetY, false, state.popupCount));
       }
-      stopBirthdaySong();
-      showPage('gifts', 'gifts-mode');
-      cosmicStars.start();
-      startGiftsParallax();
-      launchConfetti();
-    }
 
-    function goToMusicPage() {
-      stopBirthdaySong();
-      showPage('music', 'music-mode');
-      cosmicStars.start();
-    }
+      /* ======================================================================
+         8. NAVIGATION & MODALS
+         ====================================================================== */
+      function showPage(pageKey, bodyModeClass = null, scrollTop = false) {
+        if (pageKey !== 'cake') stopBirthdaySong();
+        el.errorOverlay.classList.remove('active');
+        el.errorOverlay.innerHTML = '';
+        views.home.classList.add('hidden');
+        Object.values(views).forEach((v) => v.classList.remove('active'));
+        document.body.classList.remove(...MODE_CLASSES);
 
-    function goToLetterPage() {
-      stopBirthdaySong();
-      showPage('letter', 'letter-mode', true);
-      letterStars.start();
-    }
+        if (pageKey === 'home') {
+          views.home.classList.remove('hidden');
+          return;
+        }
 
-    function goBackHome() {
-      stopBirthdaySong();
-      pauseTrack();
-      closeModal();
-      closeBouquetModal();
-      showPage('home');
-    }
-
-    makeWishBtn.addEventListener('click', () => {
-      wishMade = true;
-      sparklersRow.classList.add('blown-out');
-      wishPromptNote.textContent = "Wish made!! Now click below to see your gifts 💜🌟";
-      makeWishBtn.style.display = 'none';
-      toGiftsBtn.classList.add('unlocked');
-      launchConfetti();
-    });
-
-    ignoreBtn.addEventListener('click', showInitialErrorPopups);
-    openBtn.addEventListener('click', goToCakePage);
-    backFromCakeBtn.addEventListener('click', goBackHome);
-    toGiftsBtn.addEventListener('click', goToGiftsPage);
-    backHomeBtn.addEventListener('click', goToCakePage);
-    document.getElementById('giftMusic').addEventListener('click', goToMusicPage);
-    document.getElementById('musicOkBtn').addEventListener('click', () => {
-      pauseTrack();
-      showPage('gifts', 'gifts-mode');
-      cosmicStars.start();
-      startGiftsParallax();
-    });
-    document.getElementById('giftBox').addEventListener('click', goToLetterPage);
-    backFromLetterBtn.addEventListener('click', () => {
-      closeModal();
-      showPage('gifts', 'gifts-mode');
-      cosmicStars.start();
-      startGiftsParallax();
-    });
-
-    function openBouquetModal() { bouquetOverlay.classList.add('active'); }
-    function closeBouquetModal() { bouquetOverlay.classList.remove('active'); }
-
-    document.getElementById('giftBouquet').addEventListener('click', openBouquetModal);
-    [bouquetOkBtn, bouquetCloseBtn, bouquetMinBtn].forEach((btn) => btn.addEventListener('click', closeBouquetModal));
-    bouquetOverlay.addEventListener('click', (e) => {
-      if (e.target === bouquetOverlay) closeBouquetModal();
-    });
-
-    function openGiftModal(barTitle, htmlContent) {
-      giftModalBarTitle.textContent = barTitle;
-      giftModalBody.innerHTML = htmlContent;
-      giftModalOverlay.classList.add('active');
-    }
-
-    function closeModal() { giftModalOverlay.classList.remove('active'); }
-
-    closeGiftModal.addEventListener('click', closeModal);
-    giftModalOverlay.addEventListener('click', (e) => {
-      if (e.target === giftModalOverlay) closeModal();
-    });
-
-    openEnvelopeBtn.addEventListener('click', () => {
-      launchConfetti();
-      openGiftModal('FOR_YOU.LOVE 💌', `
-        <h3>One More Birthday Wish!</h3>
-        <p style="text-align: left; padding: 0 6px;">
-          You made it all the way to the secret envelope! 💌<br><br>
-          Here's a little birthday promise: whenever you need someone to listen, make you laugh, or remind you how amazing you are, I'm always just one message away.<br><br>
-          Happy Birthday again—may all your wishes come true today and always! 💜✨
-        </p>
-        <button class="retro-btn" onclick="closeModal()">Keep Wish 💜</button>
-      `);
-    });
-
-    /* =========================================
-       CONFETTI EFFECT
-       ========================================= */
-    const canvas = document.getElementById('confetti-canvas');
-    const ctx = canvas.getContext('2d');
-    let pieces = [], animFrame;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    function launchConfetti() {
-      const colors = ['#a770ef', '#cf8bf3', '#ffe11a', '#ffffff', '#7b3fe4', '#f9a8d4'];
-      pieces = Array.from({ length: 110 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * -canvas.height * 0.6,
-        size: Math.random() * 8 + 5,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        speedY: Math.random() * 3 + 2.5,
-        speedX: (Math.random() - 0.5) * 2.5,
-        rotation: Math.random() * 360,
-        spin: (Math.random() - 0.5) * 8
-      }));
-      cancelAnimationFrame(animFrame);
-      animateConfetti();
-    }
-
-    function animateConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      let active = false;
-      for (const p of pieces) {
-        p.y += p.speedY;
-        p.x += p.speedX;
-        p.rotation += p.spin;
-        if (p.y < canvas.height + 20) active = true;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rotation * Math.PI) / 180);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-        ctx.restore();
+        if (bodyModeClass) document.body.classList.add(bodyModeClass);
+        views[pageKey].classList.add('active');
+        if (scrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
       }
-      if (active) animFrame = requestAnimationFrame(animateConfetti);
-      else ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
+
+      function goToCakePage() {
+        showPage('cake', 'cake-mode', true);
+        starfields.cake.start();
+        startBirthdaySongOnPage2();
+        confetti.launch();
+      }
+
+      function goToGiftsPage(celebrate = false) {
+        if (!state.wishMade) {
+          el.wishPromptNote.textContent = 'Make a wish first before going to the next page! ✨🕯️';
+          el.makeWishBtn.animate(
+            [
+              { transform: 'translateX(0)' },
+              { transform: 'translateX(-6px)' },
+              { transform: 'translateX(6px)' },
+              { transform: 'translateX(0)' }
+            ],
+            { duration: 300 }
+          );
+          return;
+        }
+        stopBirthdaySong();
+        showPage('gifts', 'gifts-mode');
+        starfields.cosmic.start();
+        startGiftsParallax();
+        if (celebrate) confetti.launch();
+      }
+
+      function goToMusicPage() {
+        stopBirthdaySong();
+        showPage('music', 'music-mode');
+        starfields.cosmic.start();
+      }
+
+      function goToLetterPage() {
+        stopBirthdaySong();
+        showPage('letter', 'letter-mode', true);
+        starfields.letter.start();
+      }
+
+      function closeModal() {
+        el.giftModalOverlay.classList.remove('active');
+      }
+
+      function closeBouquetModal() {
+        el.bouquetOverlay.classList.remove('active');
+      }
+
+      function goBackHome() {
+        stopBirthdaySong();
+        pauseTrack();
+        closeModal();
+        closeBouquetModal();
+        showPage('home');
+      }
+
+      el.makeWishBtn.addEventListener('click', () => {
+        state.wishMade = true;
+        el.sparklersRow.classList.add('blown-out');
+        el.wishPromptNote.textContent = 'Wish made!! Now click below to see your gifts 💜🌟';
+        el.makeWishBtn.style.display = 'none';
+        el.toGiftsBtn.classList.add('unlocked');
+        confetti.launch();
+      });
+
+      el.ignoreBtn.addEventListener('click', showInitialErrorPopups);
+      el.openBtn.addEventListener('click', goToCakePage);
+      el.backFromCakeBtn.addEventListener('click', goBackHome);
+      el.toGiftsBtn.addEventListener('click', () => goToGiftsPage(true));
+      el.backHomeBtn.addEventListener('click', goToCakePage);
+
+      $('giftMusic').addEventListener('click', goToMusicPage);
+      $('musicOkBtn').addEventListener('click', () => {
+        pauseTrack();
+        goToGiftsPage(false);
+      });
+
+      $('giftBox').addEventListener('click', goToLetterPage);
+      el.backFromLetterBtn.addEventListener('click', () => {
+        closeModal();
+        goToGiftsPage(false);
+      });
+
+      $('giftBouquet').addEventListener('click', () => el.bouquetOverlay.classList.add('active'));
+      [el.bouquetOkBtn, el.bouquetCloseBtn, el.bouquetMinBtn].forEach((btn) =>
+        btn.addEventListener('click', closeBouquetModal)
+      );
+      el.bouquetOverlay.addEventListener('click', (e) => {
+        if (e.target === el.bouquetOverlay) closeBouquetModal();
+      });
+
+      el.closeGiftModal.addEventListener('click', closeModal);
+      el.giftModalOverlay.addEventListener('click', (e) => {
+        if (e.target === el.giftModalOverlay) closeModal();
+      });
+
+      el.openEnvelopeBtn.addEventListener('click', () => {
+        confetti.launch();
+        el.giftModalBarTitle.textContent = 'FOR_YOU.LOVE 💌';
+        el.giftModalBody.innerHTML = `
+          <h3>One More Birthday Wish!</h3>
+          <p>
+            You made it all the way to the secret envelope! 💌<br /><br />
+            Here's a little birthday promise: whenever you need someone to listen, make you laugh, or remind you how amazing you are, I'm always just one message away.<br /><br />
+            Happy Birthday again—may all your wishes come true today and always! 💜✨
+          </p>
+          <button class="retro-btn" id="keepWishBtn">Keep Wish 💜</button>`;
+        $('keepWishBtn').addEventListener('click', closeModal);
+        el.giftModalOverlay.classList.add('active');
+      });
+    })();
   </script>
 </body>
 </html>
