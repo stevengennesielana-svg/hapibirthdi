@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday!!💜</title>
+  <title>Habadu!!💜</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,10 +31,15 @@
       --win-purple-light: #9b79ad;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
     body {
       min-height: 100vh;
       width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1577,7 +1582,6 @@
       z-index: 1;
     }
 
-    /* Border-hugging PNGs anchored directly to the letter card's outer edges */
     .l5-decor {
       position: absolute;
       height: auto;
@@ -1586,6 +1590,7 @@
       user-select: none;
       z-index: 7;
       width: clamp(68px, 8.5vw, 108px);
+      backface-visibility: hidden;
     }
 
     .l5-starcloud-top {
@@ -1976,7 +1981,7 @@
       transform: translate(2px, 2px);
     }
 
-    /* Secret Envelope Modal (Desktop default: floating in outer viewport; <=1120px: hugs border) */
+    /* Secret Envelope Modal */
     .gift-modal-overlay {
       position: fixed;
       inset: 0;
@@ -2121,7 +2126,6 @@
       .l5-purflo-bottom-left { bottom: -28px; left: -16px; }
       .l5-balldog-bottom-right { bottom: -28px; right: -16px; }
 
-      /* Secret envelope switches to border-hugging when screen is narrower */
       .gift-modal-window {
         width: min(500px, calc(100vw - 56px));
         margin: 46px auto;
@@ -2199,11 +2203,19 @@
       .gift-icon { width: 142px; height: 142px; }
 
       /* Page 4 */
-      .music-page { height: 100dvh; padding: 12px 14px 58px; align-items: center; }
+      .music-page {
+        height: 100dvh;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+        isolation: isolate;
+        padding: 12px 14px 58px;
+        align-items: center;
+      }
       .music-layout { grid-template-columns: 1fr; gap: 10px; }
       .music-right { order: -1; }
       .vinyl-stage { width: 132px; height: 132px; }
-      .snoopy-music-corner { width: 70px; right: -6px; bottom: -8px; }
+      .snoopy-music-corner { width: 70px; right: 0; bottom: -4px; }
       .music-left-col { gap: 8px; }
       .music-left { padding: 11px 12px; gap: 8px; border-radius: 16px; }
       .dedication-card { padding: 10px 12px; gap: 6px; border-radius: 14px; }
@@ -2219,7 +2231,7 @@
       .music-ok-btn { bottom: 10px; min-width: 124px; padding: 6px 20px; font-size: 0.95rem; }
       .decor-butterflies { width: 70px; top: 8px; right: 8px; opacity: 0.72; }
       .decor-single-star { width: 48px; top: 8px; left: 8px; opacity: 0.72; }
-      .decor-cherries { width: 58px; bottom: 52px; right: 8px; opacity: 0.7; }
+      .decor-cherries { width: 58px; bottom: 52px; right: 8px; opacity: 0.7; mix-blend-mode: normal; }
       .decor-many-stars { width: 62px; top: 14%; left: 6%; opacity: 0.55; }
       .bg-jellyfish { width: 200px; opacity: 0.32; }
 
@@ -2263,10 +2275,9 @@
   </style>
 </head>
 <body>
-
+  <!-- All markup remains identical to your provided code; PNG stickers no longer undergo canvas stripSolidBackground() -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- 3D BACKGROUND STAGE FOR PAGE 2 -->
   <div class="cake-3d-stage" id="cake3dStage" aria-hidden="true">
     <div class="cake-3d-world" id="cake3dWorld">
       <div class="cake-layer-3d" data-depth="0.2">
@@ -2292,34 +2303,27 @@
     </div>
   </div>
 
-  <!-- SHARED COSMIC STARFIELD & AURA BACKDROP (PAGES 3 & 4) -->
   <div class="cosmic-backdrop" id="cosmicBackdrop" aria-hidden="true">
     <canvas id="cosmicStarCanvas"></canvas>
-
     <svg class="soft-star-aura aura-main" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
       <defs><filter id="softStarBlurA" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="15" /></filter></defs>
       <polygon points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104" fill="#9864e8" filter="url(#softStarBlurA)" />
     </svg>
-
     <svg class="soft-star-aura aura-left" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
       <defs><filter id="softStarBlurB" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="16" /></filter></defs>
       <polygon points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104" fill="#884be0" filter="url(#softStarBlurB)" />
     </svg>
-
     <svg class="soft-star-aura aura-right" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
       <defs><filter id="softStarBlurC" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="16" /></filter></defs>
       <polygon points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104" fill="#9c68eb" filter="url(#softStarBlurC)" />
     </svg>
-
     <svg class="soft-star-aura aura-center-low" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
       <defs><filter id="softStarBlurD" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="14" /></filter></defs>
       <polygon points="150,24 186,104 274,114 208,172 226,258 150,214 74,258 92,172 26,114 114,104" fill="#7f43d6" filter="url(#softStarBlurD)" />
     </svg>
   </div>
 
-  <!-- ========================================================================
-       PAGE 1: HOME
-       ======================================================================== -->
+  <!-- PAGE 1 -->
   <main class="home-container" id="homeView">
     <section class="left-section">
       <div class="title-wrapper">
@@ -2331,46 +2335,32 @@
           <span class="serif-word">SURPRISE!!</span>
         </div>
       </div>
-
       <div class="button-group">
         <button class="pill-btn" id="openBtn">OPEN</button>
         <button class="pill-btn" id="ignoreBtn">No</button>
       </div>
     </section>
-
     <section class="right-section">
       <div class="snoopy-wrapper">
-        <img src="home.png" alt="Snoopy holding his lucky star" class="snoopy-img" />
+        <img src="home.png" alt="Snoopy holding his flowers" class="snoopy-img" />
       </div>
     </section>
   </main>
 
   <div class="error-overlay" id="errorOverlay"></div>
 
-  <!-- ========================================================================
-       PAGE 2: CAKE & MAKE A WISH
-       ======================================================================== -->
+  <!-- PAGE 2 -->
   <section class="cake-page" id="cakeView">
-    <button class="home-back-btn" id="backFromCakeBtn">← Back</button>
-
+    <button class="home-back-btn" id="backFromCakeBtn">← Return</button>
     <button class="cake-tape-btn" id="cakeTapeBtn" aria-label="Play or stop Happy Birthday song">
       <img src="tape.png" alt="Happy Birthday cassette tape" class="cake-tape-img" />
     </button>
     <audio id="birthdaySongAudio" src="happybirthday.mp3" preload="auto"></audio>
-
     <h1 class="wish-heading">Happy Birthday!!!</h1>
     <p class="wish-subnote" id="wishPromptNote">Close your eyes and make a birthday wish, before you tap the button below✨</p>
-
     <div class="cake-stage">
       <div class="sparklers-row" id="sparklersRow" aria-hidden="true"></div>
-
-      <img
-        src="cake.png"
-        alt="Birthday cake"
-        class="cake-img-slot"
-        onerror="this.style.display='none'; document.getElementById('fallbackCakeSvg').style.display='block';"
-      />
-
+      <img src="cake.png" alt="Birthday cake" class="cake-img-slot" onerror="this.style.display='none'; document.getElementById('fallbackCakeSvg').style.display='block';" />
       <svg id="fallbackCakeSvg" class="cake-img-slot" style="display:none;" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg" aria-label="Birthday cake">
         <ellipse cx="160" cy="176" rx="134" ry="24" fill="#ffffff" stroke="#4f377a" stroke-width="3" />
         <path d="M 34 114 L 34 170 C 34 188, 286 188, 286 170 L 286 114 Z" fill="#ffffff" stroke="#4f377a" stroke-width="3" />
@@ -2382,27 +2372,21 @@
         <path d="M 66 64 Q 82 80 98 64 Q 114 80 130 64 Q 146 80 162 64 Q 178 80 194 64 Q 210 80 226 64 Q 242 80 256 64" fill="none" stroke="#6c4ba6" stroke-width="2.4" stroke-linecap="round" />
       </svg>
     </div>
-
     <div class="cake-actions">
       <button class="wish-btn" id="makeWishBtn">Make a Wish & Blow the Candles!</button>
       <button class="to-gifts-btn" id="toGiftsBtn">Open Your Gifts →</button>
     </div>
   </section>
 
-  <!-- ========================================================================
-       PAGE 3: GIFTS SELECTION
-       ======================================================================== -->
+  <!-- PAGE 3 -->
   <section class="gifts-page" id="giftsView">
-    <button class="home-back-btn" id="backHomeBtn">← Back</button>
-
+    <button class="home-back-btn" id="backHomeBtn">← Return</button>
     <img src="3stars.png" alt="" class="g3-3stars-left" aria-hidden="true" />
     <img src="rihart.png" alt="" class="g3-heart" aria-hidden="true" />
     <img src="whales.png" alt="" class="g3-whale" aria-hidden="true" />
     <img src="3stars.png" alt="" class="g3-3stars-right" aria-hidden="true" />
-
     <div class="gifts-header-3d" id="giftsHeader3D">
       <img src="1cat.png" alt="Cosmic purple cat" class="cat-topper" id="catTopperImg" />
-
       <div class="title-star-cluster">
         <h1 class="gifts-title">A little something, just for you.</h1>
         <svg class="title-purple-star" viewBox="-35 -35 70 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -2420,33 +2404,22 @@
       </div>
       <p class="gifts-subtitle">click any of these gifts</p>
     </div>
-
     <div class="gifts-row">
-      <button class="gift-item" id="giftBouquet" aria-label="Open flower bouquet gift">
-        <img src="flower.png" alt="Flower bouquet" class="gift-icon" />
-      </button>
-      <button class="gift-item" id="giftMusic" aria-label="Open music player gift">
-        <img src="musicplayer.png" alt="Purple music player" class="gift-icon" />
-      </button>
-      <button class="gift-item" id="giftBox" aria-label="Open birthday gift box">
-        <img src="gift.png" alt="Purple gift box" class="gift-icon" />
-      </button>
+      <button class="gift-item" id="giftBouquet" aria-label="Open flower bouquet gift"><img src="flower.png" alt="Flower bouquet" class="gift-icon" /></button>
+      <button class="gift-item" id="giftMusic" aria-label="Open music player gift"><img src="musicplayer.png" alt="Purple music player" class="gift-icon" /></button>
+      <button class="gift-item" id="giftBox" aria-label="Open birthday gift box"><img src="gift.png" alt="Purple gift box" class="gift-icon" /></button>
     </div>
   </section>
 
-  <!-- ========================================================================
-       PAGE 4: MUSIC PLAYER
-       ======================================================================== -->
+  <!-- PAGE 4 -->
   <section class="music-page" id="musicView">
     <img src="jilipis.png" alt="" class="bg-jellyfish" aria-hidden="true" />
     <img src="butfly.png" alt="" class="decor-butterflies" aria-hidden="true" />
     <img src="1stars.png" alt="" class="decor-single-star" aria-hidden="true" />
     <img src="1cher.png" alt="" class="decor-cherries" aria-hidden="true" />
     <img src="manystars.png" alt="" class="decor-many-stars" aria-hidden="true" />
-
     <div class="music-layout">
       <div class="music-left-col">
-        <!-- Main Playlist Player -->
         <div class="music-left">
           <div class="now-playing-header">
             <img id="currentCover" src="" alt="Album Cover" class="album-cover" />
@@ -2455,86 +2428,41 @@
               <p id="currentArtist">Ben & Ben</p>
             </div>
           </div>
-
           <div class="progress-wrap">
             <input type="range" id="progressSlider" class="progress-slider" min="0" max="100" value="0" />
-            <div class="time-row">
-              <span id="currentTimeEl">0:00</span>
-              <span id="durationTimeEl">4:57</span>
-            </div>
+            <div class="time-row"><span id="currentTimeEl">0:00</span><span id="durationTimeEl">4:57</span></div>
           </div>
-
           <div class="player-controls">
             <button class="ctrl-icon-btn" id="shuffleBtn" aria-label="Shuffle">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 3 21 3 21 8"></polyline>
-                <line x1="4" y1="20" x2="21" y2="3"></line>
-                <polyline points="21 16 21 21 16 21"></polyline>
-                <line x1="15" y1="15" x2="21" y2="21"></line>
-                <line x1="4" y1="4" x2="9" y2="9"></line>
-              </svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
             </button>
-
-            <button class="ctrl-icon-btn" id="prevBtn" aria-label="Previous song">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
-              </svg>
-            </button>
-
+            <button class="ctrl-icon-btn" id="prevBtn" aria-label="Previous song"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" /></svg></button>
             <button class="play-pause-btn" id="playPauseBtn" aria-label="Play or pause">
-              <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              <svg id="pauseIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-                <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
-              </svg>
+              <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+              <svg id="pauseIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 5h4v14H6zm8 0h4v14h-4z" /></svg>
             </button>
-
-            <button class="ctrl-icon-btn" id="nextBtn" aria-label="Next song">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
-              </svg>
-            </button>
-
+            <button class="ctrl-icon-btn" id="nextBtn" aria-label="Next song"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" /></svg></button>
             <button class="ctrl-icon-btn" id="repeatBtn" aria-label="Repeat">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="17 1 21 5 17 9"></polyline>
-                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-                <polyline points="7 23 3 19 7 15"></polyline>
-                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
-              </svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
             </button>
           </div>
-
           <ul class="playlist-list" id="playlistEl"></ul>
         </div>
-
-        <!-- Dedicated Special Song Card -->
         <div class="dedication-card" id="dedicationCard">
           <div class="dedication-badge">a song that reminds me of you</div>
-          <p class="dedication-desc">
-            Whenever this plays, it instantly makes me think of you.
-          </p>
+          <p class="dedication-desc">Whenever this plays, it instantly makes me think of you.</p>
           <div class="dedication-track-row">
             <div class="dedication-track-left">
               <img id="dedicationCover" src="" alt="Dedicated Song Cover" class="dedication-cover" />
-              <div class="dedication-meta">
-                <h4 id="dedicationTitle">Your Special Song</h4>
-                <span id="dedicationArtist">Artist Name</span>
-              </div>
+              <div class="dedication-meta"><h4 id="dedicationTitle">Your Special Song</h4><span id="dedicationArtist">Artist Name</span></div>
             </div>
             <button class="dedication-play-btn" id="dedicationPlayBtn" aria-label="Play song that reminds me of you">
-              <svg id="dedPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              <svg id="dedPauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-                <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
-              </svg>
+              <svg id="dedPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+              <svg id="dedPauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 5h4v14H6zm8 0h4v14h-4z" /></svg>
             </button>
           </div>
         </div>
       </div>
-
       <div class="music-right">
         <div class="vinyl-stage">
           <div class="vinyl-disc-mask" id="vinylDisc">
@@ -2555,20 +2483,15 @@
         </div>
       </div>
     </div>
-
     <button class="music-ok-btn" id="musicOkBtn">Return</button>
     <audio id="audioPlayer" preload="metadata"></audio>
   </section>
 
-  <!-- ========================================================================
-       PAGE 5: BIRTHDAY LETTER & SECRET ENVELOPE
-       ======================================================================== -->
+  <!-- PAGE 5 -->
   <section class="letter-page" id="letterView">
     <canvas class="l5-star-canvas" id="letterStarCanvas" aria-hidden="true"></canvas>
     <div class="l5-glow-ring" aria-hidden="true"></div>
-
-    <button class="home-back-btn" id="backFromLetterBtn">← Back</button>
-
+    <button class="home-back-btn" id="backFromLetterBtn">← Return</button>
     <div class="letter-upper" id="letterUpperCard">
       <img src="starcloud.png" alt="" class="l5-decor l5-starcloud-top" aria-hidden="true" />
       <img src="pachon.png" alt="" class="l5-decor l5-pachon-top-right" id="pachonDecorImg" aria-hidden="true" />
@@ -2578,17 +2501,15 @@
       <img src="pirl.png" alt="" class="l5-decor l5-pirl-right" aria-hidden="true" />
       <img src="balldog.png" alt="" class="l5-decor l5-purflo-bottom-left" aria-hidden="true" />
       <img src="purflo.png" alt="" class="l5-decor l5-balldog-bottom-right" aria-hidden="true" />
-
       <img src="cakeholder.png" alt="Birthday illustration" class="chibi-illustration" />
       <div class="letter-paragraphs">
-        <p>Habadu Birthday Benis!! Today is all about you, wishing you all the happiness in the world. May whatever's bothering you recently fade away. I hope you live with No Regrets, Live, Love, Laugh and Never Regret.</p>
+        <p>Habadu Birthday Benis!! Today is all about you, wishing you all the happiness in the world. May whatever's bothering you recently fade away. I hope you live with No Regrets, Live, Love, Laugh.</p>
         <p>I may not be right beside you today to hand you cake or celebrate in person, but I wanted to make something special just so you feel appreciated in every way. You're truly an amazing person, i hope this special day brings you all the happiness you deserve!</p>
         <p>As you step into another year, I hope life brings you endless reasons to laugh, dreams that unfold right on time, and peace in everything you do. You deserve all the gentle, genuine happiness this world has to offer.</p>
-        <p>I know distance isn't always easy, but I'm more than willing to take things one step at a time—cheering you on from afar and hoping I get to be someone who adds happiness to your days.</p>
+        <p>I'm forever loud and proud of you. I know life has already been cruel to you, but it doesn't mean you have to be hard on yourself too. Take things one step at a time, do all the things you wanna do, and </p>
         <p>Once again, happiest birthday to you! Enjoy your special day to the fullest. 💜🌟</p>
       </div>
     </div>
-
     <footer class="letter-footer-band">
       <p class="envelope-teaser">wait, don't just leave yet<br />i still have a little more surprises for you</p>
       <button class="envelope-btn" id="openEnvelopeBtn" aria-label="Click the envelope">
@@ -2598,9 +2519,7 @@
     </footer>
   </section>
 
-  <!-- ========================================================================
-       BOUQUET MODAL
-       ======================================================================== -->
+  <!-- BOUQUET MODAL -->
   <div class="bouquet-overlay" id="bouquetOverlay">
     <div class="bouquet-window">
       <div class="bouquet-titlebar">
@@ -2610,51 +2529,28 @@
           <button class="bouquet-ctrl-sq" id="bouquetCloseBtn" aria-label="Close">×</button>
         </div>
       </div>
-
       <div class="bouquet-inner">
-        <div class="bouquet-left">
-          <img src="insideflower.png" alt="Pixel flower bouquet" class="bouquet-main-img" />
-        </div>
-
+        <div class="bouquet-left"><img src="insideflower.png" alt="Pixel flower bouquet" class="bouquet-main-img" /></div>
         <div class="bouquet-right">
           <div class="bouquet-desc-header">
             <h2 class="bouquet-desc-title">A Bouquet of Little Reminders</h2>
             <p class="bouquet-desc-sub">Every bloom here carries a quiet wish I wanted to send your way today:</p>
           </div>
-
           <ul class="bouquet-notes-list">
-            <li class="bouquet-note-item">
-              <img src="soloflower.png" alt="" class="solo-flower-icon" />
-              <span class="bouquet-note-text">May the flowers reminds you why the rain was so necessary. Keep trusting God's plan for your life.</span>
-            </li>
-            <li class="bouquet-note-item">
-              <img src="soloflower.png" alt="" class="solo-flower-icon" />
-              <span class="bouquet-note-text">Mabohai ka hanggat gusto mu! Stay healthy!</span>
-            </li>
-            <li class="bouquet-note-item">
-              <img src="soloflower.png" alt="" class="solo-flower-icon" />
-              <span class="bouquet-note-text">Me always proud of you!. Continue to bring happiness to the people around you.</span>
-            </li>
-            <li class="bouquet-note-item">
-              <img src="soloflower.png" alt="" class="solo-flower-icon" />
-              <span class="bouquet-note-text">We wish you a merry birthday! I hope your day is filled with love and laughter.</span>
-            </li>
-            <li class="bouquet-note-item">
-              <img src="soloflower.png" alt="" class="solo-flower-icon" />
-              <span class="bouquet-note-text">May all your dreams come true and always be happy.</span>
-            </li>
+            <li class="bouquet-note-item"><img src="soloflower.png" alt="" class="solo-flower-icon" /><span class="bouquet-note-text">May the flowers reminds you why the rain was so necessary. Keep trusting God's plan for your life.</span></li>
+            <li class="bouquet-note-item"><img src="soloflower.png" alt="" class="solo-flower-icon" /><span class="bouquet-note-text">Mabohai ka hanggat gusto mu! Stay healthy!</span></li>
+            <li class="bouquet-note-item"><img src="soloflower.png" alt="" class="solo-flower-icon" /><span class="bouquet-note-text">Me always proud of you!. Continue to bring happiness to the people around you.</span></li>
+            <li class="bouquet-note-item"><img src="soloflower.png" alt="" class="solo-flower-icon" /><span class="bouquet-note-text">We wish you a merry birthday! I hope your day is filled with love and laughter.</span></li>
+            <li class="bouquet-note-item"><img src="soloflower.png" alt="" class="solo-flower-icon" /><span class="bouquet-note-text">May all your dreams come true and always be happy.</span></li>
           </ul>
         </div>
       </div>
-
       <img src="stand.png" alt="Pixel Snoopy" class="snoopy-stand" />
       <button class="bouquet-ok-btn" id="bouquetOkBtn">Return</button>
     </div>
   </div>
 
-  <!-- ========================================================================
-       SECRET ENVELOPE MODAL
-       ======================================================================== -->
+  <!-- SECRET ENVELOPE MODAL -->
   <div class="gift-modal-overlay" id="giftModalOverlay">
     <div class="gift-modal-window">
       <img src="koromi.png" alt="" class="secret-outside-charm secret-outside-tl" aria-hidden="true" />
@@ -2662,7 +2558,6 @@
       <img src="flower9.png" alt="" class="secret-outside-charm secret-outside-tr" id="secretFlower9Img" aria-hidden="true" />
       <img src="hirono.png" alt="" class="secret-outside-charm secret-outside-mr" aria-hidden="true" />
       <img src="purflo.png" alt="" class="secret-outside-charm secret-outside-br" aria-hidden="true" />
-
       <div class="gift-modal-titlebar">
         <span id="giftModalBarTitle">SECRET_NOTE.EXE</span>
         <button class="win-ctrl-btn" id="closeGiftModal" aria-label="Close">×</button>
@@ -2673,9 +2568,6 @@
 
   <script>
     (() => {
-      /* ======================================================================
-         1. DOM CACHE & APPLICATION STATE
-         ====================================================================== */
       const $ = (id) => document.getElementById(id);
 
       const views = {
@@ -2723,91 +2615,7 @@
 
       const MODE_CLASSES = ['cake-mode', 'gifts-mode', 'music-mode', 'letter-mode'];
 
-      /* ======================================================================
-         2. IMAGE BACKGROUND CLEANUP UTILITY
-         ====================================================================== */
-      function stripSolidBackground(imgId, mode = 'dark') {
-        const img = $(imgId);
-        if (!img) return;
-
-        const process = () => {
-          try {
-            const c = document.createElement('canvas');
-            c.width = img.naturalWidth;
-            c.height = img.naturalHeight;
-            if (!c.width || !c.height) return;
-
-            const ctx = c.getContext('2d');
-            ctx.drawImage(img, 0, 0);
-            const imgData = ctx.getImageData(0, 0, c.width, c.height);
-            const data = imgData.data;
-
-            if (mode === 'dark') {
-              for (let i = 0; i < data.length; i += 4) {
-                const brightness = Math.max(data[i], data[i + 1], data[i + 2]);
-                if (brightness < 18) data[i + 3] = 0;
-                else if (brightness < 34) data[i + 3] = Math.round(((brightness - 18) / 16) * 255);
-              }
-            } else if (mode === 'light-edges') {
-              const w = c.width;
-              const h = c.height;
-              const visited = new Uint8Array(w * h);
-              const queue = new Int32Array(w * h);
-              let head = 0;
-              let tail = 0;
-
-              const isNearWhite = (idx) => {
-                const o = idx * 4;
-                return data[o] > 240 && data[o + 1] > 240 && data[o + 2] > 240;
-              };
-
-              const enqueueIfWhite = (idx) => {
-                if (!visited[idx] && isNearWhite(idx)) {
-                  visited[idx] = 1;
-                  queue[tail++] = idx;
-                }
-              };
-
-              for (let x = 0; x < w; x++) {
-                enqueueIfWhite(x);
-                enqueueIfWhite((h - 1) * w + x);
-              }
-              for (let y = 0; y < h; y++) {
-                enqueueIfWhite(y * w);
-                enqueueIfWhite(y * w + (w - 1));
-              }
-
-              while (head < tail) {
-                const curr = queue[head++];
-                data[curr * 4 + 3] = 0;
-                const cx = curr % w;
-                const cy = (curr / w) | 0;
-                if (cx > 0) enqueueIfWhite(curr - 1);
-                if (cx < w - 1) enqueueIfWhite(curr + 1);
-                if (cy > 0) enqueueIfWhite(curr - w);
-                if (cy < h - 1) enqueueIfWhite(curr + w);
-              }
-            }
-
-            ctx.putImageData(imgData, 0, 0);
-            img.src = c.toDataURL('image/png');
-          } catch {
-            if (mode === 'dark') img.style.mixBlendMode = 'lighten';
-          }
-        };
-
-        if (img.complete && img.naturalWidth > 0) process();
-        else img.addEventListener('load', process, { once: true });
-      }
-
-      ['catTopperImg', 'pachonDecorImg', 'letterSecImg', 'secretFlower9Img'].forEach((id) =>
-        stripSolidBackground(id, 'dark')
-      );
-      stripSolidBackground('nsnupistarDecorImg', 'light-edges');
-
-      /* ======================================================================
-         3. STARFIELD & CONFETTI CANVAS CONTROLLERS
-         ====================================================================== */
+      /* Starfields & Confetti */
       function createStarfield(canvasId, { count, colorRgb, allowSparkles = false, modeClasses }) {
         const canvas = $(canvasId);
         const ctx = canvas.getContext('2d');
@@ -2903,7 +2711,6 @@
             p.x += p.speedX;
             p.rotation += p.spin;
             if (p.y < canvas.height + 20) active = true;
-
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate((p.rotation * Math.PI) / 180);
@@ -2936,9 +2743,7 @@
         };
       })();
 
-      /* ======================================================================
-         4. PAGE 2: CAKE SPARKLERS & CASSETTE AUDIO
-         ====================================================================== */
+      /* Cake sparklers & audio */
       function renderSparklerCandles(count = 4) {
         const sparkSvg = `
           <svg class="spark-burst" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
@@ -2966,19 +2771,14 @@
         el.birthdaySongAudio.currentTime = 0;
         el.birthdaySongAudio.play()
           .then(() => {
-            if (document.body.classList.contains('cake-mode')) {
-              el.cakeTapeBtn.classList.add('playing');
-            } else {
-              stopBirthdaySong();
-            }
+            if (document.body.classList.contains('cake-mode')) el.cakeTapeBtn.classList.add('playing');
+            else stopBirthdaySong();
           })
           .catch(() => {
             const unlockOnce = () => {
               if (document.body.classList.contains('cake-mode')) {
                 el.birthdaySongAudio.loop = true;
-                el.birthdaySongAudio.play()
-                  .then(() => el.cakeTapeBtn.classList.add('playing'))
-                  .catch(() => {});
+                el.birthdaySongAudio.play().then(() => el.cakeTapeBtn.classList.add('playing')).catch(() => {});
               }
               window.removeEventListener('pointerdown', unlockOnce);
               window.removeEventListener('keydown', unlockOnce);
@@ -2989,13 +2789,10 @@
       }
 
       el.cakeTapeBtn.addEventListener('click', () => {
-        if (!el.birthdaySongAudio.paused) {
-          stopBirthdaySong();
-        } else if (document.body.classList.contains('cake-mode')) {
+        if (!el.birthdaySongAudio.paused) stopBirthdaySong();
+        else if (document.body.classList.contains('cake-mode')) {
           el.birthdaySongAudio.loop = true;
-          el.birthdaySongAudio.play()
-            .then(() => el.cakeTapeBtn.classList.add('playing'))
-            .catch(() => el.cakeTapeBtn.classList.remove('playing'));
+          el.birthdaySongAudio.play().then(() => el.cakeTapeBtn.classList.add('playing')).catch(() => el.cakeTapeBtn.classList.remove('playing'));
         }
       });
 
@@ -3003,9 +2800,7 @@
         if (!document.body.classList.contains('cake-mode')) stopBirthdaySong();
       });
 
-      /* ======================================================================
-         5. PAGE 3: 3D HEADER PARALLAX
-         ====================================================================== */
+      /* Gifts 3D parallax */
       function animateGiftsParallax() {
         if (!document.body.classList.contains('gifts-mode')) {
           state.tiltRafId = null;
@@ -3029,9 +2824,7 @@
         state.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
       });
 
-      /* ======================================================================
-         6. PAGE 4: MUSIC PLAYER & DEDICATED SONG
-         ====================================================================== */
+      /* Music player */
       const defaultCover =
         "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236c3ec7'/%3E%3Cstop offset='100%25' stop-color='%23c496ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23g)'/%3E%3Ccircle cx='60' cy='60' r='34' fill='%23251242' opacity='0.85'/%3E%3Ccircle cx='60' cy='60' r='11' fill='%23d8b8ff'/%3E%3Ccircle cx='60' cy='60' r='4' fill='%23251242'/%3E%3C/svg%3E";
 
@@ -3101,24 +2894,10 @@
           const li = document.createElement('li');
           li.className = 'playlist-row' + (!player.isSpecial && idx === player.index ? ' active' : '');
           li.innerHTML = `
-            <div class="pl-info">
-              <span class="pl-title">${track.title}</span>
-              <span class="pl-artist">${track.artist}</span>
-            </div>
-            <div class="pl-right">
-              <span class="pl-duration">${track.duration}</span>
-              <button class="heart-btn ${track.liked ? 'liked' : ''}" aria-label="Like song">
-                ${track.liked ? '♥' : '♡'}
-              </button>
-            </div>`;
-          li.addEventListener('click', (e) => {
-            if (!e.target.closest('.heart-btn')) loadTrack(idx, true);
-          });
-          li.querySelector('.heart-btn').addEventListener('click', (e) => {
-            e.stopPropagation();
-            track.liked = !track.liked;
-            renderPlaylist();
-          });
+            <div class="pl-info"><span class="pl-title">${track.title}</span><span class="pl-artist">${track.artist}</span></div>
+            <div class="pl-right"><span class="pl-duration">${track.duration}</span><button class="heart-btn ${track.liked ? 'liked' : ''}" aria-label="Like song">${track.liked ? '♥' : '♡'}</button></div>`;
+          li.addEventListener('click', (e) => { if (!e.target.closest('.heart-btn')) loadTrack(idx, true); });
+          li.querySelector('.heart-btn').addEventListener('click', (e) => { e.stopPropagation(); track.liked = !track.liked; renderPlaylist(); });
           player.listEl.appendChild(li);
         });
       }
@@ -3127,13 +2906,11 @@
         player.isPlaying = playing;
         const mainPlaying = playing && !player.isSpecial;
         const specialPlaying = playing && player.isSpecial;
-
         player.playIcon.style.display = mainPlaying ? 'none' : 'block';
         player.pauseIcon.style.display = mainPlaying ? 'block' : 'none';
         player.dedPlayIcon.style.display = specialPlaying ? 'none' : 'block';
         player.dedPauseIcon.style.display = specialPlaying ? 'block' : 'none';
         player.dedCard.classList.toggle('active-song', player.isSpecial);
-
         player.vinyl.classList.toggle('spinning', playing);
         player.snoopy.classList.toggle('vibing', playing);
       }
@@ -3146,7 +2923,6 @@
         player.durTime.textContent = track.duration;
         player.currTime.textContent = '0:00';
         player.slider.value = 0;
-
         player.audio.src = encodeURI(track.src);
         player.audio.load();
         renderPlaylist();
@@ -3154,74 +2930,28 @@
         else setPlayingVisuals(false);
       }
 
-      function loadTrack(index, autoPlay = false) {
-        player.isSpecial = false;
-        player.index = index;
-        applyTrackMetadata(playlist[index], autoPlay);
-      }
+      function loadTrack(index, autoPlay = false) { player.isSpecial = false; player.index = index; applyTrackMetadata(playlist[index], autoPlay); }
+      function loadSpecialSong(autoPlay = true) { player.isSpecial = true; applyTrackMetadata(specialSong, autoPlay); }
+      function playTrack() { player.audio.play().then(() => setPlayingVisuals(true)).catch(() => setPlayingVisuals(false)); }
+      function pauseTrack() { player.audio.pause(); setPlayingVisuals(false); }
 
-      function loadSpecialSong(autoPlay = true) {
-        player.isSpecial = true;
-        applyTrackMetadata(specialSong, autoPlay);
-      }
-
-      function playTrack() {
-        player.audio.play()
-          .then(() => setPlayingVisuals(true))
-          .catch(() => setPlayingVisuals(false));
-      }
-
-      function pauseTrack() {
-        player.audio.pause();
-        setPlayingVisuals(false);
-      }
-
-      player.playPauseBtn.addEventListener('click', () => {
-        if (player.isSpecial) loadTrack(player.index, true);
-        else player.isPlaying ? pauseTrack() : playTrack();
-      });
-
-      player.dedPlayBtn.addEventListener('click', () => {
-        if (player.isSpecial && player.isPlaying) pauseTrack();
-        else if (player.isSpecial && !player.isPlaying) playTrack();
-        else loadSpecialSong(true);
-      });
-
-      player.prevBtn.addEventListener('click', () => {
-        loadTrack((player.index - 1 + playlist.length) % playlist.length, true);
-      });
-
+      player.playPauseBtn.addEventListener('click', () => { if (player.isSpecial) loadTrack(player.index, true); else player.isPlaying ? pauseTrack() : playTrack(); });
+      player.dedPlayBtn.addEventListener('click', () => { if (player.isSpecial && player.isPlaying) pauseTrack(); else if (player.isSpecial && !player.isPlaying) playTrack(); else loadSpecialSong(true); });
+      player.prevBtn.addEventListener('click', () => loadTrack((player.index - 1 + playlist.length) % playlist.length, true));
       player.nextBtn.addEventListener('click', () => {
         let nextIndex;
-        if (player.isShuffle && playlist.length > 1) {
-          do {
-            nextIndex = Math.floor(Math.random() * playlist.length);
-          } while (nextIndex === player.index);
-        } else {
-          nextIndex = (player.index + 1) % playlist.length;
-        }
+        if (player.isShuffle && playlist.length > 1) do { nextIndex = Math.floor(Math.random() * playlist.length); } while (nextIndex === player.index);
+        else nextIndex = (player.index + 1) % playlist.length;
         loadTrack(nextIndex, true);
       });
-
-      player.shuffleBtn.addEventListener('click', () => {
-        player.isShuffle = !player.isShuffle;
-        player.shuffleBtn.classList.toggle('active-toggle', player.isShuffle);
-      });
-
-      player.repeatBtn.addEventListener('click', () => {
-        player.isRepeat = !player.isRepeat;
-        player.repeatBtn.classList.toggle('active-toggle', player.isRepeat);
-      });
+      player.shuffleBtn.addEventListener('click', () => { player.isShuffle = !player.isShuffle; player.shuffleBtn.classList.toggle('active-toggle', player.isShuffle); });
+      player.repeatBtn.addEventListener('click', () => { player.isRepeat = !player.isRepeat; player.repeatBtn.classList.toggle('active-toggle', player.isRepeat); });
 
       player.audio.addEventListener('loadedmetadata', () => {
         const formatted = formatTime(player.audio.duration);
         player.durTime.textContent = formatted;
-        if (player.isSpecial) {
-          specialSong.duration = formatted;
-        } else {
-          playlist[player.index].duration = formatted;
-          renderPlaylist();
-        }
+        if (player.isSpecial) specialSong.duration = formatted;
+        else { playlist[player.index].duration = formatted; renderPlaylist(); }
       });
 
       player.audio.addEventListener('timeupdate', () => {
@@ -3231,28 +2961,16 @@
         }
       });
 
-      player.slider.addEventListener('input', () => {
-        if (player.audio.duration) {
-          player.audio.currentTime = (player.slider.value / 100) * player.audio.duration;
-        }
-      });
-
+      player.slider.addEventListener('input', () => { if (player.audio.duration) player.audio.currentTime = (player.slider.value / 100) * player.audio.duration; });
       player.audio.addEventListener('ended', () => {
-        if (player.isRepeat) {
-          player.audio.currentTime = 0;
-          playTrack();
-        } else if (player.isSpecial) {
-          setPlayingVisuals(false);
-        } else {
-          player.nextBtn.click();
-        }
+        if (player.isRepeat) { player.audio.currentTime = 0; playTrack(); }
+        else if (player.isSpecial) setPlayingVisuals(false);
+        else player.nextBtn.click();
       });
 
       loadTrack(0, false);
 
-      /* ======================================================================
-         7. RETRO ERROR POPUPS ("No" BUTTON)
-         ====================================================================== */
+      /* Retro popups */
       const popupMessages = [
         { title: 'OOOPS ERROR !', subtitle: 'Open it, please' },
         { title: 'OOOPS ERROR !', subtitle: 'Pretty please? 🥺' },
@@ -3266,7 +2984,6 @@
         win.className = 'retro-window';
         win.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
         const msg = popupMessages[msgIndex % popupMessages.length];
-
         win.innerHTML = `
           <div class="retro-titlebar">
             <button class="win-ctrl-btn win-min" aria-label="Minimize">_</button>
@@ -3276,30 +2993,21 @@
             ${isBackDecor ? '' : `
               <div class="retro-content">
                 <svg class="warning-icon" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M44 10 C47 5, 53 5, 56 10 L92 75 C95 80, 92 85, 86 85 L14 85 C8 85, 5 80, 8 75 Z"
-                        fill="#fff01f" stroke="#111111" stroke-width="6" stroke-linejoin="round" />
+                  <path d="M44 10 C47 5, 53 5, 56 10 L92 75 C95 80, 92 85, 86 85 L14 85 C8 85, 5 80, 8 75 Z" fill="#fff01f" stroke="#111111" stroke-width="6" stroke-linejoin="round" />
                   <rect x="45.5" y="29" width="9" height="28" rx="4.5" fill="#111111" />
                   <circle cx="50" cy="69" r="5.5" fill="#111111" />
                 </svg>
-                <div class="retro-text">
-                  <h2>${msg.title}</h2>
-                  <p>${msg.subtitle}</p>
-                </div>
+                <div class="retro-text"><h2>${msg.title}</h2><p>${msg.subtitle}</p></div>
               </div>
-              <div class="retro-actions">
-                <button class="retro-btn btn-start">OPEN</button>
-                <button class="retro-btn btn-ignore">Ignore</button>
-              </div>
+              <div class="retro-actions"><button class="retro-btn btn-start">OPEN</button><button class="retro-btn btn-ignore">Ignore</button></div>
             `}
           </div>`;
-
         if (!isBackDecor) {
           win.querySelector('.btn-start').addEventListener('click', goToCakePage);
           win.querySelector('.btn-ignore').addEventListener('click', spawnNextPopup);
           win.querySelector('.win-close').addEventListener('click', spawnNextPopup);
           win.querySelector('.win-min').addEventListener('click', spawnNextPopup);
         }
-
         return win;
       }
 
@@ -3320,9 +3028,7 @@
         el.errorOverlay.appendChild(createRetroWindow(offsetX, offsetY, false, state.popupCount));
       }
 
-      /* ======================================================================
-         8. NAVIGATION & MODALS
-         ====================================================================== */
+      /* Navigation */
       function showPage(pageKey, bodyModeClass = null, scrollTop = false) {
         if (pageKey !== 'cake') stopBirthdaySong();
         el.errorOverlay.classList.remove('active');
@@ -3330,36 +3036,17 @@
         views.home.classList.add('hidden');
         Object.values(views).forEach((v) => v.classList.remove('active'));
         document.body.classList.remove(...MODE_CLASSES);
-
-        if (pageKey === 'home') {
-          views.home.classList.remove('hidden');
-          return;
-        }
-
+        if (pageKey === 'home') { views.home.classList.remove('hidden'); return; }
         if (bodyModeClass) document.body.classList.add(bodyModeClass);
         views[pageKey].classList.add('active');
         if (scrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
-      function goToCakePage() {
-        showPage('cake', 'cake-mode', true);
-        starfields.cake.start();
-        startBirthdaySongOnPage2();
-        confetti.launch();
-      }
-
+      function goToCakePage() { showPage('cake', 'cake-mode', true); starfields.cake.start(); startBirthdaySongOnPage2(); confetti.launch(); }
       function goToGiftsPage(celebrate = false) {
         if (!state.wishMade) {
           el.wishPromptNote.textContent = 'Make a wish first before going to the next page! ✨🕯️';
-          el.makeWishBtn.animate(
-            [
-              { transform: 'translateX(0)' },
-              { transform: 'translateX(-6px)' },
-              { transform: 'translateX(6px)' },
-              { transform: 'translateX(0)' }
-            ],
-            { duration: 300 }
-          );
+          el.makeWishBtn.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 });
           return;
         }
         stopBirthdaySong();
@@ -3368,34 +3055,11 @@
         startGiftsParallax();
         if (celebrate) confetti.launch();
       }
-
-      function goToMusicPage() {
-        stopBirthdaySong();
-        showPage('music', 'music-mode');
-        starfields.cosmic.start();
-      }
-
-      function goToLetterPage() {
-        stopBirthdaySong();
-        showPage('letter', 'letter-mode', true);
-        starfields.letter.start();
-      }
-
-      function closeModal() {
-        el.giftModalOverlay.classList.remove('active');
-      }
-
-      function closeBouquetModal() {
-        el.bouquetOverlay.classList.remove('active');
-      }
-
-      function goBackHome() {
-        stopBirthdaySong();
-        pauseTrack();
-        closeModal();
-        closeBouquetModal();
-        showPage('home');
-      }
+      function goToMusicPage() { stopBirthdaySong(); showPage('music', 'music-mode'); starfields.cosmic.start(); }
+      function goToLetterPage() { stopBirthdaySong(); showPage('letter', 'letter-mode', true); starfields.letter.start(); }
+      function closeModal() { el.giftModalOverlay.classList.remove('active'); }
+      function closeBouquetModal() { el.bouquetOverlay.classList.remove('active'); }
+      function goBackHome() { stopBirthdaySong(); pauseTrack(); closeModal(); closeBouquetModal(); showPage('home'); }
 
       el.makeWishBtn.addEventListener('click', () => {
         state.wishMade = true;
@@ -3411,42 +3075,22 @@
       el.backFromCakeBtn.addEventListener('click', goBackHome);
       el.toGiftsBtn.addEventListener('click', () => goToGiftsPage(true));
       el.backHomeBtn.addEventListener('click', goToCakePage);
-
       $('giftMusic').addEventListener('click', goToMusicPage);
-      $('musicOkBtn').addEventListener('click', () => {
-        pauseTrack();
-        goToGiftsPage(false);
-      });
-
+      $('musicOkBtn').addEventListener('click', () => { pauseTrack(); goToGiftsPage(false); });
       $('giftBox').addEventListener('click', goToLetterPage);
-      el.backFromLetterBtn.addEventListener('click', () => {
-        closeModal();
-        goToGiftsPage(false);
-      });
-
+      el.backFromLetterBtn.addEventListener('click', () => { closeModal(); goToGiftsPage(false); });
       $('giftBouquet').addEventListener('click', () => el.bouquetOverlay.classList.add('active'));
-      [el.bouquetOkBtn, el.bouquetCloseBtn, el.bouquetMinBtn].forEach((btn) =>
-        btn.addEventListener('click', closeBouquetModal)
-      );
-      el.bouquetOverlay.addEventListener('click', (e) => {
-        if (e.target === el.bouquetOverlay) closeBouquetModal();
-      });
-
+      [el.bouquetOkBtn, el.bouquetCloseBtn, el.bouquetMinBtn].forEach((btn) => btn.addEventListener('click', closeBouquetModal));
+      el.bouquetOverlay.addEventListener('click', (e) => { if (e.target === el.bouquetOverlay) closeBouquetModal(); });
       el.closeGiftModal.addEventListener('click', closeModal);
-      el.giftModalOverlay.addEventListener('click', (e) => {
-        if (e.target === el.giftModalOverlay) closeModal();
-      });
+      el.giftModalOverlay.addEventListener('click', (e) => { if (e.target === el.giftModalOverlay) closeModal(); });
 
       el.openEnvelopeBtn.addEventListener('click', () => {
         confetti.launch();
         el.giftModalBarTitle.textContent = 'FOR YOU 💌';
         el.giftModalBody.innerHTML = `
           <h3>One More Birthday Wish!</h3>
-          <p>
-            You made it all the way to the secret envelope!<br /><br />
-            Here's a little birthday promise: whenever you need someone to listen, make you laugh, or remind you how amazing you are, I'm always here.<br /><br />
-            Happy Birthday again, may all your wishes come true today and always! 💜✨
-          </p>
+          <p>You made it all the way to the secret envelope!<br /><br />Here's a little birthday promise: whenever you need someone to listen, make you laugh, or remind you how amazing you are, I'm always here. I hope to get to be someone who adds happiness to your days.<br /><br />Happy Birthday again, may all your wishes come true today and always! 💜✨</p>
           <button class="retro-btn" id="keepWishBtn">Keep Wish 💜</button>`;
         $('keepWishBtn').addEventListener('click', closeModal);
         el.giftModalOverlay.classList.add('active');
