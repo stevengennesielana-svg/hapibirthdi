@@ -2204,18 +2204,20 @@
 
       /* Page 4 */
       .music-page {
-        height: 100dvh;
+        min-height: 100dvh;
+        height: auto;
         width: 100%;
         max-width: 100%;
         overflow-x: clip;
+        overflow-y: auto;
         isolation: isolate;
-        padding: 12px 14px 58px;
+        padding: 16px 14px 72px;
         align-items: center;
       }
       .music-layout { grid-template-columns: 1fr; gap: 10px; }
       .music-right { order: -1; }
-      .vinyl-stage { width: 132px; height: 132px; }
-      .snoopy-music-corner { width: 70px; right: 0; bottom: -4px; }
+      .vinyl-stage { width: 168px; height: 168px; }
+      .snoopy-music-corner { width: 96px; right: -4px; bottom: -8px; }
       .music-left-col { gap: 8px; }
       .music-left { padding: 11px 12px; gap: 8px; border-radius: 16px; }
       .dedication-card { padding: 10px 12px; gap: 6px; border-radius: 14px; }
@@ -2234,6 +2236,18 @@
       .decor-cherries { width: 58px; bottom: 52px; right: 8px; opacity: 0.7; mix-blend-mode: normal; }
       .decor-many-stars { width: 62px; top: 14%; left: 6%; opacity: 0.55; }
       .bg-jellyfish { width: 200px; opacity: 0.32; }
+      body.gifts-mode,
+      body.music-mode {
+        background-attachment: scroll;
+        overflow-y: auto;
+      }
+
+      .cosmic-backdrop {
+        position: fixed;
+        inset: 0;
+        transform: translateZ(0);
+        will-change: transform;
+      }
 
       /* Page 5 */
       .letter-upper { width: calc(100% - 44px); padding: 38px 22px 36px; margin: 44px auto; border-radius: 20px; }
