@@ -13,7 +13,7 @@
     /* ==========================================================================
        1. RESET & THEME VARIABLES
        ========================================================================== */
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -29,6 +29,7 @@
       --win-purple: #7d5b8e;
       --win-purple-dark: #5c406b;
       --win-purple-light: #9b79ad;
+      --font-pixel: 'Pixelify Sans', 'Courier New', monospace;
     }
 
     html, body {
@@ -39,7 +40,6 @@
     body {
       min-height: 100vh;
       width: 100%;
-      overflow-x: clip;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -85,7 +85,7 @@
        2. KEYFRAMES & SHARED UI COMPONENTS
        ========================================================================== */
     @keyframes floatSnoopy {
-      0%, 100% { transform: translateY(0px); }
+      0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-10px); }
     }
 
@@ -125,12 +125,12 @@
     }
 
     @keyframes whaleSwim {
-      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
       50% { transform: translateY(-14px) rotate(3deg); }
     }
 
     @keyframes heartFloat {
-      0%, 100% { transform: translateY(0px) rotate(5deg) scale(1); }
+      0%, 100% { transform: translateY(0) rotate(5deg) scale(1); }
       50% { transform: translateY(-11px) rotate(-4deg) scale(1.06); }
     }
 
@@ -145,7 +145,7 @@
     }
 
     @keyframes catLounge {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
       50% { transform: translateY(-5px) rotate(1deg); }
     }
 
@@ -208,9 +208,7 @@
       box-shadow: 0 10px 24px rgba(108, 56, 204, 0.34), inset 0 1px 3px rgba(255, 255, 255, 0.6);
     }
 
-    .pill-btn:active {
-      transform: translateY(0) scale(0.98);
-    }
+    .pill-btn:active { transform: translateY(0) scale(0.98); }
 
     .home-back-btn {
       position: fixed;
@@ -259,9 +257,7 @@
       z-index: 2;
     }
 
-    .home-container.hidden {
-      display: none;
-    }
+    .home-container.hidden { display: none; }
 
     .left-section {
       flex: 1.1;
@@ -297,7 +293,6 @@
     .script-words {
       font-family: 'Great Vibes', cursive;
       font-size: clamp(2.8rem, 5.8vw, 4.9rem);
-      font-weight: 400;
       color: #ffffff;
       margin-left: -10px;
       -webkit-text-stroke: 1px var(--text-stroke);
@@ -339,7 +334,6 @@
       filter: drop-shadow(0 16px 26px rgba(90, 42, 168, 0.22));
     }
 
-    /* Retro Error Overlay */
     .error-overlay {
       position: fixed;
       inset: 0;
@@ -351,9 +345,7 @@
       z-index: 20;
     }
 
-    .error-overlay.active {
-      display: flex;
-    }
+    .error-overlay.active { display: flex; }
 
     .retro-window {
       position: absolute;
@@ -430,11 +422,11 @@
       width: 78px;
       height: 72px;
       flex-shrink: 0;
-      filter: drop-shadow(3px 3px 0px rgba(0, 0, 0, 0.28));
+      filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.28));
     }
 
     .retro-text {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       color: #1a1a1a;
       text-align: left;
     }
@@ -468,7 +460,7 @@
       border-bottom: 2px solid #404040;
       box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
       color: #111111;
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
@@ -501,21 +493,16 @@
 
     body.cake-mode .cake-3d-stage { display: block; }
 
-    .cake-3d-world {
+    .cake-3d-world,
+    .cake-layer-3d {
       position: absolute;
-      inset: -5%;
+      inset: 0;
       transform-style: preserve-3d;
       will-change: transform;
     }
 
-    .cake-layer-3d {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
+    .cake-3d-world { inset: -5%; }
+    .cake-layer-3d { width: 100%; height: 100%; }
 
     .cake-bg-photo {
       width: 100%;
@@ -560,7 +547,7 @@
     }
 
     .wish-subnote {
-      font-family: 'Pixelify Sans', monospace;
+      font-family: var(--font-pixel);
       font-size: clamp(1rem, 2vw, 1.18rem);
       color: #f3e6ff;
       background: rgba(34, 16, 68, 0.72);
@@ -601,7 +588,7 @@
       width: 8px;
       height: 30px;
       border-radius: 4px;
-      background: repeating-linear-gradient(45deg, #fff3c4 0px, #fff3c4 5px, #b57cff 5px, #b57cff 10px);
+      background: repeating-linear-gradient(45deg, #fff3c4 0, #fff3c4 5px, #b57cff 5px, #b57cff 10px);
       border: 1.5px solid #3c1e6e;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
     }
@@ -657,7 +644,7 @@
       border: 1.5px solid rgba(235, 212, 255, 0.65);
       background: linear-gradient(135deg, #8e44ff 0%, #5c22b8 100%);
       color: #ffffff;
-      font-family: 'Pixelify Sans', monospace;
+      font-family: var(--font-pixel);
       font-size: 1.15rem;
       font-weight: 700;
       cursor: pointer;
@@ -748,9 +735,7 @@
     }
 
     body.gifts-mode .cosmic-backdrop,
-    body.music-mode .cosmic-backdrop {
-      display: block;
-    }
+    body.music-mode .cosmic-backdrop { display: block; }
 
     #cosmicStarCanvas {
       position: absolute;
@@ -823,58 +808,49 @@
 
     .gifts-page.active { display: flex; }
 
-    .g3-whale {
+    .g3-whale,
+    .g3-heart,
+    .g3-3stars-left,
+    .g3-3stars-right {
       position: fixed;
-      bottom: clamp(58px, 8vh, 92px);
-      left: clamp(10px, 3vw, 52px);
-      width: clamp(180px, 22vw, 300px);
       height: auto;
       pointer-events: none;
       user-select: none;
       z-index: 2;
+    }
+
+    .g3-whale {
+      bottom: clamp(58px, 8vh, 92px);
+      left: clamp(10px, 3vw, 52px);
+      width: clamp(180px, 22vw, 300px);
       opacity: 0.92;
       filter: drop-shadow(0 0 22px rgba(164, 96, 255, 0.62));
       animation: whaleSwim 6.2s ease-in-out infinite;
     }
 
     .g3-heart {
-      position: fixed;
       top: clamp(18px, 4.5vh, 48px);
       right: clamp(18px, 4vw, 56px);
       width: clamp(105px, 12.5vw, 168px);
-      height: auto;
       mix-blend-mode: screen;
       opacity: 0.94;
-      pointer-events: none;
-      user-select: none;
-      z-index: 2;
       filter: drop-shadow(0 0 20px rgba(188, 122, 255, 0.75));
       animation: heartFloat 4.6s ease-in-out infinite;
     }
 
     .g3-3stars-left {
-      position: fixed;
       top: clamp(22px, 5vh, 54px);
       left: clamp(22px, 4.5vw, 64px);
       width: clamp(95px, 11vw, 152px);
-      height: auto;
-      pointer-events: none;
-      user-select: none;
-      z-index: 2;
       opacity: 0.92;
       filter: drop-shadow(0 0 18px rgba(190, 128, 255, 0.72));
       animation: starBob 5s ease-in-out infinite;
     }
 
     .g3-3stars-right {
-      position: fixed;
       bottom: clamp(22px, 5vh, 52px);
       right: clamp(22px, 4.5vw, 64px);
       width: clamp(92px, 10.5vw, 142px);
-      height: auto;
-      pointer-events: none;
-      user-select: none;
-      z-index: 2;
       opacity: 0.88;
       transform: scaleX(-1);
       filter: drop-shadow(0 0 18px rgba(190, 128, 255, 0.72));
@@ -932,7 +908,7 @@
     }
 
     .gifts-subtitle {
-      font-family: 'Pixelify Sans', monospace;
+      font-family: var(--font-pixel);
       font-size: clamp(0.95rem, 1.9vw, 1.15rem);
       font-weight: 600;
       color: #e4ceff;
@@ -1104,7 +1080,6 @@
       box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65), 0 0 28px rgba(145, 72, 245, 0.25);
     }
 
-    /* Dedication Card: A Song That Reminds Me of You */
     .dedication-card {
       display: flex;
       flex-direction: column;
@@ -1125,7 +1100,7 @@
     }
 
     .dedication-badge {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.05em;
@@ -1137,7 +1112,7 @@
     }
 
     .dedication-desc {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 0.84rem;
       line-height: 1.35;
       color: #f3e6ff;
@@ -1174,7 +1149,7 @@
     .dedication-meta { min-width: 0; }
 
     .dedication-meta h4 {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 0.92rem;
       font-weight: 700;
       color: #ffffff;
@@ -1184,7 +1159,7 @@
     }
 
     .dedication-meta span {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 0.78rem;
       color: #cfaeff;
       display: block;
@@ -1234,7 +1209,7 @@
     }
 
     .track-meta h2 {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: clamp(1.2rem, 1.9vw, 1.45rem);
       font-weight: 700;
       color: #ffffff;
@@ -1245,7 +1220,7 @@
     }
 
     .track-meta p {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 0.92rem;
       color: #cfaeff;
       font-weight: 500;
@@ -1292,7 +1267,7 @@
     .time-row {
       display: flex;
       justify-content: space-between;
-      font-family: 'Pixelify Sans', monospace;
+      font-family: var(--font-pixel);
       font-size: 0.78rem;
       color: #bfa0eb;
     }
@@ -1357,7 +1332,6 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      overflow: visible;
     }
 
     .playlist-row {
@@ -1387,7 +1361,7 @@
     }
 
     .pl-title {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 0.9rem;
       font-weight: 600;
       color: #ffffff;
@@ -1397,7 +1371,7 @@
     }
 
     .pl-artist {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 0.76rem;
       color: #c8a6f7;
     }
@@ -1410,7 +1384,7 @@
     }
 
     .pl-duration {
-      font-family: 'Pixelify Sans', monospace;
+      font-family: var(--font-pixel);
       font-size: 0.8rem;
       color: #d9c2fa;
     }
@@ -1513,9 +1487,7 @@
       filter: drop-shadow(0 0 14px rgba(214, 178, 255, 0.65));
     }
 
-    .snoopy-music-corner.vibing {
-      animation: snoopyVibe 0.9s ease-in-out infinite;
-    }
+    .snoopy-music-corner.vibing { animation: snoopyVibe 0.9s ease-in-out infinite; }
 
     .music-ok-btn {
       position: fixed;
@@ -1528,7 +1500,7 @@
       border: 3px solid #181320;
       box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #8a8a8a, 0 0 18px rgba(164, 96, 255, 0.45);
       color: #16121c;
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 1.05rem;
       font-weight: 600;
       cursor: pointer;
@@ -1686,7 +1658,7 @@
       flex-direction: column;
       gap: 24px;
       text-align: left;
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: clamp(1rem, 1.55vw, 1.14rem);
       line-height: 1.65;
       color: #f3e8ff;
@@ -1709,7 +1681,7 @@
     }
 
     .envelope-teaser {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: clamp(0.95rem, 1.5vw, 1.08rem);
       line-height: 1.5;
       color: #ebd6ff;
@@ -1747,7 +1719,7 @@
     }
 
     .envelope-caption {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: clamp(0.95rem, 1.45vw, 1.05rem);
       color: #ffffff;
       letter-spacing: 0.03em;
@@ -1756,20 +1728,31 @@
     /* ==========================================================================
        9. MODALS (BOUQUET & SECRET ENVELOPE)
        ========================================================================== */
-    .bouquet-overlay {
+    .bouquet-overlay,
+    .gift-modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(8, 3, 18, 0.72);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 36px 36px 42px 68px;
-      z-index: 26;
       overflow-y: auto;
     }
 
-    .bouquet-overlay.active { display: flex; }
+    .bouquet-overlay {
+      background: rgba(8, 3, 18, 0.72);
+      padding: 36px 36px 42px 68px;
+      z-index: 26;
+    }
+
+    .gift-modal-overlay {
+      background: rgba(8, 3, 18, 0.78);
+      padding: 20px;
+      z-index: 28;
+    }
+
+    .bouquet-overlay.active,
+    .gift-modal-overlay.active { display: flex; }
 
     .bouquet-window {
       position: relative;
@@ -1794,7 +1777,7 @@
     }
 
     .bouquet-bar-title {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 1.05rem;
       font-weight: 700;
       color: #f3e6ff;
@@ -1828,10 +1811,7 @@
       transition: background 0.15s ease, transform 0.1s ease;
     }
 
-    .bouquet-ctrl-sq:hover {
-      background: #532d91;
-      color: #ffffff;
-    }
+    .bouquet-ctrl-sq:hover { background: #532d91; color: #ffffff; }
 
     .bouquet-ctrl-sq:active {
       border-top: 2px solid #17092e;
@@ -1899,7 +1879,7 @@
     }
 
     .bouquet-desc-sub {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: clamp(0.88rem, 1.35vw, 1.02rem);
       color: #cfaeff;
       line-height: 1.45;
@@ -1930,7 +1910,7 @@
     }
 
     .bouquet-note-text {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: clamp(0.95rem, 1.48vw, 1.12rem);
       line-height: 1.42;
       color: #f2e6ff;
@@ -1963,7 +1943,7 @@
       border-bottom: 4px solid #190836;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6), 0 0 18px rgba(164, 92, 255, 0.6);
       color: #ffffff;
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 1.18rem;
       font-weight: 700;
       cursor: pointer;
@@ -1980,22 +1960,6 @@
       border-bottom: 3px solid #cba3ff;
       transform: translate(2px, 2px);
     }
-
-    /* Secret Envelope Modal */
-    .gift-modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 3, 18, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 28;
-      overflow-y: auto;
-    }
-
-    .gift-modal-overlay.active { display: flex; }
 
     .secret-outside-charm {
       position: fixed;
@@ -2068,7 +2032,7 @@
       margin-bottom: 6px;
       padding: 0 4px;
       color: #ffffff;
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 1rem;
       letter-spacing: 0.04em;
     }
@@ -2094,7 +2058,7 @@
     }
 
     .gift-modal-body p {
-      font-family: 'Pixelify Sans', 'Courier New', monospace;
+      font-family: var(--font-pixel);
       font-size: 0.98rem;
       line-height: 1.7;
       color: #ead8ff;
@@ -2104,7 +2068,7 @@
     }
 
     /* ==========================================================================
-       10. RESPONSIVE BREAKPOINTS (<= 1120px & <= 768px)
+       10. RESPONSIVE BREAKPOINTS
        ========================================================================== */
     @media (max-width: 1120px) {
       .letter-upper {
@@ -2113,18 +2077,13 @@
         padding: 44px 32px 42px;
       }
 
-      .l5-decor {
-        width: clamp(56px, 9.5vw, 78px);
-      }
-
-      .l5-starcloud-top { top: -30px; left: -18px; }
-      .l5-pachon-top-right { top: -30px; right: -18px; }
-      .l5-nsnubal-below-cloud { top: 22%; left: -28px; }
-      .l5-nsnupistar-opposite { top: 22%; right: -28px; }
-      .l5-butflow-left { top: 56%; left: -28px; }
-      .l5-pirl-right { top: 56%; right: -28px; }
-      .l5-purflo-bottom-left { bottom: -28px; left: -16px; }
-      .l5-balldog-bottom-right { bottom: -28px; right: -16px; }
+      .l5-decor { width: clamp(56px, 9.5vw, 78px); }
+      .l5-starcloud-top, .l5-pachon-top-right { top: -30px; }
+      .l5-starcloud-top, .l5-purflo-bottom-left { left: -16px; }
+      .l5-pachon-top-right, .l5-balldog-bottom-right { right: -16px; }
+      .l5-nsnubal-below-cloud, .l5-butflow-left { left: -28px; }
+      .l5-nsnupistar-opposite, .l5-pirl-right { right: -28px; }
+      .l5-purflo-bottom-left, .l5-balldog-bottom-right { bottom: -28px; }
 
       .gift-modal-window {
         width: min(500px, calc(100vw - 56px));
@@ -2140,15 +2099,14 @@
         width: clamp(58px, 12vw, 82px);
       }
 
-      .secret-outside-tl { top: -36px; left: -14px; }
-      .secret-outside-bl { top: auto; bottom: -30px; left: -14px; }
-      .secret-outside-tr { top: -36px; right: -14px; }
+      .secret-outside-tl, .secret-outside-tr { top: -36px; }
+      .secret-outside-tl, .secret-outside-bl { left: -14px; }
+      .secret-outside-tr, .secret-outside-br { right: -14px; }
+      .secret-outside-bl, .secret-outside-br { top: auto; bottom: -30px; }
       .secret-outside-mr { top: 38%; right: -30px; }
-      .secret-outside-br { top: auto; bottom: -30px; right: -14px; }
     }
 
     @media (max-width: 768px) {
-      /* Page 1 */
       .home-container {
         flex-direction: column-reverse;
         justify-content: center;
@@ -2167,7 +2125,6 @@
       .button-group { justify-content: center; gap: 14px; padding-left: 0; width: 100%; }
       .pill-btn { min-width: 138px; padding: 12px 24px; font-size: 0.95rem; }
 
-      /* Retro Popups */
       .retro-window { width: min(350px, 90vw); }
       .retro-body { padding: 20px 16px 18px; min-height: 175px; gap: 18px; }
       .retro-content { gap: 12px; }
@@ -2175,7 +2132,6 @@
       .retro-actions { gap: 12px; }
       .retro-btn { min-width: 98px; padding: 7px 14px; font-size: 0.9rem; }
 
-      /* Page 2 */
       body.cake-mode { padding: 24px 16px 88px; }
       .wish-heading { font-size: clamp(2.4rem, 10.5vw, 3.4rem); margin-bottom: 8px; }
       .wish-subnote { font-size: 0.92rem; padding: 7px 16px; margin-bottom: 18px; }
@@ -2186,9 +2142,22 @@
       .cake-tape-btn { bottom: 12px; right: 12px; }
       .cake-tape-img { width: 86px; }
 
-      /* Page 3 */
-      body.gifts-mode { overflow-y: auto; }
+      body.gifts-mode,
+      body.music-mode {
+        background: #040208;
+        background-attachment: scroll;
+        overflow-y: auto;
+      }
+
+      .cosmic-backdrop {
+        position: fixed;
+        inset: 0;
+        transform: none;
+        will-change: auto;
+      }
+
       .gifts-page { padding: 36px 16px 84px; justify-content: flex-start; }
+      .g3-whale, .g3-heart, .g3-3stars-left, .g3-3stars-right { position: absolute; }
       .g3-whale { width: 118px; bottom: 58px; left: 6px; opacity: 0.65; }
       .g3-heart { width: 72px; top: 10px; right: 10px; opacity: 0.78; }
       .g3-3stars-left { width: 66px; top: 12px; left: 10px; opacity: 0.78; }
@@ -2202,7 +2171,6 @@
       .gift-item { padding: 4px; }
       .gift-icon { width: 142px; height: 142px; }
 
-      /* Page 4 */
       .music-page {
         min-height: 100dvh;
         height: auto;
@@ -2214,6 +2182,7 @@
         padding: 16px 14px 72px;
         align-items: center;
       }
+
       .music-layout { grid-template-columns: 1fr; gap: 10px; }
       .music-right { order: -1; }
       .vinyl-stage { width: 168px; height: 168px; }
@@ -2236,38 +2205,15 @@
       .decor-cherries { width: 58px; bottom: 52px; right: 8px; opacity: 0.7; mix-blend-mode: normal; }
       .decor-many-stars { width: 62px; top: 14%; left: 6%; opacity: 0.55; }
       .bg-jellyfish { width: 200px; opacity: 0.32; }
-      body.gifts-mode,
-      body.music-mode {
-        background: #040208;
-        background-attachment: scroll;
-        overflow-y: auto;
-      }
 
-      .cosmic-backdrop {
-        position: fixed;
-        inset: 0;
-        transform: none;
-        will-change: auto;
-      }
-
-      .g3-whale,
-      .g3-heart,
-      .g3-3stars-left,
-      .g3-3stars-right {
-        position: absolute;
-      }
-
-      /* Page 5 */
       .letter-upper { width: calc(100% - 44px); padding: 38px 22px 36px; margin: 44px auto; border-radius: 20px; }
       .l5-decor { width: clamp(44px, 10.5vw, 56px); }
-      .l5-starcloud-top { top: -24px; left: -14px; }
-      .l5-pachon-top-right { top: -24px; right: -14px; }
-      .l5-nsnubal-below-cloud { top: 21%; left: -20px; }
-      .l5-nsnupistar-opposite { top: 21%; right: -20px; }
-      .l5-butflow-left { top: 56%; left: -20px; }
-      .l5-pirl-right { top: 56%; right: -20px; }
-      .l5-purflo-bottom-left { bottom: -22px; left: -12px; }
-      .l5-balldog-bottom-right { bottom: -22px; right: -12px; }
+      .l5-starcloud-top, .l5-pachon-top-right { top: -24px; }
+      .l5-starcloud-top, .l5-purflo-bottom-left { left: -12px; }
+      .l5-pachon-top-right, .l5-balldog-bottom-right { right: -12px; }
+      .l5-nsnubal-below-cloud, .l5-butflow-left { left: -20px; }
+      .l5-nsnupistar-opposite, .l5-pirl-right { right: -20px; }
+      .l5-purflo-bottom-left, .l5-balldog-bottom-right { bottom: -22px; }
       .chibi-illustration { width: 170px; margin-bottom: 20px; }
       .letter-paragraphs { gap: 18px; font-size: 0.95rem; line-height: 1.62; }
       .letter-footer-band { padding: 28px 16px 76px; }
@@ -2275,16 +2221,15 @@
       .lettersec-img { width: 138px; }
       .gift-modal-window { width: calc(100vw - 48px); }
       .secret-outside-charm { width: clamp(48px, 12vw, 64px); }
-      .secret-outside-tl { top: -28px; left: -10px; }
-      .secret-outside-bl { bottom: -24px; left: -10px; }
-      .secret-outside-tr { top: -28px; right: -10px; }
+      .secret-outside-tl, .secret-outside-tr { top: -28px; }
+      .secret-outside-tl, .secret-outside-bl { left: -10px; }
+      .secret-outside-tr, .secret-outside-br { right: -10px; }
+      .secret-outside-bl, .secret-outside-br { bottom: -24px; }
       .secret-outside-mr { top: 38%; right: -24px; }
-      .secret-outside-br { bottom: -24px; right: -10px; }
       .gift-modal-body { padding: 28px 22px 26px; }
       .gift-modal-body h3 { font-size: 2rem; margin-bottom: 10px; }
       .gift-modal-body p { font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px; }
 
-      /* Bouquet Modal */
       .bouquet-overlay { padding: 20px 12px 44px; align-items: flex-start; }
       .bouquet-window { padding: 8px 12px 18px; margin: auto 0; }
       .bouquet-inner { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 30px; }
@@ -2297,7 +2242,6 @@
   </style>
 </head>
 <body>
-  <!-- All markup remains identical to your provided code; PNG stickers no longer undergo canvas stripSolidBackground() -->
   <canvas id="confetti-canvas"></canvas>
 
   <div class="cake-3d-stage" id="cake3dStage" aria-hidden="true">
@@ -2637,7 +2581,9 @@
 
       const MODE_CLASSES = ['cake-mode', 'gifts-mode', 'music-mode', 'letter-mode'];
 
-      /* Starfields & Confetti */
+      /* ======================================================================
+         STARFIELDS & CONFETTI
+         ====================================================================== */
       function createStarfield(canvasId, { count, colorRgb, allowSparkles = false, modeClasses }) {
         const canvas = $(canvasId);
         const ctx = canvas.getContext('2d');
@@ -2683,9 +2629,8 @@
           for (const s of stars) {
             s.phase += s.speed;
             const alpha = 0.25 + 0.7 * Math.abs(Math.sin(s.phase));
-            if (s.isSparkle) {
-              drawSparkle(s.x, s.y, s.r * 1.6, alpha);
-            } else {
+            if (s.isSparkle) drawSparkle(s.x, s.y, s.r * 1.6, alpha);
+            else {
               ctx.fillStyle = `rgba(${colorRgb}, ${alpha})`;
               ctx.beginPath();
               ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
@@ -2765,7 +2710,9 @@
         };
       })();
 
-      /* Cake sparklers & audio */
+      /* ======================================================================
+         CAKE SPARKLERS & BIRTHDAY SONG
+         ====================================================================== */
       function renderSparklerCandles(count = 4) {
         const sparkSvg = `
           <svg class="spark-burst" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
@@ -2822,7 +2769,9 @@
         if (!document.body.classList.contains('cake-mode')) stopBirthdaySong();
       });
 
-      /* Gifts 3D parallax */
+      /* ======================================================================
+         GIFTS 3D PARALLAX
+         ====================================================================== */
       function animateGiftsParallax() {
         if (!document.body.classList.contains('gifts-mode')) {
           state.tiltRafId = null;
@@ -2846,7 +2795,9 @@
         state.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
       });
 
-      /* Music player */
+      /* ======================================================================
+         MUSIC PLAYER
+         ====================================================================== */
       const defaultCover =
         "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236c3ec7'/%3E%3Cstop offset='100%25' stop-color='%23c496ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23g)'/%3E%3Ccircle cx='60' cy='60' r='34' fill='%23251242' opacity='0.85'/%3E%3Ccircle cx='60' cy='60' r='11' fill='%23d8b8ff'/%3E%3Ccircle cx='60' cy='60' r='4' fill='%23251242'/%3E%3C/svg%3E";
 
@@ -2859,10 +2810,10 @@
       ];
 
       const specialSong = {
-        title: 'Kanta na blablabla',
-        artist: 'Artist',
-        src: 'reminds_me_of_you.mp3',
-        cover: defaultCover,
+        title: 'Cold Feet',
+        artist: 'Ridleys',
+        src: 'ColdFeet.mp3',
+        cover: 'ridleyscover.jpg',
         duration: '3:45'
       };
 
@@ -2992,7 +2943,9 @@
 
       loadTrack(0, false);
 
-      /* Retro popups */
+      /* ======================================================================
+         RETRO ERROR POPUPS
+         ====================================================================== */
       const popupMessages = [
         { title: 'OOOPS ERROR !', subtitle: 'Open it, please' },
         { title: 'OOOPS ERROR !', subtitle: 'Pretty please? 🥺' },
@@ -3026,9 +2979,7 @@
           </div>`;
         if (!isBackDecor) {
           win.querySelector('.btn-start').addEventListener('click', goToCakePage);
-          win.querySelector('.btn-ignore').addEventListener('click', spawnNextPopup);
-          win.querySelector('.win-close').addEventListener('click', spawnNextPopup);
-          win.querySelector('.win-min').addEventListener('click', spawnNextPopup);
+          ['.btn-ignore', '.win-close', '.win-min'].forEach((sel) => win.querySelector(sel).addEventListener('click', spawnNextPopup));
         }
         return win;
       }
@@ -3037,8 +2988,7 @@
         el.errorOverlay.innerHTML = '';
         el.errorOverlay.classList.add('active');
         state.popupCount = 0;
-        el.errorOverlay.appendChild(createRetroWindow(-16, -20, true));
-        el.errorOverlay.appendChild(createRetroWindow(10, 10, false, 0));
+        el.errorOverlay.append(createRetroWindow(-16, -20, true), createRetroWindow(10, 10, false, 0));
       }
 
       function spawnNextPopup() {
@@ -3050,7 +3000,9 @@
         el.errorOverlay.appendChild(createRetroWindow(offsetX, offsetY, false, state.popupCount));
       }
 
-      /* Navigation */
+      /* ======================================================================
+         NAVIGATION & MODALS
+         ====================================================================== */
       function showPage(pageKey, bodyModeClass = null, scrollTop = false) {
         if (pageKey !== 'cake') stopBirthdaySong();
         el.errorOverlay.classList.remove('active');
