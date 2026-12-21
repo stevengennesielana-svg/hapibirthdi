@@ -2238,6 +2238,7 @@
       .bg-jellyfish { width: 200px; opacity: 0.32; }
       body.gifts-mode,
       body.music-mode {
+        background: #040208;
         background-attachment: scroll;
         overflow-y: auto;
       }
@@ -2245,8 +2246,15 @@
       .cosmic-backdrop {
         position: fixed;
         inset: 0;
-        transform: translateZ(0);
-        will-change: transform;
+        transform: none;
+        will-change: auto;
+      }
+
+      .g3-whale,
+      .g3-heart,
+      .g3-3stars-left,
+      .g3-3stars-right {
+        position: absolute;
       }
 
       /* Page 5 */
